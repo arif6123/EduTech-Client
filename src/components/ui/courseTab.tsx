@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/tabs"
 import { Box, Plane } from "lucide-react";
 import Rating from "./Rating";
+import Curriculum from "@/pages/Course/CurriculumList";
 
 type CurriculumItem = {
   title: string;
@@ -36,55 +37,55 @@ type CourseTabProps = {
 export default function CourseTab({ overview, curriculum, instructors }: CourseTabProps) {
   
   return (
-    <Tabs defaultValue="tab-1" className="bg-white">
-      <TabsList className="h-auto w-full flex justify-start rounded-none border-b p-0 bg-slate-100">
+    <Tabs defaultValue="tab-1" className="">
+      <TabsList className="h-auto w-full flex justify-start rounded-none  p-0 bg-slate-100 mb-4">
         <TabsTrigger
           value="tab-1"
-          className="data-[state=active]:after:bg-primary relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+          className="data-[state=active]:after:bg-sky-500 relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
         >
           Overview
         </TabsTrigger>
         <TabsTrigger
           value="tab-2"
-          className="data-[state=active]:after:bg-primary relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+          className="data-[state=active]:after:bg-sky-500 relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
         >
           Curriculum
         </TabsTrigger>
         <TabsTrigger
           value="tab-3"
-          className="data-[state=active]:after:bg-primary relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+          className="data-[state=active]:after:bg-sky-500 relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
         >
           Instructors
         </TabsTrigger>
         <TabsTrigger
           value="tab-4"
-          className="data-[state=active]:after:bg-primary relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+          className="data-[state=active]:after:bg-sky-500 relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
         >
           Review&Rating
         </TabsTrigger>
       </TabsList>
 {/* main content here */}
-    <div className="p-10">
+    <div className="p-10 border bg-white">
       <TabsContent value="tab-1">
         {/* overview  */}
-        <div>
-          <div>
-            <h1 className="text-2xl">Description</h1>
-            <p className="text-muted-foreground">{overview?.description}</p>
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-2xl font-bold">Description</h1>
+            <p className=" text-black/80 text-[14px]">{overview?.description}</p>
           </div>
           {/* what you learn  */}
-          <div>
-            <h1 className="text-2xl">what you learn</h1>
-            <div className="list-disc list-inside grid grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-[20px] font-semibold">what you learn</h1>
+            <div className="list-disc list-inside grid grid-cols-2 text-black/80 text-[14px]">
             {overview.whatYouWillLearn.map((item, i) => (
               <p key={i}>{item}</p>
             ))}
           </div>
           </div>
           {/* requirements  */}
-          <div>
-            <h4 className="font-semibold mt-4">Requirements:</h4>
-            <div className="list-disc list-inside">
+          <div className="flex flex-col gap-4">
+            <h4 className="font-semibold mt-4 text-[20px]">Requirements:</h4>
+            <div className="list-disc list-inside text-black/80 text-[14px]">
               {overview.requirements.map((req, i) => (
                 <p key={i}>{req}</p>
               ))}
@@ -92,8 +93,8 @@ export default function CourseTab({ overview, curriculum, instructors }: CourseT
           </div>
           {/* this course includes  */}
           <div>
-            <h4 className="font-semibold mt-2">This course includes:</h4>
-            <div className="list-disc list-inside grid grid-cols-2">
+            <h4 className="font-semibold mt-2 text-[20px]">This course includes:</h4>
+            <div className="list-disc list-inside grid grid-cols-2 text-black/80 text-[14px]">
               {overview.thisCourseIncludes.map((item, i) => (
                 <p key={i}>{item}</p>
               ))}
@@ -103,16 +104,8 @@ export default function CourseTab({ overview, curriculum, instructors }: CourseT
       </TabsContent>
       {/* curriculum  */}
       <TabsContent value="tab-2">
-        {curriculum.map((c) => (
-          <div key={c._id} className="mb-4">
-            <h4 className="font-semibold">{c.title}</h4>
-            <ul className="list-disc list-inside">
-              {c.contents.map((content, i) => (
-                <li key={i}>{content}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <h1 className="text-2xl font-bold">Course Content</h1>
+        <Curriculum curriculum={curriculum}/>
       </TabsContent>
       {/* instructors  */}
       <TabsContent value="tab-3">
@@ -128,7 +121,7 @@ export default function CourseTab({ overview, curriculum, instructors }: CourseT
       </TabsContent>
       {/* rating raeview  */}
       <TabsContent value="tab-4">
-          <div className="tab-content border-base-300 bg-base-100 p-10">
+          <div className="tab-content border-base-300 bg-base-100">
           <div>
               <div>
                   <h1 className='text-[20px] font-bold'>Reviews</h1>
