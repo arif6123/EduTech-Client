@@ -4,8 +4,9 @@ import AdminBlog from "@/pages/Admin/blog/AdminBlog";
 import AdminOrders from "@/pages/Admin/order/AdminOrders";
 import AdminResources from "@/pages/Admin/resource/AdminResources";
 import AdminScheduledExams from "@/pages/Admin/scheduledExam/AdminScheduledExams";
+import AdminCredits from "@/pages/Admin/credits/AdminCredits";
 import type { ISidebarItem } from "@/type/type";
-import { LayoutDashboard, BookOpen, BookOpenText, Package, FolderKanban, Clock } from "lucide-react";
+import { LayoutDashboard, BookOpen, BookOpenText, Package, FolderKanban, Clock, Coins } from "lucide-react";
 
 export const adminSidebarItems: ISidebarItem[] = [
   {
@@ -28,6 +29,12 @@ export const adminSidebarItems: ISidebarItem[] = [
         url: "/admin/orders",
         component: AdminOrders,
         icon: Package,
+      },
+      {
+        title: "Credit Management",
+        url: "/admin/credits",
+        component: AdminCredits,
+        icon: Coins,
       },
       {
         title: "Course",
