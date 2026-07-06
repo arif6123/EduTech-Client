@@ -4,7 +4,6 @@ import {
   LayoutList,
   Search,
   ChevronDown,
-  Loader2,
   RefreshCw,
   AlertCircle,
 } from "lucide-react";

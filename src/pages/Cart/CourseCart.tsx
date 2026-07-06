@@ -1,149 +1,261 @@
+import { useState } from "react";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useDeleteCourseCartMutation, useGetCourseCartQuery } from "@/redux/features/cart/cart.api";
-import { useState } from "react";
 import CoursePayment from "./CoursePayment";
-import { CircleX } from "lucide-react";
+import { X, Minus, Plus, Ticket, Receipt, Lock, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
 import type { ICourseCartItem } from "@/type/type";
 
 export default function CourseCart() {
-  const [coupon, setCoupon] = useState("")
-  const [discount, setDiscount] = useState(0)
+  // Coupon state management
+  const [coupon, setCoupon] = useState("");
+  const [discount, setDiscount] = useState(0);
 
+  // Checkout modal visibility
   const [isModalOpen, setIsModalOpen] = useState(false);
-  // const [paymentMethod, setPaymentMethod] = useState(null);
+
+  // Redux hooks for course cart actions and query
   const [deleteCourseCart, { isLoading }] = useDeleteCourseCartMutation();
-  const { data } = useGetCourseCartQuery(undefined)
-  const items: ICourseCartItem[] | undefined = data?.data?.items
+  const { data } = useGetCourseCartQuery(undefined);
+  const items: ICourseCartItem[] | undefined = data?.data?.items;
 
-  const totalItemsPrice = data?.data?.totalPrice
-  const finalPrice = totalItemsPrice - discount
+  // Price calculations
+  const totalItemsPrice = data?.data?.totalPrice || 0;
+  const finalPrice = Math.max(0, totalItemsPrice - discount);
 
-  console.log(items)
-
+  // Handle course deletion with notification
   const handleDelete = async (courseId: string) => {
-    console.log(courseId)// [object object]
     try {
-      const result = await deleteCourseCart(courseId).unwrap();
-      console.log(result);
+      await deleteCourseCart(courseId).unwrap();
+      toast.success("Course removed from cart");
     } catch (error) {
       console.error("Failed to remove course:", error);
+      toast.error("Failed to remove course");
     }
   };
 
+  // Handle coupon validation and discount application
   const handleCouponApply = () => {
-    if (coupon === "EDU10") {
-      setDiscount(totalItemsPrice * 0.1)
-    } else if (coupon === "FLAT500") {
-      setDiscount(500)
+    if (!coupon.trim()) return;
+    const cleanCoupon = coupon.trim().toUpperCase();
+    if (cleanCoupon === "EDU10") {
+      setDiscount(Math.round(totalItemsPrice * 0.1));
+      toast.success("Coupon EDU10 applied! (10% discount)");
+    } else if (cleanCoupon === "FLAT500") {
+      setDiscount(Math.min(500, totalItemsPrice));
+      toast.success("Coupon FLAT500 applied! (৳500 discount)");
+    } else {
+      toast.error("Invalid coupon code");
     }
+  };
+
+  // Render empty state if no courses are in the cart
+  if (!items || items.length === 0) {
+    return (
+      <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm my-6">
+        <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4">
+          <ShoppingBag className="w-8 h-8" />
+        </div>
+        <h3 className="text-lg font-bold text-gray-900 mb-1">Your course cart is empty</h3>
+        <p className="text-sm text-gray-500 mb-6">Looks like you haven't added any courses to your cart yet.</p>
+        <Link to="/courses">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl">
+            Browse Courses
+          </Button>
+        </Link>
+      </div>
+    );
   }
 
-  // const handlePayment = (method) => {
-  //     setPaymentMethod(method);
-  // };
-
   return (
-    <div className='py-8 space-y-6'>
-      {/* Cart Item + Coupon */}
-      <div className="grid md:grid-cols-3 gap-4">
-        {/* Loop through courses */}
-        <div className="col-span-2 space-y-4">
-          {items?.map((item) => (
-            <Card key={item._id} className="flex p-4">
-              <div className="flex gap-4 ">
-                <img
-                  src={item.course.thumbnail} // ✅ from course
-                  alt={item.course.title}
-                  className="w-20 h-20 rounded-md object-cover"
-                />
-                <div className="flex justify-between w-full">
-                  <div>
-                    <p className="text-sm text-gray-500 uppercase font-medium">
-                      Course
-                    </p>
-                    <h2 className="font-semibold">{item.course.title}</h2>
-                    <p className="text-gray-700 font-medium">৳{item.course.price}</p>
+    <div className="py-6">
+      {/* 2-Column Responsive Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Course Item Cards */}
+        <div className="lg:col-span-8 space-y-4">
+          {items.map((item) => {
+            const courseId = item.course?._id || item._id;
+            return (
+              <div
+                key={item._id}
+                className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow"
+              >
+                {/* Upper Section: Thumbnail, Badge, Title, Price, Delete */}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex gap-4 sm:gap-6 items-start">
+                    <img
+                      src={item.course?.thumbnail || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300"}
+                      alt={item.course?.title}
+                      className="w-24 h-24 sm:w-28 sm:h-24 rounded-xl object-cover flex-shrink-0"
+                    />
+                    <div className="space-y-1">
+                      <span className="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        Course
+                      </span>
+                      <h3 className="font-semibold text-gray-900 text-base sm:text-lg line-clamp-2">
+                        {item.course?.title}
+                      </h3>
+                      <p className="font-bold text-lg text-gray-900">
+                        ৳{item.course?.price}
+                      </p>
+                    </div>
                   </div>
-                  <CircleX
-                    onClick={() => !isLoading && handleDelete(item.course._id)}
-                    className={`text-red-500 cursor-pointer ${isLoading ? "opacity-50 pointer-events-none" : ""
-                      }`}
-                    size={20}
-                  />
+
+                  {/* Soft Red Round Close/Delete Button */}
+                  <button
+                    onClick={() => !isLoading && handleDelete(courseId)}
+                    disabled={isLoading}
+                    aria-label="Remove course"
+                    className="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition-colors flex-shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Divider Line */}
+                <div className="border-t border-gray-100 my-4" />
+
+                {/* Bottom Section: QTY & Subtotal */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-medium text-gray-400">QTY</span>
+                    <div className="inline-flex items-center border border-gray-200 rounded-lg overflow-hidden bg-white">
+                      <button
+                        type="button"
+                        aria-label="Decrease quantity"
+                        className="w-8 h-8 flex items-center justify-center text-gray-400 hover:bg-gray-50 cursor-not-allowed"
+                        disabled
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="w-8 text-center text-sm font-semibold text-gray-800">
+                        1
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Increase quantity"
+                        className="w-8 h-8 flex items-center justify-center text-gray-400 hover:bg-gray-50 cursor-not-allowed"
+                        disabled
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-sm text-gray-500 mr-2">Subtotal</span>
+                    <span className="font-bold text-xl text-gray-900">
+                      ৳{item.course?.price}
+                    </span>
+                  </div>
                 </div>
               </div>
-              <div className="text-right ">
-                <p className="text-gray-600 text-sm">
-                  Subtotal:{" "}
-                  <span className="font-medium">৳{item.course.price}</span>
-                </p>
-              </div>
-            </Card>
-
-          ))}
+            );
+          })}
         </div>
 
-        {/* Coupon Section */}
-        <Card className="p-4 max-h-[300px]">
-          <h3 className="font-semibold">Coupon Code</h3>
-          <p className="text-sm text-gray-600 mb-3">
-            Unlock amazing savings with our exclusive coupons! Enjoy instant
-            discounts, whether it's a percentage off, flat reduction, or even
-            free shipping.
-          </p>
-          <div>
-            <p>Coupon : EDU10</p>
-            <p>Coupon : FLAT500</p>
-          </div>
-          <div className="flex gap-2">
-            <Input value={coupon} onChange={(e) => setCoupon(e.target.value)} placeholder="Enter Coupon Code" />
-            <Button onClick={handleCouponApply} className="bg-sky-500 hover:bg-sky-600">Apply</Button>
-          </div>
-        </Card>
-      </div>
+        {/* Right Column: Coupon & Order Summary */}
+        <div className="lg:col-span-4 space-y-6">
+          {/* Coupon Code Card */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Ticket className="w-5 h-5 text-blue-600" />
+              <h3 className="font-bold text-gray-900 text-lg">Coupon Code</h3>
+            </div>
+            <p className="text-sm text-gray-500 leading-relaxed mb-4">
+              Unlock amazing savings with our exclusive coupons! Enjoy instant
+              discounts, whether it's a percentage off, flat reduction, or even
+              free shipping.
+            </p>
 
-      {/* Order Summary + Proceed */}
-      <div className="grid md:grid-cols-2 gap-4">
-        {/* Order Summary */}
-        <Card className="p-4">
-          <h3 className="font-semibold text-lg mb-2">Order Summary</h3>
-          <div className="flex justify-between text-gray-700 mb-2">
-            <span>Items ({items?.length})</span>
-            <span>{totalItemsPrice}</span>
-          </div>
-          <div className="flex justify-between font-bold text-lg text-blue-600">
-            <span>Total Amount</span>
-            <span>{finalPrice}</span>
-          </div>
-        </Card>
+            {/* Quick Coupon Codes */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              <button
+                type="button"
+                onClick={() => setCoupon("EDU10")}
+                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition-colors"
+              >
+                Coupon : EDU10
+              </button>
+              <button
+                type="button"
+                onClick={() => setCoupon("FLAT500")}
+                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition-colors"
+              >
+                Coupon : FLAT500
+              </button>
+            </div>
 
-        {/* Proceed */}
-        <Card className="p-4 flex flex-col justify-between">
-          <div>
-            <p className="text-sm text-gray-600">Estimated Delivery Time</p>
-            <p className="font-semibold">2-4 Business Days</p>
+            <div className="flex gap-2">
+              <Input
+                value={coupon}
+                onChange={(e) => setCoupon(e.target.value)}
+                placeholder="Enter Coupon Code"
+                className="rounded-xl border-gray-200 bg-gray-50/50 focus-visible:ring-blue-500"
+              />
+              <Button
+                onClick={handleCouponApply}
+                className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium"
+              >
+                Apply
+              </Button>
+            </div>
           </div>
-          <div className="mt-4">
+
+          {/* Order Summary Card */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-4">
+              <Receipt className="w-5 h-5 text-gray-900" />
+              <h3 className="font-bold text-gray-900 text-lg">Order Summary</h3>
+            </div>
+
+            <div className="space-y-3 mb-4">
+              <div className="flex justify-between text-sm text-gray-600">
+                <span>Items ({items.length})</span>
+                <span className="font-medium text-gray-900">৳{totalItemsPrice}</span>
+              </div>
+
+              {discount > 0 && (
+                <div className="flex justify-between text-sm text-emerald-600 font-medium">
+                  <span>Discount</span>
+                  <span>-৳{discount}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="border-t border-gray-100 pt-4 mb-6">
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-900 text-base">Total Amount</span>
+                <span className="font-bold text-2xl text-blue-600">৳{finalPrice}</span>
+              </div>
+            </div>
+
+            {/* Checkout Action Button */}
             <Button
               onClick={() => {
-                if ((items?.length ?? 0) > 0) {
-                  setIsModalOpen(true)
+                if (items.length > 0) {
+                  setIsModalOpen(true);
                 }
               }}
-              className="bg-sky-500 hover:bg-sky-600 w-full">Proceed to Checkout</Button>
-            <p className="text-xs text-gray-500 mt-2 text-center">
-              By proceeding, you agree to our Terms of Service
+              disabled={items.length === 0}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-base h-auto"
+            >
+              <Lock className="w-4 h-4" />
+              Proceed to Checkout
+            </Button>
+
+            <p className="text-xs text-gray-400 text-center mt-3">
+              By proceeding, you agree to our{" "}
+              <span className="text-blue-600 cursor-pointer hover:underline">Terms of Service</span>.
             </p>
           </div>
-        </Card>
-
-        {isModalOpen && (
-          <CoursePayment setIsModalOpen={setIsModalOpen} />
-        )}
-
+        </div>
       </div>
+
+      {/* Checkout Modal */}
+      {isModalOpen && <CoursePayment setIsModalOpen={setIsModalOpen} />}
     </div>
-  )
+  );
 }
