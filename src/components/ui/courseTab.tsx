@@ -11,27 +11,29 @@ import Curriculum from "@/pages/Course/CurriculumList";
 type CurriculumItem = {
   title: string;
   contents: string[];
-  _id: string;
+  _id?: string;
+  id?: string;
 };
 
 type Instructor = {
   name: string;
-  photo: string;
-  status: string;
-  _id: string;
+  photo?: string;
+  status?: string;
+  _id?: string;
+  id?: string;
 };
 
 type Overview = {
-  description: string;
-  requirements: string[];
-  thisCourseIncludes: string[];
-  whatYouWillLearn: string[];
+  description?: string;
+  requirements?: string[];
+  thisCourseIncludes?: string[];
+  whatYouWillLearn?: string[];
 };
 
 type CourseTabProps = {
-  overview: Overview;
-  curriculum: CurriculumItem[];
-  instructors: Instructor[];
+  overview?: Overview | any;
+  curriculum?: CurriculumItem[] | any;
+  instructors?: Instructor[] | any;
 };
 
 export default function CourseTab({ overview, curriculum, instructors }: CourseTabProps) {
@@ -71,53 +73,79 @@ export default function CourseTab({ overview, curriculum, instructors }: CourseT
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
             <h1 className="text-2xl font-bold">Description</h1>
-            <p className=" text-black/80 text-[14px]">{overview?.description}</p>
+            <p className=" text-black/80 dark:text-white/80 text-[14px]">
+              {overview?.description || "No description available for this course yet."}
+            </p>
           </div>
           {/* what you learn  */}
-          <div className="flex flex-col gap-4">
-            <h1 className="text-[20px] font-semibold">what you learn</h1>
-            <div className="list-disc list-inside grid grid-cols-2 text-black/80 text-[14px]">
-            {overview.whatYouWillLearn.map((item, i) => (
-              <p key={i}>{item}</p>
-            ))}
-          </div>
-          </div>
+          {overview?.whatYouWillLearn && Array.isArray(overview.whatYouWillLearn) && overview.whatYouWillLearn.length > 0 && (
+            <div className="flex flex-col gap-4">
+              <h1 className="text-[20px] font-semibold">What you will learn</h1>
+              <div className="list-disc list-inside grid grid-cols-2 text-black/80 dark:text-white/80 text-[14px] gap-2">
+                {overview.whatYouWillLearn.map((item: string, i: number) => (
+                  <p key={i}>✓ {item}</p>
+                ))}
+              </div>
+            </div>
+          )}
           {/* requirements  */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-semibold mt-4 text-[20px]">Requirements:</h4>
-            <div className="list-disc list-inside text-black/80 text-[14px]">
-              {overview.requirements.map((req, i) => (
-                <p key={i}>{req}</p>
-              ))}
+          {overview?.requirements && Array.isArray(overview.requirements) && overview.requirements.length > 0 && (
+            <div className="flex flex-col gap-4">
+              <h4 className="font-semibold mt-4 text-[20px]">Requirements:</h4>
+              <div className="list-disc list-inside text-black/80 dark:text-white/80 text-[14px] gap-2">
+                {overview.requirements.map((req: string, i: number) => (
+                  <p key={i}>• {req}</p>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
           {/* this course includes  */}
-          <div>
-            <h4 className="font-semibold mt-2 text-[20px]">This course includes:</h4>
-            <div className="list-disc list-inside grid grid-cols-2 text-black/80 text-[14px]">
-              {overview.thisCourseIncludes.map((item, i) => (
-                <p key={i}>{item}</p>
-              ))}
+          {overview?.thisCourseIncludes && Array.isArray(overview.thisCourseIncludes) && overview.thisCourseIncludes.length > 0 && (
+            <div>
+              <h4 className="font-semibold mt-2 text-[20px]">This course includes:</h4>
+              <div className="list-disc list-inside grid grid-cols-2 text-black/80 dark:text-white/80 text-[14px] gap-2">
+                {overview.thisCourseIncludes.map((item: string, i: number) => (
+                  <p key={i}>• {item}</p>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </TabsContent>
       {/* curriculum  */}
       <TabsContent value="tab-2">
-        <h1 className="text-2xl font-bold">Course Content</h1>
-        <Curriculum curriculum={curriculum}/>
+        <h1 className="text-2xl font-bold mb-4">Course Content</h1>
+        <Curriculum curriculum={Array.isArray(curriculum) ? curriculum : []} />
       </TabsContent>
       {/* instructors  */}
       <TabsContent value="tab-3">
-        {instructors.map((inst) => (
-          <div key={inst._id} className="flex items-center gap-4 mb-4">
-            <img src={inst.photo} alt={inst.name} className="w-12 h-12 rounded-full object-cover" />
+        {Array.isArray(instructors) && instructors.length > 0 ? (
+          instructors.map((inst: any, idx: number) => (
+            <div key={inst.id || inst._id || idx} className="flex items-center gap-4 mb-4">
+              <img
+                src={inst.photo || "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"}
+                alt={inst.name || "Instructor"}
+                className="w-12 h-12 rounded-full object-cover"
+              />
+              <div>
+                <p className="font-semibold">{inst.name || "Instructor"}</p>
+                <p className="text-sm text-muted-foreground">{inst.status || "Lead Instructor"}</p>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="flex items-center gap-4 mb-4">
+            <img
+              src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+              alt="Instructor"
+              className="w-12 h-12 rounded-full object-cover"
+            />
             <div>
-              <p className="font-semibold">{inst.name}</p>
-              <p className="text-sm text-muted-foreground">{inst.status}</p>
+              <p className="font-semibold">Instructor</p>
+              <p className="text-sm text-muted-foreground">Lead Instructor</p>
             </div>
           </div>
-        ))}
+        )}
       </TabsContent>
       {/* rating raeview  */}
       <TabsContent value="tab-4">

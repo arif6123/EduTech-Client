@@ -13,7 +13,7 @@ interface CartItem {
   image: string;
   price: number;
   quantity: number;
-    book: {
+  book: {
     _id: string;
     title: string;
     image: string;
@@ -29,7 +29,7 @@ interface CartItem {
 
 export default function BookCart() {
 
-  const {data} = useGetBookCartQuery(undefined)
+  const { data } = useGetBookCartQuery(undefined)
   const books = data?.data
   const items = data?.data?.items
   // console.log(items)
@@ -69,18 +69,17 @@ export default function BookCart() {
                     className="w-20 h-20 rounded-md object-cover"
                   />
                   <div>
-                  <div className='flex justify-between w-full'>
-                      <p className={`text-sm text-gray-500 uppercase font-medium ${item?.copyType === "Hardcopy" ? "text-purple-500":"text-orange-500"}`}>
-                      {item?.copyType || "Book"}
-                    </p>
-                    <CircleX
-                      onClick={() => !isLoading && handleDelete(item?.book?._id)}
-                      className={`text-red-500 cursor-pointer ${
-                        isLoading ? "opacity-50 pointer-events-none" : ""
-                      }`}
-                      size={20}
-                    />
-                  </div>
+                    <div className='flex justify-between w-full'>
+                      <p className={`text-sm text-gray-500 uppercase font-medium ${item?.copyType === "Hardcopy" ? "text-purple-500" : "text-orange-500"}`}>
+                        {item?.copyType || "Book"}
+                      </p>
+                      <CircleX
+                        onClick={() => !isLoading && handleDelete(item?.book?._id)}
+                        className={`text-red-500 cursor-pointer ${isLoading ? "opacity-50 pointer-events-none" : ""
+                          }`}
+                        size={20}
+                      />
+                    </div>
                     <h2 className="font-semibold">{item.title}</h2>
                     <p className="text-gray-700 font-medium">
                       ৳{item.price} × {item.quantity}
@@ -145,7 +144,7 @@ export default function BookCart() {
             </p>
           </div>
         </Card>
-      </div>      
+      </div>
     </div>
   )
 }

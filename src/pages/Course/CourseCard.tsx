@@ -5,7 +5,8 @@ import { Link } from 'react-router';
 // import thumbnail from "@/assets/teacher-1.jpg"
 
 type CourseCardProps = {
-  _id: string;
+  id?: string;
+  _id?: string;
   title: string;
   level: string;
   instructor?: { name: string; photo?: string; status?: string };
@@ -16,10 +17,11 @@ type CourseCardProps = {
   thumbnail?: string;
 };
 
-export default function CourseCard({ _id, averageRating, title, level, instructor, duration, price, layout, thumbnail }: CourseCardProps) {
+export default function CourseCard({ id, _id, averageRating, title, level, instructor, duration, price, layout, thumbnail }: CourseCardProps) {
+  const courseId = id || _id;
 
   return (
-    <Link to={`/courses/${_id}`}>
+    <Link to={`/courses/${courseId}`}>
       <div
         className={
           layout === "grid"
@@ -60,7 +62,7 @@ export default function CourseCard({ _id, averageRating, title, level, instructo
                   <div className="flex gap-2">
                     <CardRating />
                   </div>
-                  <h1 className="text-sky-500">{averageRating} TK</h1>
+                  <h1 className="text-sky-500">{price ?? averageRating} TK</h1>
                 </div>
               </div>
             </div>
