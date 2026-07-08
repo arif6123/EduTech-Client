@@ -70,6 +70,10 @@ export const router = createBrowserRouter([
                 path: "/courses/enrolled"
             },
             {
+                Component: EnrolledCourse,
+                path: "/my-courses"
+            },
+            {
                 Component: CoursePlayer,
                 path: "/courses/enrolled/:id"
             },

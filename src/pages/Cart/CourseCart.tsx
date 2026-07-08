@@ -255,7 +255,12 @@ export default function CourseCart() {
       </div>
 
       {/* Checkout Modal */}
-      {isModalOpen && <CoursePayment setIsModalOpen={setIsModalOpen} />}
+      {isModalOpen && (
+        <CoursePayment
+          setIsModalOpen={setIsModalOpen}
+          totalAmount={finalPrice}
+        />
+      )}
     </div>
   );
 }
