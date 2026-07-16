@@ -3,1038 +3,1087 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduTech - Clean & Professional Admin Course Management</title>
+  <title>EduTech - Book Cart, Checkout & Orders (Exact Design Pattern)</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Plus Jakarta Sans (Project Standard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    /* Sleek custom scrollbars */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
   </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-800 antialiased min-h-screen flex">
+<body class="bg-slate-100 text-gray-900 min-h-screen flex flex-col antialiased">
 
   <!-- ========================================================================= -->
-  <!-- LEFT SIDEBAR -->
+  <!-- DEMO PREVIEW SWITCHER BAR (Top Sticky Floating Pill for Testing) -->
   <!-- ========================================================================= -->
-  <aside class="w-64 bg-white border-r border-slate-200/80 p-5 flex flex-col justify-between hidden lg:flex min-h-screen sticky top-0 h-screen shrink-0">
-    <div>
-      <!-- Brand Logo -->
-      <div class="flex items-center gap-2.5 px-3 py-2 mb-8">
-        <div class="w-9 h-9 bg-[#0ea5e9] rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-sky-500/20">
-          E
-        </div>
-        <span class="text-xl font-bold text-slate-900 tracking-tight">Edu<span class="text-[#0ea5e9]">Tech</span></span>
-        <span class="text-[10px] bg-sky-50 text-[#0ea5e9] font-bold px-2 py-0.5 rounded-full ml-auto border border-sky-100">Admin</span>
+  <div class="bg-gray-900 text-white text-xs py-2 px-4 sticky top-0 z-50 shadow-md">
+    <div class="max-w-[1256px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-bold text-sky-400">EduTech Static UI Preview:</span>
+        <span class="text-gray-300">Click tabs to test every page & state</span>
       </div>
 
-      <!-- Navigation Menu -->
-      <div class="space-y-1">
-        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Main Menu</p>
-        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-sm font-medium transition-all">
-          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>Overview</span>
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sky-50 text-[#0ea5e9] font-semibold text-sm transition-all border border-sky-100/80 shadow-2xs">
-          <i data-lucide="book-open" class="w-4 h-4 text-[#0ea5e9]"></i>
-          <span>Courses</span>
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-sm font-medium transition-all">
-          <i data-lucide="book-open-text" class="w-4 h-4"></i>
-          <span>Blog</span>
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-sm font-medium transition-all">
-          <i data-lucide="users" class="w-4 h-4"></i>
-          <span>Students</span>
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-sm font-medium transition-all">
-          <i data-lucide="credit-card" class="w-4 h-4"></i>
-          <span>Payments & Orders</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- User Profile Footer -->
-    <div class="border-t border-slate-100 pt-4 flex items-center gap-3 px-2">
-      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#0ea5e9] to-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
-        AU
-      </div>
-      <div class="flex-1 min-w-0">
-        <p class="text-sm font-semibold text-slate-900 truncate">Admin User</p>
-        <p class="text-xs text-slate-400 truncate">super@gmail.com</p>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ========================================================================= -->
-  <!-- MAIN CONTENT AREA -->
-  <!-- ========================================================================= -->
-  <main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full">
-
-    <!-- Page Header (Clean, Matching AdminBlog) -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
-      <div>
-        <div class="flex items-center gap-2.5">
-          <h1 class="text-2xl font-bold text-slate-900">Course Management</h1>
-          <span class="bg-sky-100 text-sky-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">
-            6 Courses
-          </span>
-        </div>
-        <p class="text-sm text-slate-500 mt-1">
-          Publish courses, organize modules & video lectures, and track student enrollments.
-        </p>
-      </div>
-
-      <!-- Action Button -->
-      <button onclick="openModal('createCourseModal')" class="flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0ea5e9] hover:bg-sky-600 text-white rounded-xl text-sm font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer shrink-0">
-        <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
-        <span>Create Course</span>
-      </button>
-    </div>
-
-    <!-- 4 Stats Metric Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Courses</p>
-          <h3 class="text-2xl font-bold text-slate-900 mt-1">6</h3>
-          <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-1">
-            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> All Published
-          </span>
-        </div>
-        <div class="w-12 h-12 bg-sky-50 text-[#0ea5e9] rounded-2xl flex items-center justify-center border border-sky-100/60">
-          <i data-lucide="book-open" class="w-6 h-6"></i>
-        </div>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Modules</p>
-          <h3 class="text-2xl font-bold text-slate-900 mt-1">24</h3>
-          <span class="text-[11px] text-slate-400 mt-1 block">Organized sections</span>
-        </div>
-        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center border border-indigo-100/60">
-          <i data-lucide="folder-git-2" class="w-6 h-6"></i>
-        </div>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Video Lectures</p>
-          <h3 class="text-2xl font-bold text-slate-900 mt-1">94</h3>
-          <span class="text-[11px] text-[#0ea5e9] font-semibold flex items-center gap-1 mt-1">
-            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Ready to Stream
-          </span>
-        </div>
-        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center border border-amber-100/60">
-          <i data-lucide="play-circle" class="w-6 h-6"></i>
-        </div>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Learners</p>
-          <h3 class="text-2xl font-bold text-slate-900 mt-1">1,805</h3>
-          <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-1">
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> Active Students
-          </span>
-        </div>
-        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center border border-emerald-100/60">
-          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-        </div>
-      </div>
-    </div>
-
-    <!-- Search & Filter Controls -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-6 flex flex-col md:flex-row gap-3 items-center justify-between">
-      <div class="relative w-full md:w-96">
-        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input
-          type="text"
-          placeholder="Search courses..."
-          class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-[#0ea5e9] transition-all text-slate-800 placeholder:text-slate-400"
-        />
-      </div>
-
-      <div class="flex items-center gap-2.5 w-full md:w-auto">
-        <select class="px-3.5 py-2 text-xs font-semibold bg-slate-50/70 border border-slate-200 rounded-xl outline-none text-slate-700 cursor-pointer">
-          <option value="All">All Categories</option>
-          <option value="Technology">Technology</option>
-          <option value="Academic">Academic</option>
-          <option value="Business">Business</option>
-          <option value="Language">Language</option>
-        </select>
-
-        <select class="px-3.5 py-2 text-xs font-semibold bg-slate-50/70 border border-slate-200 rounded-xl outline-none text-slate-700 cursor-pointer">
-          <option value="All">All Levels</option>
-          <option value="Beginner">Beginner</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Advanced">Advanced</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Course Data Table -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              <th class="py-3.5 px-4">Course Info</th>
-              <th class="py-3.5 px-4">Category</th>
-              <th class="py-3.5 px-4">Level</th>
-              <th class="py-3.5 px-4">Price</th>
-              <th class="py-3.5 px-4">Students</th>
-              <th class="py-3.5 px-4 text-center">Curriculum</th>
-              <th class="py-3.5 px-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-sm">
-            
-            <!-- Row 1 -->
-            <tr class="hover:bg-slate-50/60 transition-colors group">
-              <td class="py-4 px-4 max-w-xs">
-                <div class="flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=160&q=80" class="w-14 h-11 object-cover rounded-xl border border-slate-100 shrink-0 shadow-2xs" alt="Course" />
-                  <div class="min-w-0">
-                    <h4 class="font-semibold text-slate-900 truncate group-hover:text-[#0ea5e9] transition-colors">
-                      Beginner Web Development Course #9452
-                    </h4>
-                    <p class="text-xs text-slate-400 mt-0.5">Web Development • 32 hrs</p>
-                  </div>
-                </div>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap">
-                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
-                  Technology
-                </span>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  Beginner
-                </span>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap font-bold text-slate-900">$50.00</td>
-              <td class="py-4 px-4 whitespace-nowrap text-xs text-slate-600 font-semibold">339 learners</td>
-              <td class="py-4 px-4 text-center whitespace-nowrap">
-                <button
-                  onclick="openCurriculumModal('Beginner Web Development Course #9452', '7217a0b9-e00b-4cd3-b0b3-760d31bafb40')"
-                  class="inline-flex items-center gap-2 px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-[#0ea5e9] rounded-xl text-xs font-bold transition-all border border-sky-200/80 shadow-2xs cursor-pointer"
-                >
-                  <i data-lucide="layers" class="w-3.5 h-3.5 text-[#0ea5e9]"></i>
-                  <span>Curriculum</span>
-                  <span class="px-1.5 py-0.2 bg-white text-sky-700 text-[10px] rounded-full border border-sky-200 font-extrabold">28</span>
-                </button>
-              </td>
-              <td class="py-4 px-4 text-right whitespace-nowrap">
-                <div class="flex items-center justify-end gap-1.5">
-                  <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer" title="Preview Public Page">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                  </button>
-                  <button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Delete Course">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-
-            <!-- Row 2 -->
-            <tr class="hover:bg-slate-50/60 transition-colors group">
-              <td class="py-4 px-4 max-w-xs">
-                <div class="flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=160&q=80" class="w-14 h-11 object-cover rounded-xl border border-slate-100 shrink-0 shadow-2xs" alt="Course" />
-                  <div class="min-w-0">
-                    <h4 class="font-semibold text-slate-900 truncate group-hover:text-[#0ea5e9] transition-colors">
-                      Intermediate Physics Masterclass #8006
-                    </h4>
-                    <p class="text-xs text-slate-400 mt-0.5">Physics • 31 hrs</p>
-                  </div>
-                </div>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap">
-                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-100">
-                  Academic
-                </span>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                  Intermediate
-                </span>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap font-bold text-slate-900">$35.00</td>
-              <td class="py-4 px-4 whitespace-nowrap text-xs text-slate-600 font-semibold">457 learners</td>
-              <td class="py-4 px-4 text-center whitespace-nowrap">
-                <button
-                  onclick="openCurriculumModal('Intermediate Physics Masterclass #8006', '65e4f570-369a-42f4-b523-7578243ba5a4')"
-                  class="inline-flex items-center gap-2 px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-[#0ea5e9] rounded-xl text-xs font-bold transition-all border border-sky-200/80 shadow-2xs cursor-pointer"
-                >
-                  <i data-lucide="layers" class="w-3.5 h-3.5 text-[#0ea5e9]"></i>
-                  <span>Curriculum</span>
-                  <span class="px-1.5 py-0.2 bg-white text-sky-700 text-[10px] rounded-full border border-sky-200 font-extrabold">9</span>
-                </button>
-              </td>
-              <td class="py-4 px-4 text-right whitespace-nowrap">
-                <div class="flex items-center justify-end gap-1.5">
-                  <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                  </button>
-                  <button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-
-            <!-- Row 3 -->
-            <tr class="hover:bg-slate-50/60 transition-colors group">
-              <td class="py-4 px-4 max-w-xs">
-                <div class="flex items-center gap-3">
-                  <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=160&q=80" class="w-14 h-11 object-cover rounded-xl border border-slate-100 shrink-0 shadow-2xs" alt="Course" />
-                  <div class="min-w-0">
-                    <h4 class="font-semibold text-slate-900 truncate group-hover:text-[#0ea5e9] transition-colors">
-                      Intermediate English Grammar Course #1131
-                    </h4>
-                    <p class="text-xs text-slate-400 mt-0.5">English Grammar • 42 hrs</p>
-                  </div>
-                </div>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap">
-                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
-                  Language
-                </span>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                  Intermediate
-                </span>
-              </td>
-              <td class="py-4 px-4 whitespace-nowrap font-bold text-slate-900">$32.00</td>
-              <td class="py-4 px-4 whitespace-nowrap text-xs text-slate-600 font-semibold">107 learners</td>
-              <td class="py-4 px-4 text-center whitespace-nowrap">
-                <button
-                  onclick="openCurriculumModal('Intermediate English Grammar Course #1131', 'd2e93f50-4ce7-46c3-93ab-d6d698c06c04')"
-                  class="inline-flex items-center gap-2 px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-[#0ea5e9] rounded-xl text-xs font-bold transition-all border border-sky-200/80 shadow-2xs cursor-pointer"
-                >
-                  <i data-lucide="layers" class="w-3.5 h-3.5 text-[#0ea5e9]"></i>
-                  <span>Curriculum</span>
-                  <span class="px-1.5 py-0.2 bg-white text-sky-700 text-[10px] rounded-full border border-sky-200 font-extrabold">12</span>
-                </button>
-              </td>
-              <td class="py-4 px-4 text-right whitespace-nowrap">
-                <div class="flex items-center justify-end gap-1.5">
-                  <button class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                  </button>
-                  <button class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Pagination -->
-      <div class="p-4 border-t border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-medium">
-        <span>Showing 1 to 3 of 6 courses</span>
-        <div class="flex items-center gap-1.5">
-          <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-400 cursor-not-allowed">Previous</button>
-          <button class="px-3 py-1.5 rounded-lg bg-[#0ea5e9] text-white font-bold shadow-2xs">1</button>
-          <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">2</button>
-          <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">Next</button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- ========================================================================= -->
-  <!-- MODAL: CLEAN & MINIMALIST CURRICULUM BUILDER (SECTIONS & LESSONS)         -->
-  <!-- Highly optimized: Zero text clutter, Spotify/Linear-style single line rows-->
-  <!-- ========================================================================= -->
-  <div id="curriculumModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
-      
-      <!-- 1. STICKY MODAL HEADER (Clean & Compact) -->
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-sky-50 text-[#0ea5e9] flex items-center justify-center shrink-0 border border-sky-100">
-            <i data-lucide="layers" class="w-4.5 h-4.5"></i>
-          </div>
-          <div class="min-w-0">
-            <h3 id="curriculumModalTitle" class="text-base font-bold text-slate-900 truncate">
-              Beginner Web Development Course #9452
-            </h3>
-            <p class="text-xs text-slate-400">4 Modules • 28 Lessons • 6h 40m</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3 shrink-0">
-          <!-- Quick Expand / Collapse controller -->
-          <div class="flex items-center gap-2 text-xs font-semibold">
-            <button onclick="toggleAllAccordions(true)" class="text-[#0ea5e9] hover:underline cursor-pointer">Expand All</button>
-            <span class="text-slate-300">•</span>
-            <button onclick="toggleAllAccordions(false)" class="text-slate-400 hover:text-slate-700 cursor-pointer">Collapse All</button>
-          </div>
-          <button onclick="closeModal('curriculumModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. MAIN SCROLLABLE CONTAINER -->
-      <div class="p-6 overflow-y-auto space-y-5 flex-1 bg-slate-50/40">
-        
-        <!-- Clean Add Section Bar (Minimal, No unnecessary text) -->
-        <form onsubmit="event.preventDefault(); alert('Module added successfully!');" class="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-          <i data-lucide="folder-plus" class="w-4 h-4 text-[#0ea5e9] ml-2 shrink-0"></i>
-          <input
-            type="text"
-            required
-            placeholder="New module title (e.g. Module 5: Authentication & Security)..."
-            class="flex-1 px-2 py-1.5 text-xs outline-none bg-transparent text-slate-800 placeholder:text-slate-400"
-          />
-          <input
-            type="number"
-            value="5"
-            min="1"
-            title="Order"
-            class="w-14 px-2 py-1.5 text-xs text-center border border-slate-200 rounded-lg outline-none font-bold text-slate-700"
-          />
-          <button
-            type="submit"
-            class="px-3.5 py-1.5 bg-[#0ea5e9] hover:bg-sky-600 text-white text-xs font-bold rounded-lg cursor-pointer transition-all shadow-xs shrink-0"
-          >
-            Add Module
-          </button>
-        </form>
-
-        <!-- SECTIONS LIST -->
-        <div class="space-y-3">
-          
-          <!-- ================= MODULE 1 (15 Lessons, Super Clean Single-Line Rows!) ================= -->
-          <div class="border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-2xs accordion-item">
-            <!-- Module Header Bar -->
-            <div onclick="toggleAccordion(this)" class="p-3.5 bg-slate-50/90 hover:bg-slate-100/70 flex items-center justify-between border-b border-slate-200 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 chevron-icon"></i>
-                <span class="w-6 h-6 rounded-lg bg-sky-100 text-[#0ea5e9] font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                <h5 class="font-bold text-slate-900 text-sm truncate">Module 1: Getting Started & Dev Environment Setup</h5>
-                <span class="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                  15 lessons • 2h 10m
-                </span>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0 ml-3" onclick="event.stopPropagation()">
-                <button onclick="openAddLessonModal('Module 1: Getting Started', 'sec-001')" class="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[#0ea5e9] hover:bg-sky-50 rounded-lg transition-all cursor-pointer">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Add Lesson</span>
-                </button>
-                <button class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer" title="Delete Module">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- 15 Clean Lessons (Single Line, Zero Clutter) -->
-            <div class="accordion-content divide-y divide-slate-100 bg-white">
-              
-              <!-- Helper macro for 15 lessons -->
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">01</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-[#0ea5e9] shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Course Orientation & Learning Roadmap</span>
-                  <span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">Preview</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">8m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]" title="Play Video"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">02</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Installing VS Code, Node.js & Git</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">12m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">03</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Essential Extensions for Web Developers</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">10m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">04</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Browser DevTools Essentials (DOM & Console)</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">9m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">05</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Setting up GitHub & First Repository Push</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">6m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">06</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-[#0ea5e9] shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">How the Web Works: HTTP, DNS & IP Requests</span>
-                  <span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">Preview</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">11m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">07</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Command Line Fluency & Terminal Navigation</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">13m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">08</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Node.js Runtime & NPM Packages Architecture</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">15m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">09</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Creating Your First package.json Project</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">7m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">10</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Setting Up Prettier & ESLint Standard</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">8m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">11</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Writing Professional README.md Documentation</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">6m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">12</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Managing Environment Secrets & .gitignore</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">9m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">13</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Git Branches, Pull Requests & Code Review Flow</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">11m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">14</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Troubleshooting PowerShell & Terminal Errors</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">10m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">15</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-[#0ea5e9] shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Module 1 Quiz & Practical Code Assignment</span>
-                  <span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shrink-0">Task</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">12m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- ================= MODULE 2 (Collapsed) ================= -->
-          <div class="border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-2xs accordion-item">
-            <div onclick="toggleAccordion(this)" class="p-3.5 bg-slate-50/90 hover:bg-slate-100/70 flex items-center justify-between border-b border-slate-200 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 chevron-icon" style="transform: rotate(-90deg);"></i>
-                <span class="w-6 h-6 rounded-lg bg-sky-100 text-[#0ea5e9] font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                <h5 class="font-bold text-slate-900 text-sm truncate">Module 2: HTML5 Semantic Structure & Modern CSS Layouts</h5>
-                <span class="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                  6 lessons • 1h 15m
-                </span>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0 ml-3" onclick="event.stopPropagation()">
-                <button onclick="openAddLessonModal('Module 2: HTML & Modern CSS', 'sec-002')" class="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[#0ea5e9] hover:bg-sky-50 rounded-lg transition-all cursor-pointer">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Add Lesson</span>
-                </button>
-                <button class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="accordion-content divide-y divide-slate-100 bg-white hidden">
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">01</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Semantic Tags & Accessibility Best Practices</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">14m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">02</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">CSS Flexbox: Complete Visual Deep-Dive</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">18m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================= MODULE 3 (Collapsed) ================= -->
-          <div class="border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-2xs accordion-item">
-            <div onclick="toggleAccordion(this)" class="p-3.5 bg-slate-50/90 hover:bg-slate-100/70 flex items-center justify-between border-b border-slate-200 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 chevron-icon" style="transform: rotate(-90deg);"></i>
-                <span class="w-6 h-6 rounded-lg bg-sky-100 text-[#0ea5e9] font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                <h5 class="font-bold text-slate-900 text-sm truncate">Module 3: JavaScript ES6+ & Asynchronous Programming</h5>
-                <span class="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                  4 lessons • 52m
-                </span>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0 ml-3" onclick="event.stopPropagation()">
-                <button onclick="openAddLessonModal('Module 3: JavaScript ES6+', 'sec-003')" class="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[#0ea5e9] hover:bg-sky-50 rounded-lg transition-all cursor-pointer">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Add Lesson</span>
-                </button>
-                <button class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="accordion-content divide-y divide-slate-100 bg-white hidden">
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">01</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Variables, Scope, Closures and Arrow Functions</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">15m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================= MODULE 4 (Collapsed) ================= -->
-          <div class="border border-slate-200/90 rounded-2xl overflow-hidden bg-white shadow-2xs accordion-item">
-            <div onclick="toggleAccordion(this)" class="p-3.5 bg-slate-50/90 hover:bg-slate-100/70 flex items-center justify-between border-b border-slate-200 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 chevron-icon" style="transform: rotate(-90deg);"></i>
-                <span class="w-6 h-6 rounded-lg bg-sky-100 text-[#0ea5e9] font-bold text-xs flex items-center justify-center shrink-0">4</span>
-                <h5 class="font-bold text-slate-900 text-sm truncate">Module 4: React 19 Frontend Engineering</h5>
-                <span class="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                  3 lessons • 42m
-                </span>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0 ml-3" onclick="event.stopPropagation()">
-                <button onclick="openAddLessonModal('Module 4: React 19 Frontend', 'sec-004')" class="flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[#0ea5e9] hover:bg-sky-50 rounded-lg transition-all cursor-pointer">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Add Lesson</span>
-                </button>
-                <button class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="accordion-content divide-y divide-slate-100 bg-white hidden">
-              <div class="px-4 py-2.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors group/les">
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs font-mono font-semibold text-slate-400 w-5">01</span>
-                  <i data-lucide="play-circle" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                  <span class="text-xs font-semibold text-slate-800 truncate">Components, Props, and JSX Architecture</span>
-                </div>
-                <div class="flex items-center gap-3 shrink-0 text-xs">
-                  <span class="text-slate-400 font-medium">18m</span>
-                  <div class="flex items-center gap-1 opacity-0 group-hover/les:opacity-100 transition-opacity">
-                    <button class="p-1 text-slate-400 hover:text-[#0ea5e9]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>
-                    <button class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- 3. STICKY MODAL FOOTER -->
-      <div class="px-6 py-3.5 border-t border-slate-100 bg-white flex items-center justify-between shrink-0">
-        <span class="text-xs text-slate-400">Total 28 lessons in curriculum</span>
-        <button onclick="closeModal('curriculumModal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-colors">
-          Close Window
+      <!-- Page Switcher Tabs -->
+      <div class="flex items-center gap-1.5 bg-gray-800 p-1 rounded-lg">
+        <button onclick="showPage('cart')" id="tab-btn-cart" class="px-3 py-1 rounded-md font-semibold text-white bg-blue-600 transition-colors cursor-pointer">
+          1. Cart Page
+        </button>
+        <button onclick="showPage('checkout')" id="tab-btn-checkout" class="px-3 py-1 rounded-md font-semibold text-gray-300 hover:text-white transition-colors cursor-pointer">
+          2. Checkout (Hybrid COD)
+        </button>
+        <button onclick="showPage('success')" id="tab-btn-success" class="px-3 py-1 rounded-md font-semibold text-gray-300 hover:text-white transition-colors cursor-pointer">
+          3. Order Confirmation
+        </button>
+        <button onclick="showPage('library')" id="tab-btn-library" class="px-3 py-1 rounded-md font-semibold text-gray-300 hover:text-white transition-colors cursor-pointer">
+          4. User Library
+        </button>
+        <button onclick="showPage('admin')" id="tab-btn-admin" class="px-3 py-1 rounded-md font-semibold text-gray-300 hover:text-white transition-colors cursor-pointer">
+          5. Admin Orders Table
         </button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- MODAL 2: ADD LESSON MODAL (POST /api/lessons/create) -->
+  <!-- REAL EDUTECH NAVBAR (1:1 Match with Navbar.tsx) -->
   <!-- ========================================================================= -->
-  <div id="addLessonModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 animate-in fade-in duration-150">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-sky-50 text-[#0ea5e9] flex items-center justify-center">
-            <i data-lucide="video" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Add Video Lecture</h3>
-            <p id="addLessonTargetSection" class="text-[11px] text-slate-400 truncate max-w-[240px]">Target Section</p>
-          </div>
-        </div>
-        <button onclick="closeModal('addLessonModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <header class="w-full sticky top-9 z-40 transition-all duration-300 mx-auto border-b bg-white">
+    <div class="max-w-[1256px] mx-auto flex h-16 items-center justify-between gap-4 px-4">
+      <!-- Left: Logo -->
+      <div class="flex items-center gap-2">
+        <p class="text-3xl font-bold text-sky-500 cursor-pointer">EduTech</p>
       </div>
 
-      <form onsubmit="event.preventDefault(); alert('Lesson created successfully! (API: POST /api/lessons/create)'); closeModal('addLessonModal');" class="p-6 space-y-4">
+      <!-- Middle: Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Home</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Courses</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-semibold text-sky-600 border-b-2 border-sky-500">Books</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Exams</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Forum</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Resources</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Blogs</a>
+      </nav>
+
+      <!-- Right: User Avatar / Cart Icon -->
+      <div class="flex items-center gap-3">
+        <button onclick="showPage('cart')" class="relative p-2 text-gray-700 hover:bg-gray-100 rounded-full transition-colors cursor-pointer" title="Cart">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="absolute -top-0.5 -right-0.5 bg-blue-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">2</span>
+        </button>
+        <div class="flex items-center gap-2 pl-2 border-l border-gray-200">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&q=80" alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-gray-200">
+          <span class="text-xs font-semibold text-gray-800 hidden sm:inline">Arif Hassan</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN CONTENT CONTAINER (Matching CommonLayout: max-w-[1256px] mx-auto) -->
+  <!-- ========================================================================= -->
+  <div class="grow max-w-[1256px] w-full mx-auto px-4 py-8">
+
+    <!-- ======================================================================= -->
+    <!-- 1. CART PAGE (/cart) — (Matching Cart.tsx & BookCart.tsx 1:1) -->
+    <!-- ======================================================================= -->
+    <section id="page-cart" class="demo-page space-y-6">
+      
+      <!-- Top Title & Description (Exact match with Cart.tsx lines 30-39) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Lecture Title *</label>
-          <input type="text" required placeholder="e.g. 1.3 State Management Overview" class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
+          <h1 class="text-2xl font-bold">You want to buy</h1>
+          <p class="text-gray-600 text-sm">
+            Review and manage your selected items. Whenever sure, click on Checkout to proceed.
+          </p>
+          <p class="text-sm mt-2">
+            <span id="cart-qty-label">2 items</span> in your cart.{" "}
+            <button onclick="resetCartItems()" class="text-blue-500 hover:underline cursor-pointer">Reset Default</button>
+          </p>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Video URL (YouTube or MP4 Stream) *</label>
-          <input type="url" required placeholder="https://www.youtube.com/embed/... or .mp4" class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
+        <!-- Interactive Cart State Simulator for Testing -->
+        <div class="inline-flex items-center gap-1.5 p-1 bg-white border border-gray-200 rounded-xl text-xs font-semibold shadow-xs">
+          <span class="text-gray-400 pl-2">Simulator:</span>
+          <button onclick="applyCartState('mixed')" id="btn-state-mixed" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold cursor-pointer">Mixed Cart (Both)</button>
+          <button onclick="applyCartState('softonly')" id="btn-state-soft" class="px-2.5 py-1 rounded-lg text-gray-600 hover:bg-gray-100 cursor-pointer">Softcopy Only</button>
+          <button onclick="applyCartState('hardonly')" id="btn-state-hard" class="px-2.5 py-1 rounded-lg text-gray-600 hover:bg-gray-100 cursor-pointer">Hardcopy Only</button>
         </div>
+      </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Order Sequence *</label>
-            <input type="number" value="1" min="1" required class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
+      <!-- Course & Book Tabs (Exact match with Cart.tsx lines 42-58) -->
+      <div class="border-b border-gray-200">
+        <div class="flex gap-8">
+          <button class="pb-3 text-sm font-medium text-gray-500 hover:text-gray-800 cursor-pointer">
+            Course Cart (0)
+          </button>
+          <button class="pb-3 text-sm text-blue-600 font-semibold border-b-2 border-blue-600 flex items-center gap-2 cursor-pointer">
+            <span>Book Cart</span>
+            <span class="px-2 py-0.5 rounded-full text-xs bg-blue-50 text-blue-600 font-bold">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Responsive Layout (Exact match with BookCart.tsx lines 94-96) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Item Cards (lg:col-span-8) -->
+        <div class="lg:col-span-8 space-y-4">
+          
+          <!-- ITEM 1: Softcopy (Digital eBook / PDF) -->
+          <div id="item-softcopy-card" class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex gap-4 sm:gap-6 items-start">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300" alt="Clean Code" class="w-20 h-28 sm:w-24 sm:h-32 rounded-xl object-cover shadow-sm shrink-0">
+                <div class="space-y-1">
+                  <!-- Softcopy Badge: Blue / Cyan pill -->
+                  <span class="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                    💻 Digital eBook
+                  </span>
+                  <h3 class="font-semibold text-gray-900 text-base sm:text-lg line-clamp-2">
+                    Clean Code & Architecture in Practice
+                  </h3>
+                  <p class="text-xs text-gray-500">Author: Robert C. Martin • PDF Edition (14.2 MB)</p>
+                  <p class="font-bold text-lg text-gray-900 mt-1">৳250</p>
+                  <p class="text-xs text-emerald-600 font-medium flex items-center gap-1 mt-1">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    <span>Instant access in personal library upon checkout. No shipping address required.</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Round Red Delete Button (Matching BookCart.tsx) -->
+              <button onclick="removeBook('soft')" aria-label="Remove book" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-100 my-4"></div>
+
+            <!-- Bottom Section: Format & Subtotal -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-gray-400">FORMAT:</span>
+                <span class="text-xs font-semibold text-gray-700 bg-gray-100 px-2.5 py-1 rounded-md">Digital License (1 User)</span>
+              </div>
+              <div class="text-right">
+                <span class="text-sm text-gray-500 mr-2">Subtotal</span>
+                <span class="font-bold text-xl text-gray-900">৳250</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Free Preview?</label>
-            <div class="flex items-center gap-2 mt-2">
-              <input type="checkbox" id="isPreview" class="w-4 h-4 text-[#0ea5e9] rounded cursor-pointer" />
-              <label for="isPreview" class="text-xs font-medium text-slate-700 cursor-pointer">Allow free preview</label>
+
+          <!-- ITEM 2: Hardcopy (Physical Book) -->
+          <div id="item-hardcopy-card" class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex gap-4 sm:gap-6 items-start">
+                <img src="https://images.unsplash.com/photo-1532012164546-f432f2e3edd4?w=300" alt="Grokking Algorithms" class="w-20 h-28 sm:w-24 sm:h-32 rounded-xl object-cover shadow-sm shrink-0">
+                <div class="space-y-1">
+                  <!-- Hardcopy Badge: Orange / Amber pill -->
+                  <span class="inline-block bg-amber-50 text-amber-700 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                    📦 Hardcopy Book
+                  </span>
+                  <h3 class="font-semibold text-gray-900 text-base sm:text-lg line-clamp-2">
+                    Grokking Algorithms (Bangla Edition)
+                  </h3>
+                  <p class="text-xs text-gray-500">Author: Aditya Bhargava • 430 Pages Paperback</p>
+                  <p class="font-bold text-lg text-gray-900 mt-1">৳550</p>
+                  <p class="text-xs text-amber-700 font-medium flex items-center gap-1 mt-1">
+                    <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+                    <span>Shipped via courier in 2-4 business days. Address required.</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Round Red Delete Button -->
+              <button onclick="removeBook('hard')" aria-label="Remove book" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-100 my-4"></div>
+
+            <!-- Bottom Section: QTY & Subtotal -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-gray-400">QTY</span>
+                <div class="inline-flex items-center border border-gray-200 rounded-lg overflow-hidden bg-white">
+                  <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer">
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="w-8 text-center text-sm font-semibold text-gray-800">1</span>
+                  <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-sm text-gray-500 mr-2">Subtotal</span>
+                <span class="font-bold text-xl text-gray-900">৳550</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Features Bar (Delivery, Shipping & Support - Exact from BookCart.tsx) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-gray-900">Courier Shipping</h4>
+                <p class="text-xs text-gray-500 mt-0.5">2-4 Business Days with SMS tracking</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 pt-4 md:pt-0 md:pl-6">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-gray-900">Instant Digital Delivery</h4>
+                <p class="text-xs text-gray-500 mt-0.5">eBooks unlocked in library right away</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 pt-4 md:pt-0 md:pl-6">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <i data-lucide="headphones" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-gray-900">Hybrid COD Support</h4>
+                <p class="text-xs text-gray-500 mt-0.5">Pay softcopy online & hardcopy COD</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Coupon & Order Summary (lg:col-span-4) -->
+        <div class="lg:col-span-4 space-y-6">
+          
+          <!-- Coupon Code Card (Matching BookCart.tsx) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="ticket" class="w-5 h-5 text-blue-600"></i>
+              <h3 class="font-bold text-gray-900 text-lg">Coupon Code</h3>
+            </div>
+            <p class="text-sm text-gray-500 leading-relaxed mb-4">
+              Enter promotional discount codes.
+            </p>
+
+            <div class="flex gap-2">
+              <input type="text" placeholder="Enter Coupon Code" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-sm focus:border-blue-500 outline-none uppercase font-semibold">
+              <button class="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium text-sm transition-colors cursor-pointer">
+                Apply
+              </button>
+            </div>
+          </div>
+
+          <!-- Order Summary Card (Matching BookCart.tsx) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="receipt" class="w-5 h-5 text-gray-900"></i>
+              <h3 class="font-bold text-gray-900 text-lg">Order Summary</h3>
+            </div>
+
+            <div class="space-y-3 mb-4 text-sm text-gray-600">
+              <div class="flex justify-between">
+                <span>Subtotal (Softcopies)</span>
+                <span class="font-medium text-gray-900">৳250</span>
+              </div>
+
+              <div id="summary-hardcopy-subtotal" class="flex justify-between">
+                <span>Subtotal (Hardcopies)</span>
+                <span class="font-medium text-gray-900">৳550</span>
+              </div>
+
+              <div id="summary-shipping-fee" class="flex justify-between">
+                <span>Shipping Fee (Courier)</span>
+                <span class="font-medium text-gray-900">৳60</span>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-4 mb-6">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-gray-900 text-base">Total Amount</span>
+                <span id="cart-grand-total" class="font-bold text-2xl text-blue-600">৳860</span>
+              </div>
+            </div>
+
+            <!-- Proceed to Checkout Button -->
+            <button onclick="showPage('checkout')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-base cursor-pointer transition-all">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span>Proceed to Checkout</span>
+            </button>
+
+            <p class="text-xs text-gray-400 text-center mt-3">
+              By proceeding, you agree to our <a href="#" class="text-blue-600 hover:underline">Terms of Service</a>.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 2. CHECKOUT PAGE (/checkout) — (Dynamic Hybrid COD & Adaptive Address) -->
+    <!-- ======================================================================= -->
+    <section id="page-checkout" class="demo-page space-y-6 hidden">
+      
+      <!-- Checkout Header -->
+      <div class="border-b border-gray-200 pb-4">
+        <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+          <span onclick="showPage('cart')" class="text-blue-600 hover:underline cursor-pointer">Cart</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          <span class="text-gray-900 font-semibold">Checkout</span>
+        </div>
+        <h1 class="text-2xl font-bold text-gray-900">Checkout & Payment</h1>
+        <p class="text-gray-600 text-sm mt-0.5">Complete your details and choose your preferred fulfillment payment method.</p>
+      </div>
+
+      <!-- ⭐ HIGHLIGHTED NOTICE FOR MIXED CART ⭐ -->
+      <div id="checkout-mixed-alert" class="p-4 bg-blue-50 border border-blue-100 rounded-2xl flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="space-y-0.5 text-xs text-blue-900">
+          <h4 class="font-bold text-sm text-blue-950">Notice: Your cart contains both Digital and Physical books</h4>
+          <p class="text-blue-800 leading-relaxed">
+            You can pay 100% online, OR choose our popular <strong class="underline decoration-blue-500 font-bold">Hybrid Payment</strong> to unlock your Softcopy eBook online now, and pay for the Hardcopy book in cash upon delivery!
+          </p>
+        </div>
+      </div>
+
+      <!-- Checkout 2-Column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Forms & Payment Options (lg:col-span-8) -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <!-- STEP 1: Shipping Address (Hidden if Softcopy only) -->
+          <div id="checkout-shipping-section" class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center">1</span>
+                <h2 class="font-bold text-base text-gray-900">Delivery Address</h2>
+              </div>
+              <span class="text-xs text-amber-700 font-medium">Required for Hardcopy delivery</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block font-semibold text-gray-700 mb-1.5">Recipient Full Name *</label>
+                <input type="text" value="Arif Hassan" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm outline-none focus:border-blue-600 focus:bg-white">
+              </div>
+
+              <div>
+                <label class="block font-semibold text-gray-700 mb-1.5">Phone Number (For Courier SMS) *</label>
+                <input type="tel" value="01712-345678" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm outline-none focus:border-blue-600 focus:bg-white">
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-gray-700 mb-1.5">City / Delivery Zone *</label>
+                <select class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm outline-none focus:border-blue-600 focus:bg-white cursor-pointer">
+                  <option value="dhaka">Inside Dhaka (৳60 Courier Fee • 24 to 48 Hours)</option>
+                  <option value="outside">Outside Dhaka (৳120 Courier Fee • 48 to 72 Hours)</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-gray-700 mb-1.5">Full Street Address *</label>
+                <textarea rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-sm outline-none focus:border-blue-600 focus:bg-white">House 12, Road 4, Sector 7, Uttara, Dhaka</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOTICE IF SOFTCOPY ONLY (Hidden by default) -->
+          <div id="checkout-softonly-notice" class="hidden p-5 bg-blue-50 border border-blue-100 rounded-2xl flex items-center gap-3.5 text-xs text-blue-900">
+            <i data-lucide="info" class="w-5 h-5 text-blue-600 shrink-0"></i>
+            <div>
+              <strong class="font-bold text-sm block">No shipping address required</strong>
+              <span>Your cart contains digital items only. Access will be unlocked instantly in your account library.</span>
+            </div>
+          </div>
+
+          <!-- STEP 2: Payment Method Selection (3 Adaptive Radio Options) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center">2</span>
+                <h2 class="font-bold text-base text-gray-900">Payment Method</h2>
+              </div>
+              <span class="text-xs text-gray-500">Choose how to pay</span>
+            </div>
+
+            <div class="space-y-3">
+              
+              <!-- Option 1: Full Online Pay -->
+              <label class="block p-4 rounded-xl border-2 border-blue-600 bg-blue-50/40 cursor-pointer transition-all option-card" id="card-opt-full">
+                <div class="flex items-start gap-3">
+                  <input type="radio" name="pay_mode" value="full" checked onchange="selectPayOption('full')" class="mt-1 text-blue-600 focus:ring-blue-500">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-sm text-gray-900">Option 1: Pay Full Amount Online (Recommended)</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800">100% Online</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+                      Get instant access to your Softcopy in library & email. Hardcopy will be shipped to your address with zero cash collection.
+                    </p>
+                    <div class="flex items-center gap-2 mt-2 text-xs font-semibold text-gray-700">
+                      <span class="text-blue-600">● Pay Now: ৳860</span>
+                      <span class="text-gray-300">•</span>
+                      <span>Due on Delivery: ৳0</span>
+                    </div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Option 2: Hybrid Payment (Softcopy Online + Hardcopy COD) -->
+              <label class="block p-4 rounded-xl border border-gray-200 hover:border-gray-300 bg-white cursor-pointer transition-all option-card" id="card-opt-hybrid">
+                <div class="flex items-start gap-3">
+                  <input type="radio" name="pay_mode" value="hybrid" onchange="selectPayOption('hybrid')" class="mt-1 text-blue-600 focus:ring-blue-500">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-sm text-gray-900">Option 2: Hybrid Payment (Softcopy Online + Hardcopy COD)</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">⭐ Popular</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+                      Pay <strong class="text-blue-600">৳250</strong> online now for instant eBook access. Pay the remaining <strong class="text-amber-700">৳610</strong> (৳550 book + ৳60 shipping) in cash when the hardcopy arrives.
+                    </p>
+                    <div class="flex items-center gap-2 mt-2 text-xs font-semibold">
+                      <span class="text-blue-600">● Pay Online Now: ৳250</span>
+                      <span class="text-gray-300">•</span>
+                      <span class="text-amber-700">● Pay on Delivery (Cash): ৳610</span>
+                    </div>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Option 3: Full Cash on Delivery (COD) -->
+              <label class="block p-4 rounded-xl border border-gray-200 hover:border-gray-300 bg-white cursor-pointer transition-all option-card" id="card-opt-cod">
+                <div class="flex items-start gap-3">
+                  <input type="radio" name="pay_mode" value="cod" onchange="selectPayOption('cod')" class="mt-1 text-blue-600 focus:ring-blue-500">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-sm text-gray-900">Option 3: Full Cash on Delivery (COD)</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-gray-100 text-gray-700">Full Cash</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+                      Pay total amount upon delivery. Note: Softcopy will be unlocked after the parcel is delivered and paid to the courier.
+                    </p>
+                    <div class="flex items-center gap-2 mt-2 text-xs font-semibold text-gray-700">
+                      <span>Pay Now: ৳0</span>
+                      <span class="text-gray-300">•</span>
+                      <span class="text-amber-700">Due on Delivery: ৳860</span>
+                    </div>
+                  </div>
+                </div>
+              </label>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Order Breakdown Widget (lg:col-span-4) -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm sticky top-28">
+            <h3 class="font-bold text-gray-900 text-base mb-4 pb-3 border-b border-gray-100 flex items-center justify-between">
+              <span>Order Breakdown</span>
+              <span id="badge-selected-method" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+                Full Online
+              </span>
+            </h3>
+
+            <div class="space-y-3 mb-4 text-xs text-gray-600">
+              <div class="flex justify-between">
+                <span>Total Order Value:</span>
+                <span class="font-bold text-gray-900">৳860</span>
+              </div>
+
+              <!-- Pay Now Row -->
+              <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 flex justify-between items-center">
+                <div>
+                  <span class="font-bold text-blue-900 block text-xs">Pay Online Now:</span>
+                  <span class="text-[10px] text-blue-600">Via bKash / Card / Nagad</span>
+                </div>
+                <span id="label-pay-now" class="text-xl font-extrabold text-blue-600">৳860</span>
+              </div>
+
+              <!-- Pay Later Row -->
+              <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100 flex justify-between items-center">
+                <div>
+                  <span class="font-bold text-amber-900 block text-xs">Pay on Delivery:</span>
+                  <span class="text-[10px] text-amber-700">Cash to courier agent</span>
+                </div>
+                <span id="label-pay-later" class="text-lg font-bold text-amber-700">৳0</span>
+              </div>
+            </div>
+
+            <!-- Gateways -->
+            <div class="pt-2 pb-4 border-t border-gray-100">
+              <p class="text-[11px] text-gray-400 mb-2 font-medium">Instant Payment Channels:</p>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <span class="px-2 py-1 rounded bg-gray-100 text-gray-700">bKash</span>
+                <span class="px-2 py-1 rounded bg-gray-100 text-gray-700">Nagad</span>
+                <span class="px-2 py-1 rounded bg-gray-100 text-gray-700">Visa / Mastercard</span>
+                <span class="px-2 py-1 rounded bg-gray-100 text-gray-700">COD</span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button onclick="showPage('success')" id="btn-checkout-submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-sm cursor-pointer transition-all">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span id="btn-checkout-submit-text">Place Order & Pay ৳860</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 3. ORDER SUCCESS / CONFIRMATION PAGE (/order-success/:orderId) -->
+    <!-- ======================================================================= -->
+    <section id="page-success" class="demo-page space-y-6 max-w-4xl mx-auto hidden">
+      
+      <!-- Green Checkmark Header (Exact match with prompt) -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 text-center shadow-sm">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 shadow-xs">
+          <i data-lucide="check" class="w-7 h-7 stroke-[3]"></i>
+        </div>
+        <h1 class="text-2xl font-bold text-gray-900">Thank you! Your order has been placed successfully.</h1>
+        <p class="text-sm text-gray-500 mt-1">
+          A receipt and order tracking link has been sent to your registered email.
+        </p>
+
+        <!-- Order Details Card -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-gray-100 text-xs text-left">
+          <div class="p-3 rounded-xl bg-gray-50">
+            <span class="text-gray-400 block text-[11px]">Order ID</span>
+            <span class="font-mono font-bold text-gray-900 text-sm">#ORD-2026-1042</span>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50">
+            <span class="text-gray-400 block text-[11px]">Payment Method</span>
+            <span class="font-semibold text-blue-600 text-xs">Hybrid (Online + COD)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50">
+            <span class="text-gray-400 block text-[11px]">Payment Status</span>
+            <span class="inline-block font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-100">
+              Partially Paid (৳200 Paid / ৳600 Due on Delivery)
+            </span>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50">
+            <span class="text-gray-400 block text-[11px]">Delivery Status</span>
+            <span class="inline-block font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-100">
+              Processing
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⭐ FULFILLMENT SPLIT VIEW (2 SEPARATE CARDS) ⭐ -->
+      <div class="space-y-5">
+        
+        <!-- CARD 1: 💻 Digital Items (Ready Now!) -->
+        <div class="bg-white rounded-2xl border border-blue-100 p-6 shadow-sm">
+          <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <i data-lucide="laptop" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 text-base">Card 1: 💻 Digital Items (Ready Now!)</h3>
+                <p class="text-xs text-gray-500">Instant access unlocked in your student library.</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+              Ready to Read
+            </span>
+          </div>
+
+          <!-- Book Item Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-gray-50/70 border border-gray-100">
+            <div class="flex items-center gap-3.5">
+              <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=160&q=80" alt="Clean Architecture" class="w-14 h-18 rounded-lg object-cover border border-gray-200 shrink-0" />
+              <div>
+                <h4 class="font-semibold text-gray-900 text-sm">Clean Code & Architecture in Practice</h4>
+                <p class="text-xs text-gray-500">Format: Digital eBook (PDF + ePub)</p>
+                <span class="inline-block mt-1 text-[11px] font-mono text-blue-600">License: #LIC-EDTECH-98241</span>
+              </div>
+            </div>
+
+            <!-- Requested Buttons: [ 📖 Read in Library ] and [ ⬇️ Download PDF ] -->
+            <div class="flex items-center gap-2">
+              <button onclick="showPage('library')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>📖 Read in Library</span>
+              </button>
+              <button onclick="alert('Downloading Clean_Code_eBook.pdf (14.2 MB)...')" class="px-3.5 py-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-semibold text-xs rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>⬇️ Download PDF</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="flex gap-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('addLessonModal')" class="flex-1 py-2.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl cursor-pointer">Cancel</button>
-          <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#0ea5e9] hover:bg-sky-600 text-white rounded-xl shadow-xs cursor-pointer">Save Lecture</button>
-        </div>
-      </form>
-    </div>
-  </div>
+        <!-- CARD 2: 📦 Physical Items (Shipping Pipeline) -->
+        <div class="bg-white rounded-2xl border border-amber-100 p-6 shadow-sm">
+          <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+                <i data-lucide="package" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 text-base">Card 2: 📦 Physical Items (Shipping Pipeline)</h3>
+                <p class="text-xs text-gray-500">Steadfast Courier • Tracking #ST-998241</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
+              Processing
+            </span>
+          </div>
 
-  <!-- ========================================================================= -->
-  <!-- MODAL 3: CREATE NEW COURSE MODAL (POST /api/courses/create) -->
-  <!-- ========================================================================= -->
-  <div id="createCourseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 animate-in fade-in duration-150">
-    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-sky-50 text-[#0ea5e9] flex items-center justify-center">
-            <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+          <!-- Book Item Row -->
+          <div class="flex items-center gap-3.5 p-4 rounded-xl bg-gray-50/70 border border-gray-100 mb-4">
+            <img src="https://images.unsplash.com/photo-1532012164546-f432f2e3edd4?w=160&q=80" alt="Grokking Algorithms" class="w-14 h-18 rounded-lg object-cover border border-gray-200 shrink-0" />
+            <div class="text-xs">
+              <h4 class="font-semibold text-gray-900 text-sm">Grokking Algorithms (Bangla Edition)</h4>
+              <p class="text-gray-500 mt-0.5">Quantity: 1 • Physical Hardcopy</p>
+              <p class="text-gray-700 mt-1">Shipping Address: <strong class="text-gray-900 font-semibold">House 12, Road 4, Dhanmondi, Dhaka</strong></p>
+            </div>
           </div>
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Create New Course</h3>
-            <p class="text-xs text-slate-400">Publish a new academic or technology course.</p>
+
+          <!-- Requested COD Collection Note -->
+          <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-3 text-xs text-amber-900">
+            <i data-lucide="coins" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="font-bold block text-sm">COD Collection Note</strong>
+              <span>Please pay <strong class="font-bold text-amber-950">৳600</strong> in cash to the delivery agent when the parcel arrives.</span>
+            </div>
           </div>
         </div>
-        <button onclick="closeModal('createCourseModal')" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+
       </div>
 
-      <form onsubmit="event.preventDefault(); alert('Course created successfully! (API: POST /api/courses/create)'); closeModal('createCourseModal');" class="p-6 space-y-4 overflow-y-auto flex-1">
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 4. USER LIBRARY PAGE (/profile/library or /my-books) -->
+    <!-- ======================================================================= -->
+    <section id="page-library" class="demo-page space-y-6 hidden">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Course Title *</label>
-          <input type="text" required placeholder="e.g. Mastering UI/UX Design with Figma" class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
+          <h1 class="text-2xl font-bold text-gray-900">My Purchased Library</h1>
+          <p class="text-gray-600 text-sm mt-0.5">Access and read all your purchased digital eBooks and study materials.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Category *</label>
-            <select class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9] cursor-pointer">
-              <option value="Technology">Technology</option>
-              <option value="Academic">Academic</option>
-              <option value="Business">Business</option>
-              <option value="Arts">Arts</option>
-              <option value="Language">Language</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Subject *</label>
-            <input type="text" required placeholder="e.g. Web Development" class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Class Level *</label>
-            <select class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9] cursor-pointer">
-              <option value="Versity">Versity</option>
-              <option value="Class 11-12">Class 11-12</option>
-            </select>
-          </div>
+        <div class="w-full sm:w-64 relative">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" placeholder="Search my books..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-gray-200 bg-white outline-none focus:border-blue-600">
         </div>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+      <!-- Grid View of Purchased Softcopy Books -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Book Card 1 -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Level *</label>
-            <select class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9] cursor-pointer">
-              <option value="Beginner">Beginner</option>
-              <option value="Intermediate">Intermediate</option>
-              <option value="Advanced">Advanced</option>
-            </select>
+            <div class="aspect-4/3 rounded-xl overflow-hidden mb-4 bg-gray-100">
+              <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80" alt="Clean Code" class="w-full h-full object-cover">
+            </div>
+            <span class="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
+              PDF + ePub
+            </span>
+            <h3 class="font-bold text-gray-900 text-base">Clean Code & Architecture in Practice</h3>
+            <p class="text-xs text-gray-500 mt-1">Author: Robert C. Martin • Purchased: 16 Oct, 2026</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Language *</label>
-            <select class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9] cursor-pointer">
-              <option value="Bangla">Bangla</option>
-              <option value="English">English</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Price ($) *</label>
-            <input type="number" required placeholder="49.99" step="0.01" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Duration (Hrs) *</label>
-            <input type="number" required placeholder="40" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
+
+          <div class="flex items-center gap-2 mt-5 pt-4 border-t border-gray-100">
+            <button onclick="alert('Opening interactive web reader...')" class="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>[ Read Book ]</span>
+            </button>
+            <button onclick="alert('Downloading Clean_Code.pdf...')" class="p-2 border border-gray-200 hover:bg-gray-50 text-gray-700 rounded-xl cursor-pointer transition-colors" title="Download PDF">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
           </div>
         </div>
 
+        <!-- Book Card 2 -->
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="aspect-4/3 rounded-xl overflow-hidden mb-4 bg-gray-100">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Full Stack React" class="w-full h-full object-cover">
+            </div>
+            <span class="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
+              PDF Guide
+            </span>
+            <h3 class="font-bold text-gray-900 text-base">Modern Next.js 15 & React Architecture</h3>
+            <p class="text-xs text-gray-500 mt-1">Author: Guillermo Rauch • Purchased: 12 Oct, 2026</p>
+          </div>
+
+          <div class="flex items-center gap-2 mt-5 pt-4 border-t border-gray-100">
+            <button onclick="alert('Opening interactive web reader...')" class="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>[ Read Book ]</span>
+            </button>
+            <button onclick="alert('Downloading Nextjs_Guide.pdf...')" class="p-2 border border-gray-200 hover:bg-gray-50 text-gray-700 rounded-xl cursor-pointer transition-colors" title="Download PDF">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 5. ADMIN ORDERS MANAGEMENT TABLE (/admin/orders) -->
+    <!-- ======================================================================= -->
+    <section id="page-admin" class="demo-page space-y-6 hidden">
+      <!-- Admin Header (Matching AdminBlog.tsx / AdminCourses.tsx) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Thumbnail Image URL *</label>
-          <input type="url" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]" />
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-2xl font-bold text-gray-900">Book Orders Management</h1>
+            <span class="bg-blue-50 text-blue-600 text-xs font-semibold px-2.5 py-0.5 rounded-full">12 Orders</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Track physical shipments, COD collection pipelines, and digital activations.</p>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Course Description *</label>
-          <textarea rows="3" placeholder="Brief overview of what students will achieve..." class="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#0ea5e9]"></textarea>
-        </div>
+        <button class="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-xs cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Export CSV</span>
+        </button>
+      </div>
 
-        <div class="flex gap-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('createCourseModal')" class="flex-1 py-2.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl cursor-pointer">Cancel</button>
-          <button type="submit" class="flex-1 py-2.5 text-xs font-semibold bg-[#0ea5e9] hover:bg-sky-600 text-white rounded-xl shadow-xs cursor-pointer">Publish Course</button>
+      <!-- Top Tabs for Filtering (Exact from user prompt) -->
+      <div class="flex items-center gap-2 border-b border-gray-200 pb-3 text-xs font-semibold">
+        <button onclick="filterAdmin('all')" id="btn-flt-all" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer">
+          All Orders (12)
+        </button>
+        <button onclick="filterAdmin('hardcopy')" id="btn-flt-hard" class="px-3.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-200 cursor-pointer">
+          📦 Hardcopy Shipments (8)
+        </button>
+        <button onclick="filterAdmin('digital')" id="btn-flt-digi" class="px-3.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-200 cursor-pointer">
+          💻 Digital Orders (4)
+        </button>
+      </div>
+
+      <!-- Admin Table (Matching CourseTable.tsx) -->
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-gray-100 bg-gray-50/70 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                <th class="py-3.5 px-4">Order ID</th>
+                <th class="py-3.5 px-4">Customer Name & Phone</th>
+                <th class="py-3.5 px-4">Items Summary</th>
+                <th class="py-3.5 px-4">Total Bill</th>
+                <th class="py-3.5 px-4 text-emerald-600">Paid Online</th>
+                <th class="py-3.5 px-4 text-amber-700">COD to Collect</th>
+                <th class="py-3.5 px-4">Payment Status</th>
+                <th class="py-3.5 px-4">Delivery Status</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              
+              <!-- ROW 1: HYBRID ORDER -->
+              <tr class="hover:bg-gray-50/60 transition-colors adm-table-row" data-kind="hardcopy">
+                <td class="py-4 px-4 font-mono font-bold text-blue-600 text-xs">
+                  #ORD-2026-1042
+                  <span class="block font-sans text-[10px] text-gray-400 font-normal">Today, 12:15 PM</span>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="font-semibold text-gray-900 block text-xs">Arif Hassan</span>
+                  <span class="text-xs text-gray-400">01712-345678</span>
+                </td>
+                <td class="py-4 px-4">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-100">1x Soft</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-100">1x Hard</span>
+                  </div>
+                </td>
+                <td class="py-4 px-4 font-bold text-gray-900 text-xs">৳860</td>
+                <td class="py-4 px-4 font-bold text-emerald-600 text-xs">৳200</td>
+                <td class="py-4 px-4 font-bold text-amber-700 text-xs">৳600</td>
+                <td class="py-4 px-4">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
+                    Partially Paid
+                  </span>
+                </td>
+                <td class="py-4 px-4">
+                  <select class="px-2.5 py-1 text-xs font-semibold bg-gray-50 border border-gray-200 rounded-lg outline-none text-gray-700 cursor-pointer">
+                    <option value="PENDING">PENDING</option>
+                    <option value="SHIPPED">SHIPPED</option>
+                    <option value="DELIVERED">DELIVERED</option>
+                    <option value="RETURNED">RETURNED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                  </select>
+                </td>
+                <td class="py-4 px-4 text-right">
+                  <button class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer" title="View details">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- ROW 2: DIGITAL ORDER -->
+              <tr class="hover:bg-gray-50/60 transition-colors adm-table-row" data-kind="digital">
+                <td class="py-4 px-4 font-mono font-bold text-blue-600 text-xs">
+                  #ORD-2026-1041
+                  <span class="block font-sans text-[10px] text-gray-400 font-normal">Yesterday</span>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="font-semibold text-gray-900 block text-xs">Tanzid Ahmed</span>
+                  <span class="text-xs text-gray-400">01823-998877</span>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-100">2x Soft</span>
+                </td>
+                <td class="py-4 px-4 font-bold text-gray-900 text-xs">৳500</td>
+                <td class="py-4 px-4 font-bold text-emerald-600 text-xs">৳500</td>
+                <td class="py-4 px-4 text-xs text-gray-400">৳0</td>
+                <td class="py-4 px-4">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+                    Completed
+                  </span>
+                </td>
+                <td class="py-4 px-4">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+                    Instant Access
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-right">
+                  <button class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
         </div>
-      </form>
-    </div>
+      </div>
+    </section>
+
   </div>
 
-  <!-- Interactive JavaScript -->
+  <!-- ========================================================================= -->
+  <!-- REAL EDUTECH FOOTER (1:1 Match with Footer.tsx) -->
+  <!-- ========================================================================= -->
+  <footer class="bg-[#0F172A] text-white py-12 mt-12 border-t border-gray-800">
+    <div class="max-w-[1256px] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="text-3xl font-bold text-sky-500">EduTech</p>
+        <p class="text-xs text-gray-400 mt-1">Leading online education, digital eBooks and physical book delivery platform.</p>
+      </div>
+      <p class="text-xs text-gray-500">© 2026 EduTech Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT LOGIC (Interactive Tab & State Switching) -->
+  <!-- ========================================================================= -->
   <script>
+    // Initialize Lucide icons
     lucide.createIcons();
 
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
+    // 1. Page Switcher Function
+    function showPage(pageId) {
+      document.querySelectorAll('.demo-page').forEach(page => page.classList.add('hidden'));
+      const activePage = document.getElementById('page-' + pageId);
+      if (activePage) activePage.classList.remove('hidden');
+
+      // Update Toolbar Buttons
+      const tabs = ['cart', 'checkout', 'success', 'library', 'admin'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        if (btn) {
+          if (t === pageId) {
+            btn.className = "px-3 py-1 rounded-md font-semibold text-white bg-blue-600 transition-colors cursor-pointer";
+          } else {
+            btn.className = "px-3 py-1 rounded-md font-semibold text-gray-300 hover:text-white transition-colors cursor-pointer";
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+    // 2. Cart State Simulator
+    let currentCartMode = 'mixed';
+    function applyCartState(mode) {
+      currentCartMode = mode;
+
+      const btnMixed = document.getElementById('btn-state-mixed');
+      const btnSoft = document.getElementById('btn-state-soft');
+      const btnHard = document.getElementById('btn-state-hard');
+
+      [btnMixed, btnSoft, btnHard].forEach(b => {
+        b.className = "px-2.5 py-1 rounded-lg text-gray-600 hover:bg-gray-100 cursor-pointer";
+      });
+
+      const softCard = document.getElementById('item-softcopy-card');
+      const hardCard = document.getElementById('item-hardcopy-card');
+      const hardRow = document.getElementById('summary-hardcopy-subtotal');
+      const shipRow = document.getElementById('summary-shipping-fee');
+      const grandTotal = document.getElementById('cart-grand-total');
+      const qtyLabel = document.getElementById('cart-qty-label');
+
+      // Checkout elements
+      const mixedAlert = document.getElementById('checkout-mixed-alert');
+      const shippingSection = document.getElementById('checkout-shipping-section');
+      const softOnlyNotice = document.getElementById('checkout-softonly-notice');
+      const optHybridCard = document.getElementById('card-opt-hybrid');
+      const optCodCard = document.getElementById('card-opt-cod');
+
+      if (mode === 'mixed') {
+        btnMixed.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold cursor-pointer";
+        softCard.style.display = 'block';
+        hardCard.style.display = 'block';
+        hardRow.style.display = 'flex';
+        shipRow.style.display = 'flex';
+        grandTotal.innerText = '৳860';
+        qtyLabel.innerText = '2 items';
+
+        mixedAlert.style.display = 'flex';
+        shippingSection.style.display = 'block';
+        softOnlyNotice.style.display = 'none';
+        optHybridCard.style.display = 'block';
+        optCodCard.style.display = 'block';
+        selectPayOption('full');
+      } else if (mode === 'softonly') {
+        btnSoft.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold cursor-pointer";
+        softCard.style.display = 'block';
+        hardCard.style.display = 'none';
+        hardRow.style.display = 'none';
+        shipRow.style.display = 'none';
+        grandTotal.innerText = '৳250';
+        qtyLabel.innerText = '1 item';
+
+        mixedAlert.style.display = 'none';
+        shippingSection.style.display = 'none';
+        softOnlyNotice.style.display = 'flex';
+        optHybridCard.style.display = 'none';
+        optCodCard.style.display = 'none';
+        selectPayOption('full');
+      } else if (mode === 'hardonly') {
+        btnHard.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold cursor-pointer";
+        softCard.style.display = 'none';
+        hardCard.style.display = 'block';
+        hardRow.style.display = 'flex';
+        shipRow.style.display = 'flex';
+        grandTotal.innerText = '৳610';
+        qtyLabel.innerText = '1 item';
+
+        mixedAlert.style.display = 'none';
+        shippingSection.style.display = 'block';
+        softOnlyNotice.style.display = 'none';
+        optHybridCard.style.display = 'none';
+        optCodCard.style.display = 'block';
+        selectPayOption('full');
+      }
+      lucide.createIcons();
     }
 
-    function openCurriculumModal(courseTitle, courseId) {
-      document.getElementById('curriculumModalTitle').innerText = courseTitle;
-      openModal('curriculumModal');
-    }
+    // 3. Payment Option Selection (Dynamic calculation)
+    function selectPayOption(opt) {
+      const badge = document.getElementById('badge-selected-method');
+      const payNow = document.getElementById('label-pay-now');
+      const payLater = document.getElementById('label-pay-later');
+      const btnText = document.getElementById('btn-checkout-submit-text');
 
-    function openAddLessonModal(sectionTitle, sectionId) {
-      document.getElementById('addLessonTargetSection').innerText = sectionTitle;
-      openModal('addLessonModal');
-    }
+      const cardFull = document.getElementById('card-opt-full');
+      const cardHybrid = document.getElementById('card-opt-hybrid');
+      const cardCod = document.getElementById('card-opt-cod');
 
-    function toggleAccordion(headerElement) {
-      const parent = headerElement.closest('.accordion-item');
-      const content = parent.querySelector('.accordion-content');
-      const chevron = parent.querySelector('.chevron-icon');
+      [cardFull, cardHybrid, cardCod].forEach(c => {
+        c.className = "block p-4 rounded-xl border border-gray-200 hover:border-gray-300 bg-white cursor-pointer transition-all option-card";
+      });
 
-      if (content.classList.contains('hidden')) {
-        content.classList.remove('hidden');
-        chevron.style.transform = 'rotate(0deg)';
-      } else {
-        content.classList.add('hidden');
-        chevron.style.transform = 'rotate(-90deg)';
+      if (opt === 'full') {
+        cardFull.className = "block p-4 rounded-xl border-2 border-blue-600 bg-blue-50/40 cursor-pointer transition-all option-card";
+        badge.innerText = 'Full Online';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100';
+        payNow.innerText = (currentCartMode === 'softonly') ? '৳250' : (currentCartMode === 'hardonly') ? '৳610' : '৳860';
+        payLater.innerText = '৳0';
+        btnText.innerText = 'Place Order & Pay ' + payNow.innerText;
+      } else if (opt === 'hybrid') {
+        cardHybrid.className = "block p-4 rounded-xl border-2 border-blue-600 bg-blue-50/40 cursor-pointer transition-all option-card";
+        badge.innerText = 'Hybrid (Online + COD)';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100';
+        payNow.innerText = '৳200';
+        payLater.innerText = '৳600';
+        btnText.innerText = 'Pay ৳200 Online & Place Order';
+      } else if (opt === 'cod') {
+        cardCod.className = "block p-4 rounded-xl border-2 border-blue-600 bg-blue-50/40 cursor-pointer transition-all option-card";
+        badge.innerText = 'Full COD';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700';
+        payNow.innerText = '৳0';
+        payLater.innerText = (currentCartMode === 'hardonly') ? '৳610' : '৳860';
+        btnText.innerText = 'Place Order (' + payLater.innerText + ' Cash Due on Delivery)';
       }
     }
 
-    function toggleAllAccordions(expand) {
-      document.querySelectorAll('.accordion-item').forEach(item => {
-        const content = item.querySelector('.accordion-content');
-        const chevron = item.querySelector('.chevron-icon');
-        if (expand) {
-          content.classList.remove('hidden');
-          chevron.style.transform = 'rotate(0deg)';
-        } else {
-          content.classList.add('hidden');
-          chevron.style.transform = 'rotate(-90deg)';
-        }
+    function removeBook(type) {
+      if (type === 'soft') {
+        applyCartState('hardonly');
+      } else {
+        applyCartState('softonly');
+      }
+    }
+
+    function resetCartItems() {
+      applyCartState('mixed');
+    }
+
+    // 4. Admin Filter
+    function filterAdmin(kind) {
+      const rows = document.querySelectorAll('.adm-table-row');
+      const btnAll = document.getElementById('btn-flt-all');
+      const btnHard = document.getElementById('btn-flt-hard');
+      const btnDigi = document.getElementById('btn-flt-digi');
+
+      [btnAll, btnHard, btnDigi].forEach(b => {
+        b.className = "px-3.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-200 cursor-pointer";
       });
+
+      if (kind === 'all') {
+        btnAll.className = "px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer";
+        rows.forEach(r => r.style.display = '');
+      } else if (kind === 'hardcopy') {
+        btnHard.className = "px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer";
+        rows.forEach(r => {
+          r.style.display = (r.dataset.kind === 'hardcopy') ? '' : 'none';
+        });
+      } else if (kind === 'digital') {
+        btnDigi.className = "px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer";
+        rows.forEach(r => {
+          r.style.display = (r.dataset.kind === 'digital') ? '' : 'none';
+        });
+      }
     }
   </script>
+
 </body>
 </html>

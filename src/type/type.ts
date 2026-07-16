@@ -50,28 +50,35 @@ export interface ICourseOverview {
 }
 
 export interface ICourse {
-  _id: string
-  title: string
-  price: number
-  thumbnail: string
-  category: string
-  subject: string
-  level: string
-  classLevel: string
-  language: string
-  duration: number
-  studentsEnrolled: number
-  averageRating: number
-  instructor: IInstructor
-  tags: string[]
-  overview: ICourseOverview
-  createdAt: string
-  updatedAt: string
+  id?: string;
+  _id?: string;
+  title: string;
+  price: number;
+  thumbnail: string;
+  category: string;
+  subject: string;
+  level: string;
+  classLevel: string;
+  language: string;
+  duration?: number;
+  studentsEnrolled?: number;
+  averageRating?: number;
+  instructor?: IInstructor;
+  tags?: string[];
+  overview?: ICourseOverview;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface ICourseCartItem {
-  _id: string
-  course: ICourse   // ✅ full course object
+  id?: string;
+  _id?: string;
+  cartId?: string;
+  courseId?: string;
+  title?: string;
+  price?: number;
+  thumbnail?: string;
+  course?: ICourse;
 }
 
 
