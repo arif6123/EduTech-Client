@@ -95,11 +95,7 @@ export default function CourseCart() {
             key="cart-layout"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{
-              opacity: 0,
-              scale: 0.8,
-              transition: { duration: 0.28, ease: "easeInOut" },
-            }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
           >
             {/* Left Column: Course Item Cards */}
@@ -209,8 +205,8 @@ export default function CourseCart() {
               </AnimatePresence>
             </div>
 
-        {/* Right Column: Coupon & Order Summary */}
-        <div className="lg:col-span-4 space-y-6">
+        {/* Right Column: Coupon & Order Summary (Sticky under navbar on scroll) */}
+        <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
           {/* Coupon Code Card */}
           <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-2">
@@ -228,14 +224,14 @@ export default function CourseCart() {
               <button
                 type="button"
                 onClick={() => setCoupon("EDU10")}
-                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition-colors"
+                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Coupon : EDU10
               </button>
               <button
                 type="button"
                 onClick={() => setCoupon("FLAT500")}
-                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition-colors"
+                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Coupon : FLAT500
               </button>
@@ -245,12 +241,12 @@ export default function CourseCart() {
               <Input
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
-                placeholder="Enter Coupon Code"
-                className="rounded-xl border-gray-200 bg-gray-50/50 focus-visible:ring-blue-500"
+                placeholder="ENTER COUPON CODE"
+                className="rounded-xl border-gray-200 bg-gray-50/50 uppercase font-semibold text-xs focus-visible:ring-blue-500"
               />
               <Button
                 onClick={handleCouponApply}
-                className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium"
+                className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium text-xs cursor-pointer transition-colors"
               >
                 Apply
               </Button>

@@ -2,44 +2,57 @@ import { baseApi } from "@/redux/baseApi";
 
 export const cartApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    // ----------- COURSE -------------
     addCourseCart: builder.mutation({
       query: (courseId) => ({
         url: "/cart/course/add",
         method: "POST",
         data: courseId,
       }),
+      invalidatesTags: ["CART"],
     }),
-    // get course
+
     getCourseCart: builder.query({
       query: () => ({
         url: "/cart/course/me",
         method: "GET",
       }),
-      providesTags: ["CART"]
+      providesTags: ["CART"],
     }),
-    // delete course cart 
+
     deleteCourseCart: builder.mutation({
       query: (courseId) => ({
         url: `/cart/course/remove/${courseId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["CART"]
+      invalidatesTags: ["CART"],
     }),
-  // ----------- BOOK -------------
+
+    // ----------- BOOK -------------
     addBookCart: builder.mutation({
       query: (bookCartInfo) => ({
-        url: "/cart/book/add", // make sure endpoint matches backend
+        url: "/cart/book/add",
         method: "POST",
-        data: bookCartInfo, // 👈 use body instead of data
+        data: bookCartInfo,
       }),
+      invalidatesTags: ["BOOKCART"],
     }),
 
     removeBookFromCart: builder.mutation<void, string>({
       query: (bookId) => ({
-        url: `/cart/book/remove/${bookId}`, // matches your backend route
+        url: `/cart/book/remove/${bookId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["BOOKCART"]
+      invalidatesTags: ["BOOKCART"],
+    }),
+
+    updateBookCart: builder.mutation({
+      query: (payload: { bookId: string; quantity: number }) => ({
+        url: "/cart/book/update",
+        method: "PATCH",
+        data: payload,
+      }),
+      invalidatesTags: ["BOOKCART"],
     }),
 
     getBookCart: builder.query({
@@ -47,19 +60,18 @@ export const cartApi = baseApi.injectEndpoints({
         url: "/cart/book/me",
         method: "GET",
       }),
-      providesTags: ["BOOKCART"]
+      providesTags: ["BOOKCART"],
     }),
   }),
-
 });
 
 export const {
-    useGetCourseCartQuery,
-    useAddCourseCartMutation,
-    useDeleteCourseCartMutation,
+  useGetCourseCartQuery,
+  useAddCourseCartMutation,
+  useDeleteCourseCartMutation,
 
-
-    useGetBookCartQuery,
-    useAddBookCartMutation,
-    useRemoveBookFromCartMutation
+  useGetBookCartQuery,
+  useAddBookCartMutation,
+  useRemoveBookFromCartMutation,
+  useUpdateBookCartMutation,
 } = cartApi;

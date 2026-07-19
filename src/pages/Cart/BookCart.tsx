@@ -1,10 +1,26 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useGetBookCartQuery, useRemoveBookFromCartMutation } from "@/redux/features/cart/cart.api";
-import { X, Ticket, Receipt, Lock, ShoppingBag, Truck, ShieldCheck, Headphones } from "lucide-react";
+import {
+  useGetBookCartQuery,
+  useRemoveBookFromCartMutation,
+  useUpdateBookCartMutation,
+} from "@/redux/features/cart/cart.api";
+import {
+  X,
+  Ticket,
+  Receipt,
+  Lock,
+  ShoppingBag,
+  Truck,
+  ShieldCheck,
+  Headphones,
+  Zap,
+  Minus,
+  Plus,
+} from "lucide-react";
 import { toast } from "sonner";
 
 interface CartItem {
@@ -12,25 +28,33 @@ interface CartItem {
   _id?: string;
   bookId?: string;
   cartId?: string;
-  title: string;
+  title?: string;
+  author?: string;
   category?: string;
-  copyType?: string;
-  image: string;
-  price: number;
-  quantity: number;
+  copyType?: "Hardcopy" | "Softcopy" | string;
+  image?: string;
+  price?: number;
+  quantity?: number;
   book?: {
     id?: string;
     _id?: string;
-    title: string;
-    image: string;
-    price: number;
+    title?: string;
+    author?: string;
+    image?: string;
+    price?: number;
+    copyType?: string;
   };
 }
 
 export default function BookCart() {
+  const navigate = useNavigate();
+
   // Coupon state management
   const [coupon, setCoupon] = useState("");
   const [discount, setDiscount] = useState(0);
+
+  // Local quantity state for interactive responsiveness
+  const [quantities, setQuantities] = useState<Record<string, number>>({});
 
   // Track items actively animating out
   const [removingIds, setRemovingIds] = useState<string[]>([]);
@@ -38,24 +62,65 @@ export default function BookCart() {
   // Redux hooks for book cart query and removal mutation
   const { data } = useGetBookCartQuery(undefined);
   const [removeBookFromCart, { isLoading }] = useRemoveBookFromCartMutation();
+  const [updateBookCart] = useUpdateBookCartMutation();
 
-  const books = data?.data;
-  const items: CartItem[] = data?.data?.items || [];
+  const rawItems: CartItem[] = data?.data?.items || [];
 
   // Filter out items actively animating out
-  const visibleItems = items.filter((item) => {
+  const visibleItems = rawItems.filter((item) => {
     const id = item?.bookId || item?.book?.id || item?.book?._id || item?.id || item?._id;
     return id && !removingIds.includes(id);
   });
 
-  // Calculate pricing values
-  const itemsTotalPrice = books?.totalPrice || visibleItems.reduce((acc: number, curr: CartItem) => {
-    const itemPrice = curr.price || curr.book?.price || 0;
-    const itemQuantity = curr.quantity || 1;
-    return acc + itemPrice * itemQuantity;
-  }, 0);
+  // Helper to check copy type
+  const isSoftcopyItem = (item: CartItem) => {
+    const type = (item.copyType || item.book?.copyType || "").toLowerCase();
+    return type.includes("soft") || type.includes("digital") || type.includes("ebook") || type.includes("pdf");
+  };
 
-  const shippingFee = visibleItems.length > 0 ? 60 : 0;
+  // Helper to get item quantity
+  const getItemQty = (item: CartItem, id: string) => {
+    return quantities[id] ?? item.quantity ?? 1;
+  };
+
+  // Update item quantity locally and persist to backend
+  const handleUpdateQty = async (id: string, delta: number) => {
+    const current = quantities[id] ?? 1;
+    const next = Math.max(1, current + delta);
+    setQuantities((prev) => ({ ...prev, [id]: next }));
+
+    try {
+      await updateBookCart({ bookId: id, quantity: next }).unwrap();
+    } catch (err) {
+      console.error("Failed to update cart quantity:", err);
+    }
+  };
+
+  // Subtotals calculation
+  const softcopySubtotal = visibleItems
+    .filter(isSoftcopyItem)
+    .reduce((acc, curr) => {
+      const id = curr.bookId || curr.book?.id || curr.book?._id || curr.id || curr._id || "";
+      const price = curr.price || curr.book?.price || 0;
+      const qty = getItemQty(curr, id);
+      return acc + price * qty;
+    }, 0);
+
+  const hardcopySubtotal = visibleItems
+    .filter((item) => !isSoftcopyItem(item))
+    .reduce((acc, curr) => {
+      const id = curr.bookId || curr.book?.id || curr.book?._id || curr.id || curr._id || "";
+      const price = curr.price || curr.book?.price || 0;
+      const qty = getItemQty(curr, id);
+      return acc + price * qty;
+    }, 0);
+
+  const itemsTotalPrice = softcopySubtotal + hardcopySubtotal;
+  const hasHardcopy = visibleItems.some((item) => !isSoftcopyItem(item));
+  const hasSoftcopy = visibleItems.some(isSoftcopyItem);
+
+  // Business logic: Courier fee only if at least 1 Hardcopy exists
+  const shippingFee = hasHardcopy ? 60 : 0;
   const finalPrice = Math.max(0, itemsTotalPrice + shippingFee - discount);
 
   // Handle book removal with instant zoom-out motion animation
@@ -104,7 +169,9 @@ export default function BookCart() {
               <ShoppingBag className="w-8 h-8" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-1">Your book cart is empty</h3>
-            <p className="text-sm text-gray-500 mb-6">Looks like you haven't added any books to your cart yet.</p>
+            <p className="text-sm text-gray-500 mb-6">
+              Looks like you haven't added any books to your cart yet.
+            </p>
             <Link to="/books">
               <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl">
                 Browse Books
@@ -116,14 +183,10 @@ export default function BookCart() {
             key="book-cart-layout"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{
-              opacity: 0,
-              scale: 0.8,
-              transition: { duration: 0.28, ease: "easeInOut" },
-            }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
           >
-            {/* Left Column: Book Item Cards & Trust Features */}
+            {/* Left Column: Book Item Cards & Trust Features (lg:col-span-8) */}
             <div className="lg:col-span-8 space-y-6">
               {/* Book item cards list */}
               <div className="space-y-4">
@@ -132,10 +195,15 @@ export default function BookCart() {
                     const bookId =
                       item?.bookId || item?.book?.id || item?.book?._id || item?.id || item?._id || "";
                     const displayImage =
-                      item.image || item.book?.image || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300";
-                    const displayTitle = item.title || item.book?.title || "Book";
+                      item.image ||
+                      item.book?.image ||
+                      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300";
+                    const displayTitle = item.title || item.book?.title || "Book Title";
+                    const displayAuthor = item.author || item.book?.author || "Author";
                     const displayPrice = item.price || item.book?.price || 0;
-                    const displayType = item.copyType ? item.copyType.toUpperCase() : "HARDCOPY";
+                    const isSoft = isSoftcopyItem(item);
+                    const qty = getItemQty(item, bookId);
+                    const itemSubtotal = displayPrice * qty;
                     const uniqueKey = item.id || item._id || bookId;
 
                     return (
@@ -155,6 +223,7 @@ export default function BookCart() {
                         }}
                         className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow"
                       >
+                        {/* Top Section: Thumbnail, Badges, Title, Price & Delete */}
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex gap-4 sm:gap-6 items-start">
                             <img
@@ -163,25 +232,44 @@ export default function BookCart() {
                               className="w-20 h-28 sm:w-24 sm:h-32 rounded-xl object-cover shadow-sm flex-shrink-0"
                             />
                             <div className="space-y-1">
-                              <span className="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
-                                {displayType}
-                              </span>
+                              {/* Copy Type Badge & Sleek Micro-Tag */}
+                              <div className="flex items-center gap-2 flex-wrap mb-1">
+                                {isSoft ? (
+                                  <>
+                                    <span className="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                      💻 Digital eBook
+                                    </span>
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                      <Zap className="w-3 h-3" /> Instant Access
+                                    </span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <span className="inline-block bg-amber-50 text-amber-700 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                      📦 Hardcopy Book
+                                    </span>
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                                      <Truck className="w-3 h-3" /> 2-4 Days Courier
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+
                               <h3 className="font-semibold text-gray-900 text-base sm:text-lg line-clamp-2">
                                 {displayTitle}
                               </h3>
+                              <p className="text-xs text-gray-500">
+                                Author: {displayAuthor}
+                              </p>
                               <p className="font-bold text-lg text-gray-900 mt-1">
                                 ৳{displayPrice}
-                                {item.quantity && item.quantity > 1 && (
-                                  <span className="text-sm font-normal text-gray-500 ml-2">
-                                    × {item.quantity}
-                                  </span>
-                                )}
                               </p>
                             </div>
                           </div>
 
-                          {/* Soft Red Round Close/Delete Button */}
+                          {/* Round Red Delete Button */}
                           <button
+                            type="button"
                             onClick={() => !isLoading && bookId && handleDelete(bookId)}
                             disabled={isLoading}
                             aria-label="Remove book"
@@ -190,151 +278,229 @@ export default function BookCart() {
                             <X className="w-4 h-4" />
                           </button>
                         </div>
+
+                        {/* Divider */}
+                        <div className="border-t border-gray-100 my-4" />
+
+                        {/* Bottom Section: Format / Qty & Subtotal */}
+                        <div className="flex items-center justify-between">
+                          {isSoft ? (
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-medium text-gray-400">FORMAT:</span>
+                              <span className="text-xs font-semibold text-gray-700 bg-gray-100 px-2.5 py-1 rounded-md">
+                                Digital License (1 User)
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-3">
+                              <span className="text-sm font-medium text-gray-400">QTY</span>
+                              <div className="inline-flex items-center border border-gray-200 rounded-lg overflow-hidden bg-white">
+                                <button
+                                  type="button"
+                                  onClick={() => handleUpdateQty(bookId, -1)}
+                                  className="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer transition-colors"
+                                  aria-label="Decrease quantity"
+                                >
+                                  <Minus className="w-3.5 h-3.5" />
+                                </button>
+                                <span className="w-8 text-center text-sm font-semibold text-gray-800">
+                                  {qty}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleUpdateQty(bookId, 1)}
+                                  className="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer transition-colors"
+                                  aria-label="Increase quantity"
+                                >
+                                  <Plus className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="text-right">
+                            <span className="text-sm text-gray-500 mr-2">Subtotal</span>
+                            <span className="font-bold text-xl text-gray-900">৳{itemSubtotal}</span>
+                          </div>
+                        </div>
                       </motion.div>
                     );
                   })}
                 </AnimatePresence>
               </div>
 
-          {/* Trust Features Bar (Delivery, Shipping & Support) */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-gray-100">
-            {/* Feature 1: Estimated Delivery Time */}
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
-                <Truck className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900">Estimated Delivery Time</h4>
-                <p className="text-xs text-gray-500 mt-0.5">2-4 Business Days</p>
-              </div>
-            </div>
-
-            {/* Feature 2: Shipping Information */}
-            <div className="flex items-start gap-3.5 md:pl-6 pt-4 md:pt-0">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900">Shipping Information</h4>
-                <p className="text-xs text-gray-500 mt-0.5">Standard Shipping (৳60)</p>
-              </div>
-            </div>
-
-            {/* Feature 3: 24/7 Support */}
-            <div className="flex items-start gap-3.5 md:pl-6 pt-4 md:pt-0">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
-                <Headphones className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-gray-900">24/7 Support</h4>
-                <p className="text-xs text-gray-500 mt-0.5">We're here to help</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Coupon & Order Summary */}
-        <div className="lg:col-span-4 space-y-6">
-          {/* Coupon Code Card */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-            <div className="flex items-center gap-2 mb-2">
-              <Ticket className="w-5 h-5 text-blue-600" />
-              <h3 className="font-bold text-gray-900 text-lg">Coupon Code</h3>
-            </div>
-            <p className="text-sm text-gray-500 leading-relaxed mb-4">
-              Unlock amazing savings with our exclusive coupons! Enjoy instant
-              discounts, whether it's a percentage off, flat reduction, or even
-              free shipping.
-            </p>
-
-            {/* Quick Coupon Codes */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              <button
-                type="button"
-                onClick={() => setCoupon("EDU10")}
-                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition-colors"
-              >
-                Coupon : EDU10
-              </button>
-              <button
-                type="button"
-                onClick={() => setCoupon("FLAT500")}
-                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition-colors"
-              >
-                Coupon : FLAT500
-              </button>
-            </div>
-
-            <div className="flex gap-2">
-              <Input
-                value={coupon}
-                onChange={(e) => setCoupon(e.target.value)}
-                placeholder="Enter Coupon Code"
-                className="rounded-xl border-gray-200 bg-gray-50/50 focus-visible:ring-blue-500"
-              />
-              <Button
-                onClick={handleCouponApply}
-                className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium"
-              >
-                Apply
-              </Button>
-            </div>
-          </div>
-
-          {/* Order Summary Card */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
-            <div className="flex items-center gap-2 mb-4">
-              <Receipt className="w-5 h-5 text-gray-900" />
-              <h3 className="font-bold text-gray-900 text-lg">Order Summary</h3>
-            </div>
-
-            <div className="space-y-3 mb-4">
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Items ({visibleItems.length})</span>
-                <span className="font-medium text-gray-900">৳{itemsTotalPrice}</span>
-              </div>
-
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Shipping Fee</span>
-                <span className="font-medium text-gray-900">৳{shippingFee}</span>
-              </div>
-
-              {discount > 0 && (
-                <div className="flex justify-between text-sm text-emerald-600 font-medium">
-                  <span>Discount</span>
-                  <span>-৳{discount}</span>
+              {/* Trust Features Bar (Delivery, Shipping & Support) */}
+              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                    <Truck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-900">Courier Shipping</h4>
+                    <p className="text-xs text-gray-500 mt-0.5">2-4 Business Days with SMS tracking</p>
+                  </div>
                 </div>
-              )}
-            </div>
 
-            <div className="border-t border-gray-100 pt-4 mb-6">
-              <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-900 text-base">Total Amount</span>
-                <span className="font-bold text-2xl text-blue-600">৳{finalPrice}</span>
+                <div className="flex items-start gap-3.5 md:pl-6 pt-4 md:pt-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-900">Instant Digital Delivery</h4>
+                    <p className="text-xs text-gray-500 mt-0.5">eBooks unlocked in library right away</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 md:pl-6 pt-4 md:pt-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                    <Headphones className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-900">Hybrid COD Support</h4>
+                    <p className="text-xs text-gray-500 mt-0.5">Pay softcopy online & hardcopy COD</p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Checkout Action Button */}
-            <Button
-              onClick={() => {
-                toast.info("Proceeding to book checkout...");
-              }}
-              disabled={visibleItems.length === 0}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-base h-auto"
-            >
-              <Lock className="w-4 h-4" />
-              Proceed to Checkout
-            </Button>
+            {/* Right Column: Coupon & Order Summary (Sticky under navbar on scroll) */}
+            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
+              {/* Coupon Code Card (1:1 with User Screenshot) */}
+              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <Ticket className="w-5 h-5 text-blue-600" />
+                  <h3 className="font-bold text-gray-900 text-lg">Coupon Code</h3>
+                </div>
+                <p className="text-xs text-gray-500 leading-relaxed mb-4">
+                  Unlock amazing savings with our exclusive coupons! Enjoy instant
+                  discounts, whether it's a percentage off, flat reduction, or even
+                  free shipping.
+                </p>
 
-            <p className="text-xs text-gray-400 text-center mt-3">
-              By proceeding, you agree to our{" "}
-              <span className="text-blue-600 cursor-pointer hover:underline">Terms of Service</span>.
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    )}
-  </AnimatePresence>
-</div>
+                {/* Quick Coupon Codes */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <button
+                    type="button"
+                    onClick={() => setCoupon("EDU10")}
+                    className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
+                  >
+                    Coupon : EDU10
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCoupon("FLAT500")}
+                    className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
+                  >
+                    Coupon : FLAT500
+                  </button>
+                </div>
+
+                <div className="flex gap-2">
+                  <Input
+                    value={coupon}
+                    onChange={(e) => setCoupon(e.target.value)}
+                    placeholder="ENTER COUPON CODE"
+                    className="rounded-xl border-gray-200 bg-gray-50/50 uppercase font-semibold text-xs focus-visible:ring-blue-500"
+                  />
+                  <Button
+                    onClick={handleCouponApply}
+                    className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium text-xs cursor-pointer transition-colors"
+                  >
+                    Apply
+                  </Button>
+                </div>
+              </div>
+
+              {/* Order Summary Card */}
+              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+                <div className="flex items-center gap-2 mb-4">
+                  <Receipt className="w-5 h-5 text-gray-900" />
+                  <h3 className="font-bold text-gray-900 text-lg">Order Summary</h3>
+                </div>
+
+                <div className="space-y-3 mb-4 text-sm text-gray-600">
+                  {/* Dynamic subtotals breakdown for Mixed Cart */}
+                  {hasSoftcopy && hasHardcopy ? (
+                    <>
+                      <div className="flex justify-between">
+                        <span>Subtotal (Softcopies)</span>
+                        <span className="font-medium text-gray-900">৳{softcopySubtotal}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Subtotal (Hardcopies)</span>
+                        <span className="font-medium text-gray-900">৳{hardcopySubtotal}</span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex justify-between">
+                      <span>Items ({visibleItems.length})</span>
+                      <span className="font-medium text-gray-900">৳{itemsTotalPrice}</span>
+                    </div>
+                  )}
+
+                  {/* Shipping Fee (Free for softcopy only!) */}
+                  <div className="flex justify-between">
+                    <span>Shipping Fee (Courier)</span>
+                    <span className="font-medium text-gray-900">
+                      {hasHardcopy ? `৳${shippingFee}` : "৳0 (Free)"}
+                    </span>
+                  </div>
+
+                  {discount > 0 && (
+                    <div className="flex justify-between text-emerald-600 font-medium">
+                      <span>Discount</span>
+                      <span>-৳{discount}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t border-gray-100 pt-4 mb-4">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-gray-900 text-base">Total Amount</span>
+                    <span className="font-bold text-2xl text-blue-600">৳{finalPrice}</span>
+                  </div>
+                </div>
+
+                {/* Smart Cart-Level Delivery Notice */}
+                {hasHardcopy ? (
+                  <div className="mb-5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-900 flex items-start gap-2.5">
+                    <Truck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                    <p className="leading-relaxed">
+                      <strong className="font-semibold text-amber-950">Shipping Notice:</strong> Contains physical books. Courier delivery address will be selected at checkout.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mb-5 p-3 rounded-xl bg-blue-50/80 border border-blue-200/70 text-xs text-blue-900 flex items-start gap-2.5">
+                    <Zap className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <p className="leading-relaxed">
+                      <strong className="font-semibold text-blue-950">Instant Digital Access:</strong> Softcopy eBooks are unlocked immediately in your library upon checkout. No address needed!
+                    </p>
+                  </div>
+                )}
+
+                {/* Checkout Action Button */}
+                <Button
+                  onClick={() => {
+                    navigate("/checkout?type=book");
+                  }}
+                  disabled={visibleItems.length === 0}
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-base h-auto cursor-pointer transition-all"
+                >
+                  <Lock className="w-4 h-4" />
+                  Proceed to Checkout
+                </Button>
+
+                <p className="text-xs text-gray-400 text-center mt-3">
+                  By proceeding, you agree to our{" "}
+                  <span className="text-blue-600 cursor-pointer hover:underline">
+                    Terms of Service
+                  </span>.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
