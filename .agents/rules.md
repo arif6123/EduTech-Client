@@ -10,4 +10,4 @@
 
 6. If i tell you to read anything then just read those things perfeclty. no need suggestion or other explaination. just perfectly read my given things and tell you just read all things perfectly
 
-7. Text, color, padding, radius and those types of things should be match my design pattern
+7. Allingment left and right, Text, size, color, padding, radius and those types of things should be match my design pattern
