@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech - Exam Section Ultimate Visualization (Class 8–12)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    }
+    /* Hide scrollbars for clean UI */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-gray-900 min-h-screen flex flex-col antialiased">
+
+  <!-- ========================================================================= -->
+  <!-- 1. NAVBAR (1:1 with EduTech Standard Design) -->
+  <!-- ========================================================================= -->
+  <header class="w-full sticky top-0 z-40 transition-all duration-300 mx-auto border-b bg-white">
+    <div class="max-w-[1256px] mx-auto flex h-16 items-center justify-between gap-4 px-4">
+      <!-- Left: Logo -->
+      <div class="flex items-center gap-2">
+        <span class="text-3xl font-bold text-sky-500 cursor-pointer">EduTech</span>
+      </div>
+
+      <!-- Middle: Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Home</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Courses</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Books</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-semibold text-sky-600 border-b-2 border-sky-500">Exams</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Forum</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Resources</a>
+        <a href="#" class="py-1.5 transition-colors text-[14px] font-medium text-gray-600 hover:text-gray-900">Blogs</a>
+      </nav>
+
+      <!-- Right: User Avatar / Wallet / Notifications -->
+      <div class="flex items-center gap-3">
+        <!-- Credit Wallet Badge (Click to open Top-up Modal) -->
+        <button onclick="openCreditModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors cursor-pointer text-xs font-bold text-amber-900 shadow-2xs" title="Your Credit Wallet">
+          <span class="text-amber-600">🪙</span>
+          <span id="nav-credit-count">15 Credits</span>
+          <span class="text-[11px] bg-amber-200/80 text-amber-950 px-1.5 py-0.2 rounded-full font-semibold">+ Top-up</span>
+        </button>
+
+        <!-- Notification Bell with Badge 2 -->
+        <button class="relative p-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors cursor-pointer" title="Notifications">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-1 right-1 bg-black text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">2</span>
+        </button>
+
+        <!-- User Profile Pill -->
+        <div class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full border border-gray-200 bg-white">
+          <span class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">M</span>
+          <span class="text-xs font-semibold text-gray-800">Admin User</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN CONTAINER -->
+  <!-- ========================================================================= -->
+  <main class="grow-1 max-w-[1256px] w-full mx-auto px-4 py-8 space-y-6">
+
+    <!-- Clean Top Header with Integrated Class Filter -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Exams & Model Tests</h1>
+        <p class="text-sm text-gray-500 mt-0.5">
+          Class 8–12 Live Competitions, AI Practice Generator & National Leaderboard
+        </p>
+      </div>
+
+      <!-- Compact Segmented Class Switcher -->
+      <div class="flex items-center gap-1 p-1 bg-white rounded-xl border border-gray-200/80 shadow-2xs self-start lg:self-auto overflow-x-auto">
+        <button onclick="filterClass('all', this)" class="class-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer transition-colors">All</button>
+        <button onclick="filterClass('8', this)" class="class-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:text-gray-900 cursor-pointer transition-colors">Class 8</button>
+        <button onclick="filterClass('9', this)" class="class-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:text-gray-900 cursor-pointer transition-colors">Class 9</button>
+        <button onclick="filterClass('10', this)" class="class-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:text-gray-900 cursor-pointer transition-colors">Class 10</button>
+        <button onclick="filterClass('11', this)" class="class-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:text-gray-900 cursor-pointer transition-colors">Class 11</button>
+        <button onclick="filterClass('12', this)" class="class-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:text-gray-900 cursor-pointer transition-colors">Class 12</button>
+      </div>
+    </div>
+
+    <!-- Clean Tabs Navigation (1:1 with Cart.tsx) -->
+    <div class="border-b border-gray-200">
+      <div class="flex gap-8">
+        <button onclick="switchTab('live')" id="tab-btn-live" class="tab-btn pb-3 text-sm font-bold text-blue-600 border-b-2 border-blue-600 flex items-center gap-2 cursor-pointer transition-colors">
+          <span>Live & Scheduled Exams</span>
+          <span class="text-xs bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-full border border-blue-100">3</span>
+        </button>
+
+        <button onclick="switchTab('ai')" id="tab-btn-ai" class="tab-btn pb-3 text-sm font-medium text-gray-500 hover:text-gray-800 flex items-center gap-2 cursor-pointer transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>AI Practice Generator</span>
+        </button>
+
+        <button onclick="switchTab('leaderboard')" id="tab-btn-leaderboard" class="tab-btn pb-3 text-sm font-medium text-gray-500 hover:text-gray-800 flex items-center gap-2 cursor-pointer transition-colors">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span>Leaderboard & History</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: LIVE & SCHEDULED EXAMS -->
+    <!-- ========================================================================= -->
+    <div id="tab-content-live" class="space-y-6">
+
+      <!-- Hero Banner: Live Ongoing Exam Right Now -->
+      <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl"></div>
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-red-500 text-white animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-white"></span> LIVE NOW
+              </span>
+              <span class="text-xs bg-white/10 px-2.5 py-1 rounded-full font-medium border border-white/15">Class 10 • সাধারণ গণিত</span>
+            </div>
+            <h2 class="text-xl font-bold">সারাদেশব্যাপী মেগা মডেল টেস্ট: ত্রিকোণমিতি ও পরিমিতি</h2>
+            <p class="text-xs text-blue-200 leading-relaxed max-w-2xl">
+              সারা দেশের ১,৪২০ জন পরীক্ষার্থীর সাথে একই সময়ে লাইভ অংশগ্রহণ করুন। র্যাংক ও রেজাল্ট সাথে সাথে পাবেন।
+            </p>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-blue-100 pt-1">
+              <span>⏱️ ২৫ মিনিট</span>
+              <span>•</span>
+              <span>📝 ২৫টি প্রশ্ন</span>
+              <span>•</span>
+              <span>⚠️ নেগেটিভ মার্কিং -০.২৫</span>
+              <span>•</span>
+              <span>👥 ১,৪২০ জন পরীক্ষার্থী যুক্ত</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-end gap-3 w-full lg:w-auto">
+            <!-- Countdown -->
+            <div class="bg-white/10 border border-white/20 px-4 py-2 rounded-xl text-center">
+              <span class="text-[10px] text-blue-200 block uppercase font-semibold">পরীক্ষা শেষ হতে বাকি:</span>
+              <span class="text-xl font-mono font-extrabold text-amber-300">18m : 42s</span>
+            </div>
+            <!-- Action Button -->
+            <button onclick="startExam('সারাদেশব্যাপী মেগা মডেল টেস্ট: ত্রিকোণমিতি ও পরিমিতি', 'Class 10', 25, 25)" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md cursor-pointer flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>পরীক্ষায় অংশ নিন (Live Exam)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Scheduled Exam Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calendar-clock" class="w-5 h-5 text-gray-900"></i>
+            <h3 class="font-bold text-gray-900 text-lg">Upcoming Scheduled Routine</h3>
+          </div>
+          <span class="text-xs text-gray-500 font-medium">Auto Countdown Timer Enabled</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Exam Card 1 (Class 9) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between" data-class="9">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs bg-blue-50 text-blue-600 border border-blue-100 px-2.5 py-0.5 rounded-lg font-bold">Class 9</span>
+                <span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-md">কাল রাত ৮:০০ টা</span>
+              </div>
+              <h4 class="font-bold text-gray-900 text-base mb-1">পদার্থবিজ্ঞান: বল ও গতিবিদ্যা</h4>
+              <p class="text-xs text-gray-500 mb-4">অধ্যায় ৩ ও ৪ এর পূর্ণাঙ্গ বোর্ড স্ট্যান্ডার্ড এমসিকিউ মডেল টেস্ট।</p>
+              
+              <div class="space-y-2 text-xs text-gray-600 mb-4 bg-gray-50/70 p-3 rounded-xl border border-gray-100">
+                <div class="flex justify-between">
+                  <span>Questions & Time:</span>
+                  <span class="font-bold text-gray-900">২০ টি প্রশ্ন • ২০ মিনিট</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Registered Students:</span>
+                  <span class="font-bold text-blue-600">৮৪৫ জন</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Negative Marking:</span>
+                  <span class="font-medium text-amber-700">-০.২৫</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                <span>Starts in:</span>
+                <span class="font-mono font-bold text-blue-600">22h : 15m : 10s</span>
+              </div>
+              <button onclick="registerExam(this)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 font-semibold py-2.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+                <span>Register for Exam (Free)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Card 2 (Class 10) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between" data-class="10">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs bg-blue-50 text-blue-600 border border-blue-100 px-2.5 py-0.5 rounded-lg font-bold">Class 10 (SSC)</span>
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md">শনিবার রাত ৯:০০ টা</span>
+              </div>
+              <h4 class="font-bold text-gray-900 text-base mb-1">রসায়ন: মৌলের পর্যায়বৃত্ত ধর্ম ও বন্ধন</h4>
+              <p class="text-xs text-gray-500 mb-4">অধ্যায় ৪ ও ৫ এর বোর্ড ফাইনাল স্পেশাল সুপার এমসিকিউ টেস্ট।</p>
+              
+              <div class="space-y-2 text-xs text-gray-600 mb-4 bg-gray-50/70 p-3 rounded-xl border border-gray-100">
+                <div class="flex justify-between">
+                  <span>Questions & Time:</span>
+                  <span class="font-bold text-gray-900">২৫ টি প্রশ্ন • ২৫ মিনিট</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Registered Students:</span>
+                  <span class="font-bold text-blue-600">১,১৫০ জন</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Negative Marking:</span>
+                  <span class="font-medium text-amber-700">-০.২৫</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                <span>Starts in:</span>
+                <span class="font-mono font-bold text-blue-600">46h : 30m : 00s</span>
+              </div>
+              <button onclick="registerExam(this)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 font-semibold py-2.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+                <span>Register for Exam (Free)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Card 3 (Class 12 - HSC) -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between" data-class="12">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs bg-purple-50 text-purple-700 border border-purple-100 px-2.5 py-0.5 rounded-lg font-bold">Class 12 (HSC)</span>
+                <span class="text-xs font-bold text-purple-700 bg-purple-50 border border-purple-100 px-2 py-0.5 rounded-md">রবিবার সন্ধ্যা ৭:০০ টা</span>
+              </div>
+              <h4 class="font-bold text-gray-900 text-base mb-1">উচ্চতর গণিত ২য় পত্র: কণিক ও দ্বিপদী</h4>
+              <p class="text-xs text-gray-500 mb-4">অধ্যায় ৬ ও ৭ এর পূর্ণাঙ্গ প্র্যাকটিস মডেল টেস্ট।</p>
+              
+              <div class="space-y-2 text-xs text-gray-600 mb-4 bg-gray-50/70 p-3 rounded-xl border border-gray-100">
+                <div class="flex justify-between">
+                  <span>Questions & Time:</span>
+                  <span class="font-bold text-gray-900">২৫ টি প্রশ্ন • ২৫ মিনিট</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Registered Students:</span>
+                  <span class="font-bold text-blue-600">৯২০ জন</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Negative Marking:</span>
+                  <span class="font-medium text-amber-700">-০.২৫</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                <span>Starts in:</span>
+                <span class="font-mono font-bold text-blue-600">68h : 10m : 25s</span>
+              </div>
+              <button onclick="registerExam(this)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 font-semibold py-2.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+                <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+                <span>Register for Exam (Free)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: AI PRACTICE GENERATOR (Credit-Based On-Demand Test) -->
+    <!-- ========================================================================= -->
+    <div id="tab-content-ai" class="hidden space-y-6">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Generator Form (8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-blue-600"></i>
+              <h3 class="font-bold text-gray-900 text-lg">AI Custom Test Generator</h3>
+            </div>
+            <div class="flex items-center gap-1.5 bg-amber-50 text-amber-900 px-3 py-1 rounded-full text-xs font-bold border border-amber-200">
+              <span>🪙 Cost: 5 Credits / Test</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-gray-500 leading-relaxed">
+            আপনার নির্দিষ্ট ক্লাস, বিষয় এবং অধ্যায় নির্বাচন করুন। আমাদের এডভান্সড AI (Gemini) সেকেন্ডের মধ্যে বোর্ড স্ট্যান্ডার্ড নতুন নতুন প্রশ্ন তৈরি করে পরীক্ষা শুরু করবে।
+          </p>
+
+          <form id="ai-generator-form" onsubmit="handleGenerateAITest(event)" class="space-y-4 text-xs">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Class Select -->
+              <div>
+                <label class="block font-semibold text-gray-700 mb-1.5">১. শ্রেণি (Class) *</label>
+                <select id="ai-class" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-xs outline-none focus:border-blue-600 focus:bg-white cursor-pointer transition-colors" required>
+                  <option value="9">Class 9 (নবম শ্রেণি)</option>
+                  <option value="10" selected>Class 10 (দশম শ্রেণি / SSC)</option>
+                  <option value="8">Class 8 (অষ্টম শ্রেণি)</option>
+                  <option value="11">Class 11 (একাদশ শ্রেণি / HSC 1st)</option>
+                  <option value="12">Class 12 (দ্বাদশ শ্রেণি / HSC 2nd)</option>
+                </select>
+              </div>
+
+              <!-- Subject Select -->
+              <div>
+                <label class="block font-semibold text-gray-700 mb-1.5">২. বিষয় (Subject) *</label>
+                <select id="ai-subject" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-xs outline-none focus:border-blue-600 focus:bg-white cursor-pointer transition-colors" required>
+                  <option value="পদার্থবিজ্ঞান" selected>পদার্থবিজ্ঞান (Physics)</option>
+                  <option value="রসায়ন">রসায়ন (Chemistry)</option>
+                  <option value="সাধারণ গণিত">সাধারণ গণিত (General Math)</option>
+                  <option value="উচ্চতর গণিত">উচ্চতর গণিত (Higher Math)</option>
+                  <option value="জীববিজ্ঞান">জীববিজ্ঞান (Biology)</option>
+                  <option value="ইংরেজি">ইংরেজি (English Grammar)</option>
+                  <option value="আইসিটি">তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Chapter Selection -->
+            <div>
+              <label class="block font-semibold text-gray-700 mb-1.5">৩. অধ্যায় বা টপিক (Chapter / Topic) *</label>
+              <input 
+                id="ai-chapter"
+                type="text" 
+                placeholder="যেমন: কাজ, শক্তি ও ক্ষমতা অথবা বহুপদী ও বহুপদী সমীকরণ" 
+                value="কাজ, ক্ষমতা ও শক্তি"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-xs outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                required
+              />
+              <span class="text-[11px] text-gray-400 mt-1 block">বাংলা বা ইংরেজিতে অধ্যায়ের নাম লিখুন।</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Question Count -->
+              <div>
+                <label class="block font-semibold text-gray-700 mb-1.5">৪. প্রশ্নের সংখ্যা ও সময় *</label>
+                <select id="ai-questions-count" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-xs outline-none focus:border-blue-600 focus:bg-white cursor-pointer transition-colors">
+                  <option value="10">১০টি প্রশ্ন • ১০ মিনিট</option>
+                  <option value="15" selected>১৫টি প্রশ্ন • ১৫ মিনিট (স্ট্যান্ডার্ড)</option>
+                  <option value="20">২০টি প্রশ্ন • ২০ মিনিট</option>
+                  <option value="25">২৫টি প্রশ্ন • ২৫ মিনিট</option>
+                </select>
+              </div>
+
+              <!-- Difficulty -->
+              <div>
+                <label class="block font-semibold text-gray-700 mb-1.5">৫. প্রশ্নপত্রের মান (Difficulty) *</label>
+                <select id="ai-difficulty" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 text-gray-900 text-xs outline-none focus:border-blue-600 focus:bg-white cursor-pointer transition-colors">
+                  <option value="Board Standard" selected>বোর্ড স্ট্যান্ডার্ড (Board Exam Level)</option>
+                  <option value="Easy">সহজ (মৌলিক ধারণা ঝালাই)</option>
+                  <option value="Hard">অ্যাডভান্সড (মেধা যাচাই ও এডমিশন)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Spending Confirmation Banner -->
+            <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200/70 text-blue-900 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                <span>Your Current Wallet: <strong id="ai-current-credit-label" class="font-bold text-blue-950">15 Credits</strong></span>
+              </div>
+              <span class="text-xs font-bold text-blue-700">-5 🪙 Deducted</span>
+            </div>
+
+            <!-- Generate Button -->
+            <button 
+              type="submit" 
+              id="ai-generate-btn"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-sm cursor-pointer transition-all"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Generate AI Practice Exam (5 🪙)</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Wallet & Recent AI Practice Tests (4 cols) -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- Credit Card Top-up Prompt -->
+          <div class="bg-gradient-to-br from-amber-500 to-amber-600 text-white rounded-2xl p-6 shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs uppercase font-bold tracking-wider text-amber-100">AI Exam Credits</span>
+              <span class="text-2xl">🪙</span>
+            </div>
+            <div class="mb-4">
+              <span class="text-3xl font-extrabold" id="sidebar-credit-count">15</span>
+              <span class="text-sm text-amber-100 ml-1">Credits Remaining</span>
+            </div>
+            <p class="text-xs text-amber-100 mb-4 leading-relaxed">
+              প্রতিটি AI টেস্টের জন্য ৫ ক্রেডিট প্রয়োজন। আরও ক্রেডিট নিয়ে যেকোনো সময় আনলিমিটেড প্র্যাকটিস করুন।
+            </p>
+            <button onclick="openCreditModal()" class="w-full bg-white hover:bg-gray-50 text-amber-900 font-bold py-2.5 rounded-xl text-xs transition-colors shadow-sm cursor-pointer">
+              Top-up Credits (বিকাশ / নগদ)
+            </button>
+          </div>
+
+          <!-- Recently Generated AI Sets -->
+          <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <h4 class="font-bold text-gray-900 text-base mb-3 flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-gray-600"></i>
+              <span>Recent AI Practice Sets</span>
+            </h4>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+                <div class="flex justify-between font-bold text-gray-900 mb-1">
+                  <span>পদার্থবিজ্ঞান • বলবিদ্যা</span>
+                  <span class="text-emerald-600 font-extrabold">13 / 15</span>
+                </div>
+                <div class="flex justify-between text-[11px] text-gray-500">
+                  <span>Class 10 • 15 Mins</span>
+                  <button onclick="openResultModal('পদার্থবিজ্ঞান • বলবিদ্যা', 13, 15, '86.6%')" class="text-blue-600 font-semibold hover:underline cursor-pointer">View Solutions →</button>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+                <div class="flex justify-between font-bold text-gray-900 mb-1">
+                  <span>রসায়ন • পর্যায় সারণি</span>
+                  <span class="text-emerald-600 font-extrabold">9 / 10</span>
+                </div>
+                <div class="flex justify-between text-[11px] text-gray-500">
+                  <span>Class 10 • 10 Mins</span>
+                  <button onclick="openResultModal('রসায়ন • পর্যায় সারণি', 9, 10, '90.0%')" class="text-blue-600 font-semibold hover:underline cursor-pointer">View Solutions →</button>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+                <div class="flex justify-between font-bold text-gray-900 mb-1">
+                  <span>গণিত • বাস্তব সংখ্যা</span>
+                  <span class="text-amber-700 font-extrabold">11 / 15</span>
+                </div>
+                <div class="flex justify-between text-[11px] text-gray-500">
+                  <span>Class 9 • 15 Mins</span>
+                  <button onclick="openResultModal('গণিত • বাস্তব সংখ্যা', 11, 15, '73.3%')" class="text-blue-600 font-semibold hover:underline cursor-pointer">View Solutions →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: LEADERBOARD & PAST RESULTS -->
+    <!-- ========================================================================= -->
+    <div id="tab-content-leaderboard" class="hidden space-y-6">
+
+      <!-- Student's Personal Standing Card -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-xs">
+            #12
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-gray-900 text-lg">Arif Hassan (You)</h3>
+              <span class="text-xs bg-blue-50 text-blue-600 border border-blue-100 px-2.5 py-0.5 rounded-lg font-bold">Class 10</span>
+            </div>
+            <p class="text-xs text-gray-500">সারাদেশব্যাপী মেধা তালিকার শীর্ষ ১% শিক্ষার্থীর অন্তর্ভুক্ত!</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6 text-xs bg-gray-50 border border-gray-100 px-5 py-3 rounded-xl">
+          <div>
+            <span class="text-gray-400 block text-[10px] uppercase font-bold">Total Tests</span>
+            <strong class="text-gray-900 text-sm font-bold">24 Exams</strong>
+          </div>
+          <div class="h-6 w-px bg-gray-200"></div>
+          <div>
+            <span class="text-gray-400 block text-[10px] uppercase font-bold">Avg. Accuracy</span>
+            <strong class="text-emerald-600 text-sm font-bold">88.4%</strong>
+          </div>
+          <div class="h-6 w-px bg-gray-200"></div>
+          <div>
+            <span class="text-gray-400 block text-[10px] uppercase font-bold">Total Points</span>
+            <strong class="text-blue-600 text-sm font-bold">485 Pts</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nationwide Merit List Table -->
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+            <h3 class="font-bold text-gray-900 text-lg">Top 10 Nationwide Merit List (Class 10)</h3>
+          </div>
+          <select class="px-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 text-xs font-semibold text-gray-700 outline-none">
+            <option>Class 10 All Subjects</option>
+            <option>Class 9 All Subjects</option>
+            <option>Class 11 / 12 All Subjects</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-gray-50/70 border-b border-gray-100 text-gray-500 font-semibold uppercase text-[11px]">
+              <tr>
+                <th class="py-3 px-6">Rank</th>
+                <th class="py-3 px-6">Student Name</th>
+                <th class="py-3 px-6">Institution / School</th>
+                <th class="py-3 px-6">Score</th>
+                <th class="py-3 px-6">Accuracy</th>
+                <th class="py-3 px-6">Time Taken</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-gray-700">
+              <tr class="hover:bg-blue-50/30 transition-colors">
+                <td class="py-3.5 px-6 font-bold text-amber-600 flex items-center gap-1.5">
+                  <span class="text-base">🥇</span> #1
+                </td>
+                <td class="py-3.5 px-6 font-bold text-gray-900">Tanvir Ahmed</td>
+                <td class="py-3.5 px-6 text-gray-500">Dhaka Residential Model College</td>
+                <td class="py-3.5 px-6 font-bold text-gray-900">25 / 25</td>
+                <td class="py-3.5 px-6 text-emerald-600 font-bold">100%</td>
+                <td class="py-3.5 px-6 text-gray-500">12m 14s</td>
+              </tr>
+              <tr class="hover:bg-blue-50/30 transition-colors">
+                <td class="py-3.5 px-6 font-bold text-slate-500 flex items-center gap-1.5">
+                  <span class="text-base">🥈</span> #2
+                </td>
+                <td class="py-3.5 px-6 font-bold text-gray-900">Nafisa Karim</td>
+                <td class="py-3.5 px-6 text-gray-500">Viqarunnisa Noon School & College</td>
+                <td class="py-3.5 px-6 font-bold text-gray-900">24.75 / 25</td>
+                <td class="py-3.5 px-6 text-emerald-600 font-bold">99.0%</td>
+                <td class="py-3.5 px-6 text-gray-500">13m 40s</td>
+              </tr>
+              <tr class="hover:bg-blue-50/30 transition-colors">
+                <td class="py-3.5 px-6 font-bold text-amber-700 flex items-center gap-1.5">
+                  <span class="text-base">🥉</span> #3
+                </td>
+                <td class="py-3.5 px-6 font-bold text-gray-900">Samiul Haque</td>
+                <td class="py-3.5 px-6 text-gray-500">Rajshahi Collegiate School</td>
+                <td class="py-3.5 px-6 font-bold text-gray-900">24.50 / 25</td>
+                <td class="py-3.5 px-6 text-emerald-600 font-bold">98.0%</td>
+                <td class="py-3.5 px-6 text-gray-500">14m 10s</td>
+              </tr>
+              <tr class="bg-blue-50/40 font-semibold border-l-4 border-l-blue-600">
+                <td class="py-3.5 px-6 font-bold text-blue-600">#12 (You)</td>
+                <td class="py-3.5 px-6 font-bold text-blue-900">Arif Hassan</td>
+                <td class="py-3.5 px-6 text-blue-800">Govt. Laboratory High School</td>
+                <td class="py-3.5 px-6 font-bold text-blue-900">23.75 / 25</td>
+                <td class="py-3.5 px-6 text-emerald-700 font-bold">95.0%</td>
+                <td class="py-3.5 px-6 text-blue-700">16m 20s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 3. INTERACTIVE MODAL: LIVE EXAM SCREEN (Distraction-Free) -->
+  <!-- ========================================================================= -->
+  <div id="exam-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-4xl h-[92vh] max-h-[820px] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-100">
+      
+      <!-- Top Exam Bar -->
+      <div class="px-6 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] text-gray-500 block uppercase font-bold" id="modal-exam-subtitle">Class 10 • সাধারণ গণিত</span>
+          <h2 class="text-sm font-bold text-gray-900" id="modal-exam-title">সারাদেশব্যাপী মেগা মডেল টেস্ট: ত্রিকোণমিতি ও পরিমিতি</h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <!-- Countdown Timer -->
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+            <i data-lucide="timer" class="w-4 h-4 text-red-600"></i>
+            <span id="exam-timer" class="font-mono text-sm">14:52</span>
+          </div>
+
+          <!-- Submit Button -->
+          <button onclick="finishExam()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-1.5 rounded-xl text-xs transition-colors cursor-pointer">
+            Submit Exam
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Body: Question Area (Left) + Question Navigator Palette (Right) -->
+      <div class="grow-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+        
+        <!-- Question Pane (8 cols) -->
+        <div class="md:col-span-8 p-6 overflow-y-auto space-y-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs text-gray-500">
+              <span class="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">Question 3 of 15</span>
+              <span class="text-amber-700 font-semibold">Mark: 1.0 • Negative: -0.25</span>
+            </div>
+
+            <!-- Question Text -->
+            <div class="text-sm font-semibold text-gray-900 leading-relaxed">
+              যদি \( \tan\theta = \frac{3}{4} \) এবং \( \theta \) সূক্ষ্মকোণ হয়, তবে \( \sec^2\theta - 1 \) এর মান কত?
+            </div>
+
+            <!-- Options A, B, C, D -->
+            <div class="space-y-2.5 pt-2" id="options-container">
+              <label onclick="selectOption(this)" class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-blue-400 bg-white cursor-pointer transition-all">
+                <input type="radio" name="mcq" class="text-blue-600 cursor-pointer">
+                <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center">A</span>
+                <span class="text-xs font-medium text-gray-800">9 / 16</span>
+              </label>
+
+              <label onclick="selectOption(this)" class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-blue-400 bg-white cursor-pointer transition-all">
+                <input type="radio" name="mcq" class="text-blue-600 cursor-pointer">
+                <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center">B</span>
+                <span class="text-xs font-medium text-gray-800">16 / 9</span>
+              </label>
+
+              <label onclick="selectOption(this)" class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-blue-400 bg-white cursor-pointer transition-all">
+                <input type="radio" name="mcq" class="text-blue-600 cursor-pointer">
+                <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center">C</span>
+                <span class="text-xs font-medium text-gray-800">25 / 16</span>
+              </label>
+
+              <label onclick="selectOption(this)" class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-blue-400 bg-white cursor-pointer transition-all">
+                <input type="radio" name="mcq" class="text-blue-600 cursor-pointer">
+                <span class="w-6 h-6 rounded-full bg-gray-100 text-gray-700 font-bold text-xs flex items-center justify-center">D</span>
+                <span class="text-xs font-medium text-gray-800">7 / 16</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+            <button class="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50 cursor-pointer">
+              ← Previous
+            </button>
+            <div class="flex gap-2">
+              <button class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 cursor-pointer">
+                Mark for Review
+              </button>
+              <button class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
+                Save & Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Palette Pane (4 cols) -->
+        <div class="md:col-span-4 p-5 bg-gray-50 border-l border-gray-200 overflow-y-auto space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs text-gray-800">Question Palette</span>
+            <span class="text-[11px] text-gray-500">Answered: 2 / 15</span>
+          </div>
+
+          <!-- Indicator legend -->
+          <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gray-200"></span> Not Visited</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600"></span> Current</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Review</div>
+          </div>
+
+          <!-- Palette Numbers -->
+          <div class="grid grid-cols-5 gap-2 pt-2">
+            <button class="w-8 h-8 rounded-lg text-xs font-bold bg-emerald-500 text-white flex items-center justify-center">1</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-bold bg-emerald-500 text-white flex items-center justify-center">2</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-bold bg-blue-600 text-white flex items-center justify-center ring-2 ring-blue-300">3</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-bold bg-amber-400 text-gray-900 flex items-center justify-center">4</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">5</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">6</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">7</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">8</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">9</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">10</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">11</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">12</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">13</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">14</button>
+            <button class="w-8 h-8 rounded-lg text-xs font-semibold bg-gray-200 text-gray-700 flex items-center justify-center">15</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. INTERACTIVE MODAL: INSTANT RESULT & SMART SOLUTION -->
+  <!-- ========================================================================= -->
+  <div id="result-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-100">
+      
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-white sticky top-0 z-10">
+        <div>
+          <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-0.5 rounded-lg font-bold">Exam Completed</span>
+          <h2 class="text-xl font-bold text-gray-900 mt-1" id="res-exam-title">পদার্থবিজ্ঞান: বল ও গতিবিদ্যা</h2>
+        </div>
+        <button onclick="closeResultModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Result Content Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        
+        <!-- Scorecard Pill Container -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-center">
+            <span class="text-[11px] text-blue-600 block font-semibold uppercase">Total Score</span>
+            <span class="text-2xl font-extrabold text-blue-700" id="res-score">18.75 / 20</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 text-center">
+            <span class="text-[11px] text-emerald-600 block font-semibold uppercase">Correct Answers</span>
+            <span class="text-2xl font-extrabold text-emerald-700">19</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-red-50/70 border border-red-100 text-center">
+            <span class="text-[11px] text-red-600 block font-semibold uppercase">Wrong Answers</span>
+            <span class="text-2xl font-extrabold text-red-700">1 (-0.25)</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100 text-center">
+            <span class="text-[11px] text-amber-700 block font-semibold uppercase">Accuracy</span>
+            <span class="text-2xl font-extrabold text-amber-700" id="res-accuracy">95%</span>
+          </div>
+        </div>
+
+        <!-- Smart Solution Review -->
+        <div class="space-y-4">
+          <h4 class="font-bold text-gray-900 text-base flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+            <span>Detailed Answer & Smart Solution Review</span>
+          </h4>
+
+          <!-- Question Review Item 1 (Wrong Answer Demo) -->
+          <div class="p-4 rounded-2xl border border-red-100 bg-red-50/20 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-gray-700">Question 1: বল ও ত্বরণের সম্পর্ক কোনটি?</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700">ভুল উত্তর</span>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              <div class="p-2.5 rounded-lg border border-red-300 bg-red-50 text-red-900 flex items-center justify-between font-semibold">
+                <span>✕ আপনার উত্তর: F = m / a</span>
+                <span class="text-[10px] text-red-700">(Incorrect)</span>
+              </div>
+              <div class="p-2.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 flex items-center justify-between font-semibold">
+                <span>✓ সঠিক উত্তর: F = ma</span>
+                <span class="text-[10px] text-emerald-700">(Correct Answer)</span>
+              </div>
+            </div>
+
+            <!-- Smart Solution Explanation Box -->
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-950 space-y-1">
+              <strong class="font-bold text-blue-900 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-blue-600"></i>
+                স্মার্ট ব্যাখ্যা (Smart Solution):
+              </strong>
+              <p class="leading-relaxed text-blue-900">
+                নিউটনের গতির দ্বিতীয় সূত্রানুসারে, বস্তুর ভরবেগের পরিবর্তনের হার তার উপর প্রযুক্ত বলের সমানুপাতিক। অতএব, বল \( F = ma \) (যেখানে m = ভর এবং a = ত্বরণ)।
+              </p>
+            </div>
+          </div>
+
+          <!-- Question Review Item 2 (Correct Answer Demo) -->
+          <div class="p-4 rounded-2xl border border-emerald-100 bg-emerald-50/20 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-gray-700">Question 2: অভিকর্ষজ ত্বরণ 'g' এর আদর্শ মান কত?</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">সঠিক উত্তর</span>
+            </div>
+
+            <div class="p-2.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 flex items-center justify-between font-semibold text-xs">
+              <span>✓ আপনার উত্তর: 9.8 m/s²</span>
+              <span class="text-[10px] text-emerald-700">(Correct Answer)</span>
+            </div>
+
+            <!-- Smart Solution Explanation Box -->
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-950 space-y-1">
+              <strong class="font-bold text-blue-900 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-blue-600"></i>
+                স্মার্ট ব্যাখ্যা (Smart Solution):
+              </strong>
+              <p class="leading-relaxed text-blue-900">
+                ভূপৃষ্ঠের ৪৫° অক্ষাংশে সমুদ্র সমতলে অভিকর্ষজ ত্বরণের মানকে আদর্শ মান হিসেবে ধরা হয়, যার পরিমাণ ৯.৮০৬৬৫ বা ৯.৮ মি/সে²।
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+        <span class="text-xs text-gray-500">Result saved to your Exam History</span>
+        <button onclick="closeResultModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-xl text-xs transition-colors cursor-pointer">
+          Close Result
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 5. INTERACTIVE MODAL: CREDIT WALLET TOP-UP -->
+  <!-- ========================================================================= -->
+  <div id="credit-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
+      
+      <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🪙</span>
+          <h2 class="text-lg font-bold text-gray-900">Top-up AI Exam Credits</h2>
+        </div>
+        <button onclick="closeCreditModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Bonus Notice -->
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-center gap-2">
+          <span>🎉</span>
+          <span><strong>Welcome Bonus:</strong> নতুন স্টুডেন্টদের ২০ ক্রেডিট ফ্রি দেওয়া হয়েছে!</span>
+        </div>
+
+        <p class="text-xs text-gray-500">আপনার প্রয়োজন অনুযায়ী যেকোনো প্যাকেজ বিকাশ, নগদ অথবা কার্ড দিয়ে ইনস্ট্যান্ট রিচার্জ করুন:</p>
+
+        <!-- Package 1 -->
+        <div class="p-4 rounded-xl border border-gray-200 hover:border-blue-600 transition-colors flex items-center justify-between cursor-pointer">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🪙</span>
+            <div>
+              <h4 class="font-bold text-sm text-gray-900">৫০ ক্রেডিট (50 Credits)</h4>
+              <span class="text-xs text-gray-500">১০টি ফুল AI প্র্যাকটিস টেস্ট</span>
+            </div>
+          </div>
+          <button onclick="buyCredit(50)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-colors cursor-pointer">
+            ৳৫০ কিনুন
+          </button>
+        </div>
+
+        <!-- Package 2 (Popular) -->
+        <div class="p-4 rounded-xl border-2 border-blue-600 bg-blue-50/30 flex items-center justify-between cursor-pointer relative">
+          <span class="absolute -top-2.5 right-4 bg-blue-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">⭐ Popular</span>
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🪙</span>
+            <div>
+              <h4 class="font-bold text-sm text-gray-900">১৫০ ক্রেডিট (150 Credits)</h4>
+              <span class="text-xs text-gray-500">৩০টি ফুল AI প্র্যাকটিস টেস্ট (২০% সাশ্রয়ী)</span>
+            </div>
+          </div>
+          <button onclick="buyCredit(150)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-colors cursor-pointer">
+            ৳১২০ কিনুন
+          </button>
+        </div>
+
+        <!-- Package 3 (Best Value) -->
+        <div class="p-4 rounded-xl border border-gray-200 hover:border-amber-500 transition-colors flex items-center justify-between cursor-pointer">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🪙</span>
+            <div>
+              <h4 class="font-bold text-sm text-gray-900">৫০০ ক্রেডিট (500 Credits)</h4>
+              <span class="text-xs text-gray-500">১০০টি ফুল AI টেস্ট (৪০% সাশ্রয়ী)</span>
+            </div>
+          </div>
+          <button onclick="buyCredit(500)" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-xl text-xs transition-colors cursor-pointer">
+            ৳৩০০ কিনুন
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 bg-gray-50 border-t border-gray-100 text-center text-xs text-gray-400">
+        100% Instant Delivery via bKash / Nagad Auto-Gateway
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-gray-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 animate-bounce">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Action Successful</span>
+  </div>
+
+  <!-- JavaScript Interactions -->
+  <script>
+    // State variables
+    let currentCredits = 15;
+    let timerInterval = null;
+
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Tab Switcher
+    function switchTab(tabName) {
+      document.getElementById('tab-content-live').classList.add('hidden');
+      document.getElementById('tab-content-ai').classList.add('hidden');
+      document.getElementById('tab-content-leaderboard').classList.add('hidden');
+
+      const tabs = ['live', 'ai', 'leaderboard'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+        btn.classList.add('text-gray-500');
+      });
+
+      // Activate current
+      document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+      activeBtn.classList.remove('text-gray-500');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Class Filter Switcher
+    function filterClass(cls, btn) {
+      document.querySelectorAll('.class-btn').forEach(b => {
+        b.className = 'class-btn px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 hover:text-gray-900 cursor-pointer transition-colors';
+      });
+      btn.className = 'class-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white cursor-pointer transition-colors';
+
+      const cards = document.querySelectorAll('[data-class]');
+      cards.forEach(card => {
+        if (cls === 'all' || card.getAttribute('data-class') === cls) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      showToast(cls === 'all' ? 'All Classes filtered' : `Filtered for Class ${cls}`);
+    }
+
+    // Register for scheduled exam
+    function registerExam(btn) {
+      btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-700">Registered!</span>`;
+      btn.className = "w-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold py-2.5 rounded-xl text-xs cursor-default flex items-center justify-center gap-1.5";
+      lucide.createIcons();
+      showToast("Registered! You will receive an SMS reminder 15m before the exam.");
+    }
+
+    // Generate AI Test with Credit deduction
+    function handleGenerateAITest(e) {
+      e.preventDefault();
+      if (currentCredits < 5) {
+        showToast("Not enough credits! Please top-up to continue.");
+        openCreditModal();
+        return;
+      }
+
+      const subject = document.getElementById('ai-subject').value;
+      const chapter = document.getElementById('ai-chapter').value;
+      const cls = document.getElementById('ai-class').value;
+      const qCount = parseInt(document.getElementById('ai-questions-count').value);
+
+      const btn = document.getElementById('ai-generate-btn');
+      btn.innerHTML = `<span>⚡ Generating with AI...</span>`;
+      btn.disabled = true;
+
+      setTimeout(() => {
+        currentCredits -= 5;
+        updateCreditDisplay();
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>Generate AI Practice Exam (5 🪙)</span>`;
+        btn.disabled = false;
+        lucide.createIcons();
+
+        // Launch exam modal
+        startExam(`${subject}: ${chapter}`, `Class ${cls}`, qCount, qCount);
+      }, 1200);
+    }
+
+    // Start Live / AI Exam Modal
+    function startExam(title, subtitle, qCount, minutes) {
+      document.getElementById('modal-exam-title').innerText = title;
+      document.getElementById('modal-exam-subtitle').innerText = subtitle;
+      document.getElementById('exam-modal').classList.remove('hidden');
+
+      // Start Countdown Timer
+      let totalSeconds = minutes * 60;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+          return;
+        }
+        totalSeconds--;
+        const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+        const s = (totalSeconds % 60).toString().padStart(2, '0');
+        document.getElementById('exam-timer').innerText = `${m}:${s}`;
+      }, 1000);
+
+      lucide.createIcons();
+    }
+
+    // Select MCQ Option
+    function selectOption(label) {
+      document.querySelectorAll('.option-card').forEach(el => {
+        el.classList.remove('border-blue-600', 'bg-blue-50/40');
+        el.classList.add('border-gray-200');
+      });
+      label.classList.remove('border-gray-200');
+      label.classList.add('border-blue-600', 'bg-blue-50/40');
+      label.querySelector('input').checked = true;
+    }
+
+    // Finish Exam & Open Smart Solution Modal
+    function finishExam() {
+      clearInterval(timerInterval);
+      document.getElementById('exam-modal').classList.add('hidden');
+      openResultModal(document.getElementById('modal-exam-title').innerText, 14, 15, '93.3%');
+    }
+
+    // Result & Solution Modal
+    function openResultModal(title, score, total, accuracy) {
+      document.getElementById('res-exam-title').innerText = title;
+      document.getElementById('res-score').innerText = `${score} / ${total}`;
+      document.getElementById('res-accuracy').innerText = accuracy;
+      document.getElementById('result-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeResultModal() {
+      document.getElementById('result-modal').classList.add('hidden');
+    }
+
+    // Credit Modal
+    function openCreditModal() {
+      document.getElementById('credit-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCreditModal() {
+      document.getElementById('credit-modal').classList.add('hidden');
+    }
+
+    function buyCredit(amount) {
+      currentCredits += amount;
+      updateCreditDisplay();
+      closeCreditModal();
+      showToast(`Success! ${amount} Credits added to your account.`);
+    }
+
+    function updateCreditDisplay() {
+      document.getElementById('nav-credit-count').innerText = `${currentCredits} Credits`;
+      document.getElementById('sidebar-credit-count').innerText = currentCredits;
+      document.getElementById('ai-current-credit-label').innerText = `${currentCredits} Credits`;
+    }
+
+    // Toast alert helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => {
+        t.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
+
