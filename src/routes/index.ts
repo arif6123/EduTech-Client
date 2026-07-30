@@ -21,14 +21,10 @@ import OrderSuccess from "@/pages/Checkout/OrderSuccess";
 import Blogs from "@/pages/Blogs/Blogs";
 import BlogDetails from "@/pages/Blogs/BlogDetails";
 import Resources from "@/pages/Resources/Resources";
-import Forum from "@/pages/Forum/Forum";
 import Exams from "@/pages/Exams/Exams";
 import Development from "@/pages/Development";
 import EnrolledCourse from "@/pages/EnrolledCourse/EnrolledCourse";
 import CoursePlayer from "@/pages/EnrolledCourse/CoursePlayer";
-
-
-
 
 export const router = createBrowserRouter([
     {
@@ -51,7 +47,7 @@ export const router = createBrowserRouter([
                 Component: Books,
                 path: "/books"
             },
-                        {
+            {
                 Component: BookDetails,
                 path: "/books/:id"
             },
@@ -110,10 +106,6 @@ export const router = createBrowserRouter([
             {
                 Component: Exams,
                 path: "/exams"
-            },
-            {
-                Component: Forum,
-                path: "/forum"
             },
             {
                 Component: Resources,

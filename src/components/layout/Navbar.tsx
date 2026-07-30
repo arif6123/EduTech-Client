@@ -25,7 +25,7 @@ const navigationLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/books", label: "Books" },
   { href: "/exams", label: "Exams" },
-  { href: "/forum", label: "Forum" },
+
   { href: "/resources", label: "Resources" },
   { href: "/blogs", label: "Blogs" },
 ]
