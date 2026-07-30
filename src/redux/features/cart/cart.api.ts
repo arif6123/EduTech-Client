@@ -38,16 +38,20 @@ export const cartApi = baseApi.injectEndpoints({
       invalidatesTags: ["BOOKCART"],
     }),
 
-    removeBookFromCart: builder.mutation<void, string>({
-      query: (bookId) => ({
-        url: `/cart/book/remove/${bookId}`,
-        method: "DELETE",
-      }),
+    removeBookFromCart: builder.mutation<void, string | { id: string; copyType?: string }>({
+      query: (arg) => {
+        const id = typeof arg === "string" ? arg : arg.id;
+        const copyType = typeof arg === "object" ? arg.copyType : undefined;
+        return {
+          url: `/cart/book/remove/${id}${copyType ? `?copyType=${encodeURIComponent(copyType)}` : ""}`,
+          method: "DELETE",
+        };
+      },
       invalidatesTags: ["BOOKCART"],
     }),
 
     updateBookCart: builder.mutation({
-      query: (payload: { bookId: string; quantity: number }) => ({
+      query: (payload: { bookId?: string; cartItemId?: string; copyType?: string; quantity: number }) => ({
         url: "/cart/book/update",
         method: "PATCH",
         data: payload,

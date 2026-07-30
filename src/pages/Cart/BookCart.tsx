@@ -68,8 +68,8 @@ export default function BookCart() {
 
   // Filter out items actively animating out
   const visibleItems = rawItems.filter((item) => {
-    const id = item?.bookId || item?.book?.id || item?.book?._id || item?.id || item?._id;
-    return id && !removingIds.includes(id);
+    const itemKey = item?.id || item?._id || `${item?.bookId || item?.book?.id}-${item?.copyType}`;
+    return itemKey && !removingIds.includes(itemKey);
   });
 
   // Helper to check copy type
@@ -79,18 +79,24 @@ export default function BookCart() {
   };
 
   // Helper to get item quantity
-  const getItemQty = (item: CartItem, id: string) => {
-    return quantities[id] ?? item.quantity ?? 1;
+  const getItemQty = (item: CartItem, key: string) => {
+    return quantities[key] ?? item.quantity ?? 1;
   };
 
   // Update item quantity locally and persist to backend
-  const handleUpdateQty = async (id: string, delta: number) => {
-    const current = quantities[id] ?? 1;
+  const handleUpdateQty = async (item: CartItem, delta: number) => {
+    const itemKey = item?.id || item?._id || `${item?.bookId || item?.book?.id}-${item?.copyType}`;
+    const current = quantities[itemKey] ?? item.quantity ?? 1;
     const next = Math.max(1, current + delta);
-    setQuantities((prev) => ({ ...prev, [id]: next }));
+    setQuantities((prev) => ({ ...prev, [itemKey]: next }));
 
     try {
-      await updateBookCart({ bookId: id, quantity: next }).unwrap();
+      await updateBookCart({
+        cartItemId: item.id || item._id,
+        bookId: item.bookId || item.book?.id,
+        copyType: item.copyType,
+        quantity: next,
+      }).unwrap();
     } catch (err) {
       console.error("Failed to update cart quantity:", err);
     }
@@ -100,18 +106,18 @@ export default function BookCart() {
   const softcopySubtotal = visibleItems
     .filter(isSoftcopyItem)
     .reduce((acc, curr) => {
-      const id = curr.bookId || curr.book?.id || curr.book?._id || curr.id || curr._id || "";
+      const itemKey = curr?.id || curr?._id || `${curr?.bookId || curr?.book?.id}-${curr?.copyType}`;
       const price = curr.price || curr.book?.price || 0;
-      const qty = getItemQty(curr, id);
+      const qty = getItemQty(curr, itemKey);
       return acc + price * qty;
     }, 0);
 
   const hardcopySubtotal = visibleItems
     .filter((item) => !isSoftcopyItem(item))
     .reduce((acc, curr) => {
-      const id = curr.bookId || curr.book?.id || curr.book?._id || curr.id || curr._id || "";
+      const itemKey = curr?.id || curr?._id || `${curr?.bookId || curr?.book?.id}-${curr?.copyType}`;
       const price = curr.price || curr.book?.price || 0;
-      const qty = getItemQty(curr, id);
+      const qty = getItemQty(curr, itemKey);
       return acc + price * qty;
     }, 0);
 
@@ -124,13 +130,19 @@ export default function BookCart() {
   const finalPrice = Math.max(0, itemsTotalPrice + shippingFee - discount);
 
   // Handle book removal with instant zoom-out motion animation
-  const handleDelete = async (bookId: string) => {
-    setRemovingIds((prev) => [...prev, bookId]);
+  const handleDelete = async (item: CartItem) => {
+    const itemKey = item?.id || item?._id || `${item?.bookId || item?.book?.id}-${item?.copyType}`;
+    const idToDelete = item.id || item._id || item.bookId || item.book?.id || "";
+
+    setRemovingIds((prev) => [...prev, itemKey]);
     try {
-      await removeBookFromCart(bookId).unwrap();
+      await removeBookFromCart({
+        id: idToDelete,
+        copyType: item.copyType,
+      }).unwrap();
       toast.success("Book removed from cart");
     } catch (error) {
-      setRemovingIds((prev) => prev.filter((id) => id !== bookId));
+      setRemovingIds((prev) => prev.filter((id) => id !== itemKey));
       console.error("Failed to remove book:", error);
       toast.error("Failed to remove book");
     }
@@ -193,7 +205,9 @@ export default function BookCart() {
                 <AnimatePresence mode="popLayout">
                   {visibleItems.map((item) => {
                     const bookId =
-                      item?.bookId || item?.book?.id || item?.book?._id || item?.id || item?._id || "";
+                      item?.bookId || item?.book?.id || item?.book?._id || "";
+                    const cartItemId = item.id || item._id || "";
+                    const uniqueKey = cartItemId || `${bookId}-${item.copyType}`;
                     const displayImage =
                       item.image ||
                       item.book?.image ||
@@ -202,9 +216,8 @@ export default function BookCart() {
                     const displayAuthor = item.author || item.book?.author || "Author";
                     const displayPrice = item.price || item.book?.price || 0;
                     const isSoft = isSoftcopyItem(item);
-                    const qty = getItemQty(item, bookId);
+                    const qty = getItemQty(item, uniqueKey);
                     const itemSubtotal = displayPrice * qty;
-                    const uniqueKey = item.id || item._id || bookId;
 
                     return (
                       <motion.div
@@ -270,7 +283,7 @@ export default function BookCart() {
                           {/* Round Red Delete Button */}
                           <button
                             type="button"
-                            onClick={() => !isLoading && bookId && handleDelete(bookId)}
+                            onClick={() => !isLoading && handleDelete(item)}
                             disabled={isLoading}
                             aria-label="Remove book"
                             className="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition-colors flex-shrink-0 cursor-pointer"
@@ -297,7 +310,7 @@ export default function BookCart() {
                               <div className="inline-flex items-center border border-gray-200 rounded-lg overflow-hidden bg-white">
                                 <button
                                   type="button"
-                                  onClick={() => handleUpdateQty(bookId, -1)}
+                                  onClick={() => handleUpdateQty(item, -1)}
                                   className="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer transition-colors"
                                   aria-label="Decrease quantity"
                                 >
@@ -308,7 +321,7 @@ export default function BookCart() {
                                 </span>
                                 <button
                                   type="button"
-                                  onClick={() => handleUpdateQty(bookId, 1)}
+                                  onClick={() => handleUpdateQty(item, 1)}
                                   className="w-8 h-8 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer transition-colors"
                                   aria-label="Increase quantity"
                                 >
