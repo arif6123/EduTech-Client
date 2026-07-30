@@ -11,13 +11,19 @@ export interface IVerifyPaymentResponse {
   data?: any;
 }
 
+export interface ICreatePaymentIntentPayload {
+  type?: "course" | "book";
+  paymentMethod?: "ONLINE" | "HYBRID";
+}
+
 export const paymentApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // 1. Create PaymentIntent on Stripe via backend and get clientSecret
-    createPaymentIntent: builder.mutation<ICreatePaymentIntentResponse, void>({
-      query: () => ({
+    createPaymentIntent: builder.mutation<ICreatePaymentIntentResponse, ICreatePaymentIntentPayload | void>({
+      query: (body) => ({
         url: "/payment/create-intent",
         method: "POST",
+        data: body || {},
       }),
     }),
 
