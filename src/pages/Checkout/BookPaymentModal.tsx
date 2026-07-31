@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Elements } from "@stripe/react-stripe-js";
 import { stripePromise } from "@/lib/stripe";
-import StripeCardCheckout from "@/pages/Cart/Payment/StripeCardCheckout";
+import BookStripePayment from "./BookStripePayment";
 import BkashNagadCheckout from "@/pages/Cart/Payment/BkashNagadCheckout";
 import bkashImg from "@/assets/BKash.png";
 import nagadImg from "@/assets/Nagad.png";
@@ -11,6 +11,7 @@ interface BookPaymentModalProps {
   isOpen: boolean;
   onClose: () => void;
   payAmount: number;
+  paymentMethod?: "ONLINE" | "HYBRID";
   onPaymentSuccess: (details: { method: "Card" | "Bkash" | "Nagad"; transactionId?: string }) => void;
 }
 
@@ -18,6 +19,7 @@ export default function BookPaymentModal({
   isOpen,
   onClose,
   payAmount,
+  paymentMethod = "ONLINE",
   onPaymentSuccess,
 }: BookPaymentModalProps) {
   const [selectedMethod, setSelectedMethod] = useState<"Card" | "Bkash" | "Nagad">("Card");
@@ -95,9 +97,12 @@ export default function BookPaymentModal({
           {selectedMethod === "Card" ? (
             stripePromise ? (
               <Elements stripe={stripePromise}>
-                <StripeCardCheckout
+                <BookStripePayment
                   totalAmount={payAmount}
-                  onSuccess={() => onPaymentSuccess({ method: "Card" })}
+                  paymentMethod={paymentMethod}
+                  onSuccess={(paymentIntentId) =>
+                    onPaymentSuccess({ method: "Card", transactionId: paymentIntentId })
+                  }
                 />
               </Elements>
             ) : (
