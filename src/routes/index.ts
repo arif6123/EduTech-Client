@@ -3,6 +3,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { role } from "@/constants/role";
 import BookDetails from "@/pages/Book/BookDetails";
 import Books from "@/pages/Book/Books";
+import PurchasedEBooks from "@/pages/Book/PurchasedEBooks";
 import Course from "@/pages/Course/Course";
 import CourseDetails from "@/pages/Course/CourseDetails";
 import Dashboard from "@/pages/Dashboard/Dashboard";
@@ -85,7 +86,7 @@ export const router = createBrowserRouter([
                 path: "/courses/enrolled/:id"
             },
             {
-                Component: Development,
+                Component: PurchasedEBooks,
                 path: "/books/purchased"
             },
             {
