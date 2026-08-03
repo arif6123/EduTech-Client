@@ -21,6 +21,7 @@ import OrderSuccess from "@/pages/Checkout/OrderSuccess";
 import Blogs from "@/pages/Blogs/Blogs";
 import BlogDetails from "@/pages/Blogs/BlogDetails";
 import Resources from "@/pages/Resources/Resources";
+import SavedResources from "@/pages/Resources/SavedResources";
 import Exams from "@/pages/Exams/Exams";
 import Development from "@/pages/Development";
 import EnrolledCourse from "@/pages/EnrolledCourse/EnrolledCourse";
@@ -88,7 +89,7 @@ export const router = createBrowserRouter([
                 path: "/books/purchased"
             },
             {
-                Component: Development,
+                Component: SavedResources,
                 path: "/resources/saved"
             },
             {

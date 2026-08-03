@@ -139,7 +139,7 @@ export default function Blogs() {
         {/* Big Bold Headline */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-900 dark:text-slate-100 uppercase mb-4">
           LEARN,{" "}
-          <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500">
+          <span className="relative inline-block bg-clip-text text-sky-500">
             GROW &
           </span>{" "}
           INSPIRE

@@ -1,8 +1,11 @@
-import { Eye, Download, CheckCircle2, BookOpen, FileText, User } from "lucide-react";
+import { useState } from "react";
+import { Eye, Download, CheckCircle2, BookOpen, FileText, User, Bookmark } from "lucide-react";
+import { toast } from "sonner";
 import type { IResource, TResourceType } from "../resource.types";
 
 interface ResourceCardProps {
   resource: IResource;
+  initialSaved?: boolean;
   onPreview: (resource: IResource) => void;
   onDownload: (resource: IResource) => void;
 }
@@ -30,9 +33,12 @@ const TYPE_BADGE_MAP: Record<
 
 export default function ResourceCard({
   resource,
+  initialSaved = false,
   onPreview,
   onDownload,
 }: ResourceCardProps) {
+  const [isSaved, setIsSaved] = useState(initialSaved);
+
   const typeBadge = TYPE_BADGE_MAP[resource.type];
   const classTag =
     resource.classLevel === "Class 11-12"
@@ -46,10 +52,21 @@ export default function ResourceCard({
       ? `${(resource.downloadCount / 1000).toFixed(1)}k`
       : resource.downloadCount.toString();
 
+  const handleToggleBookmark = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const nextStatus = !isSaved;
+    setIsSaved(nextStatus);
+    if (nextStatus) {
+      toast.success(`Saved "${resource.title}" to your resources`);
+    } else {
+      toast.info(`Removed "${resource.title}" from saved resources`);
+    }
+  };
+
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-sky-200 dark:hover:border-sky-800/70 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between gap-4 group">
       <div className="space-y-3">
-        {/* Top Badges */}
+        {/* Top Badges and Bookmark Button */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
@@ -63,15 +80,31 @@ export default function ResourceCard({
             </span>
           </div>
 
-          {resource.isVerified && (
-            <span
-              title="Verified by Subject Teacher"
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60"
+          <div className="flex items-center gap-1.5">
+            {resource.isVerified && (
+              <span
+                title="Verified by Subject Teacher"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60"
+              >
+                <CheckCircle2 className="w-3 h-3" />
+                <span>Verified</span>
+              </span>
+            )}
+
+            {/* Bookmark Action Button */}
+            <button
+              type="button"
+              onClick={handleToggleBookmark}
+              title={isSaved ? "Remove from saved resources" : "Save resource for later"}
+              className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                isSaved
+                  ? "bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400"
+                  : "border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+              }`}
             >
-              <CheckCircle2 className="w-3 h-3" />
-              <span>Verified</span>
-            </span>
-          )}
+              <Bookmark className={`w-3.5 h-3.5 ${isSaved ? "fill-current" : ""}`} />
+            </button>
+          </div>
         </div>
 
         {/* Resource Title */}
