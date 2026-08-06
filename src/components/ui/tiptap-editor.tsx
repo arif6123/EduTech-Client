@@ -30,6 +30,7 @@ interface TiptapEditorProps {
   placeholder?: string;
   className?: string;
   minHeight?: string;
+  variant?: "full" | "forum" | "minimal";
 }
 
 export default function TiptapEditor({
@@ -38,6 +39,7 @@ export default function TiptapEditor({
   placeholder = "Write your article content here...",
   className = "",
   minHeight = "min-h-[220px]",
+  variant = "full",
 }: TiptapEditorProps) {
   const [isHtmlMode, setIsHtmlMode] = useState(false);
   const [rawHtml, setRawHtml] = useState(content);
@@ -337,22 +339,24 @@ export default function TiptapEditor({
           <Redo className="w-4 h-4" />
         </button>
 
-        {/* HTML Source Code Toggle */}
-        <div className="ml-auto flex items-center">
-          <button
-            type="button"
-            title={isHtmlMode ? "Switch to Visual Editor" : "View / Edit HTML Source"}
-            onClick={toggleHtmlMode}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              isHtmlMode
-                ? "bg-amber-500 text-white shadow-xs"
-                : "bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-sky-100 hover:text-sky-600 dark:hover:bg-slate-700"
-            }`}
-          >
-            <CodeXml className="w-3.5 h-3.5" />
-            <span>{isHtmlMode ? "Visual View" : "HTML Source"}</span>
-          </button>
-        </div>
+        {/* HTML Source Code Toggle (Shown in full variant) */}
+        {variant === "full" && (
+          <div className="ml-auto flex items-center">
+            <button
+              type="button"
+              title={isHtmlMode ? "Switch to Visual Editor" : "View / Edit HTML Source"}
+              onClick={toggleHtmlMode}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                isHtmlMode
+                  ? "bg-amber-500 text-white shadow-xs"
+                  : "bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-sky-100 hover:text-sky-600 dark:hover:bg-slate-700"
+              }`}
+            >
+              <CodeXml className="w-3.5 h-3.5" />
+              <span>{isHtmlMode ? "Visual View" : "HTML Source"}</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Editor Content Area */}
@@ -369,17 +373,19 @@ export default function TiptapEditor({
         )}
       </div>
 
-      {/* Editor Footer / Word Count */}
-      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
-        <span>
-          {isHtmlMode ? "Editing Raw HTML Source Code" : "Rich Text Editor (Smart HTML Paste enabled)"}
-        </span>
-        <div className="flex items-center gap-3">
-          <span>{wordCount} {wordCount === 1 ? "word" : "words"}</span>
-          <span>•</span>
-          <span>{charCount} {charCount === 1 ? "character" : "characters"}</span>
+      {/* Editor Footer / Word Count (Shown in full variant) */}
+      {variant === "full" && (
+        <div className="flex items-center justify-between px-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
+          <span>
+            {isHtmlMode ? "Editing Raw HTML Source Code" : "Rich Text Editor (Smart HTML Paste enabled)"}
+          </span>
+          <div className="flex items-center gap-3">
+            <span>{wordCount} {wordCount === 1 ? "word" : "words"}</span>
+            <span>•</span>
+            <span>{charCount} {charCount === 1 ? "character" : "characters"}</span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

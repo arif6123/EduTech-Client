@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Dashboard metric cards · EduTech</title>
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #ffffff;
+      background: #eef2f7;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(99, 102, 241, 0.055), transparent 24%),
+        #eef2f7;
+    }
+
+    main {
+      width: min(1500px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .metric-card {
+      --from: #595de8;
+      --to: #7358df;
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      height: 124px;
+      overflow: hidden;
+      padding: 23px 25px;
+      background: linear-gradient(132deg, var(--from), var(--to));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 15px;
+      box-shadow:
+        0 12px 25px rgba(60, 55, 156, 0.15),
+        inset 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .metric-card:nth-child(2) { --from: #6256df; --to: #7958e8; }
+    .metric-card:nth-child(3) { --from: #5265df; --to: #6957e4; }
+    .metric-card:nth-child(4) { --from: #6c57df; --to: #8659e6; }
+    .metric-card:nth-child(5) { --from: #5662d9; --to: #7059e6; }
+    .metric-card:nth-child(6) { --from: #6354d8; --to: #8159e2; }
+    .metric-card:nth-child(7) { --from: #5d5de1; --to: #7958e9; }
+    .metric-card:nth-child(8) { --from: #5362d9; --to: #7057e2; }
+
+    .metric-card::before {
+      position: absolute;
+      z-index: -2;
+      top: -50px;
+      right: -34px;
+      width: 154px;
+      height: 176px;
+      transform: rotate(19deg);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.025));
+      border-radius: 42px;
+      content: "";
+    }
+
+    .metric-card::after {
+      position: absolute;
+      z-index: -1;
+      right: 48px;
+      bottom: -70px;
+      width: 154px;
+      height: 122px;
+      transform: rotate(-13deg);
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .metric-copy {
+      position: relative;
+      z-index: 2;
+      width: 62%;
+      min-width: 0;
+    }
+
+    .metric-label {
+      display: block;
+      overflow: hidden;
+      margin: 0 0 9px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.065em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .metric-value {
+      margin: 0;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 1px rgba(40, 33, 111, 0.18);
+    }
+
+    .watermark {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      right: -4px;
+      width: 78px;
+      height: 78px;
+      transform: translateY(-48%) rotate(-5deg);
+      color: #ffffff;
+      opacity: 0.22;
+    }
+
+    .watermark svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.75;
+      vector-effect: non-scaling-stroke;
+    }
+
+    @media (max-width: 1120px) {
+      main { width: min(780px, calc(100% - 40px)); }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        width: calc(100% - 28px);
+        padding: 28px 0;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .metric-card {
+        height: 116px;
+        padding: 21px 22px;
+      }
+
+      .metric-copy { width: 68%; }
+      .metric-value { font-size: 28px; }
+      .watermark { right: 2px; width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="metric-grid" aria-label="Dashboard metrics">
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Active Courses</p>
+          <p class="metric-value">9</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c3.4 2.6 8.6 2.6 12 0v-4.5M22 9v6"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Total Revenue</p>
+          <p class="metric-value">0</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Enrolled Students</p>
+          <p class="metric-value">35</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Exams Conducted</p>
+          <p class="metric-value">1</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Total Books</p>
+          <p class="metric-value">2</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Avg. Course Rating</p>
+          <p class="metric-value">0</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 2.7 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.28l-5.7 2.99 1.09-6.36-4.62-4.5 6.38-.93L12 2.7Z"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Completion Rate</p>
+          <p class="metric-value">90.19</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-copy">
+          <p class="metric-label">Total Students</p>
+          <p class="metric-value">41</p>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l2.4-6 4.2 12 2.4-6h5"/></svg>
+        </span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

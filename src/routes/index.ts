@@ -23,7 +23,11 @@ import Blogs from "@/pages/Blogs/Blogs";
 import BlogDetails from "@/pages/Blogs/BlogDetails";
 import Resources from "@/pages/Resources/Resources";
 import SavedResources from "@/pages/Resources/SavedResources";
-import Exams from "@/pages/Exams/Exams";
+import ScheduledExamsPage from "@/pages/Exams/ScheduledExamsPage";
+import ScheduledExamDetailsPage from "@/pages/Exams/ScheduledExamDetailsPage";
+import AIExamPage from "@/pages/Exams/AIExamPage";
+import ExamSessionPage from "@/pages/Exams/ExamSessionPage";
+import ExamResultPage from "@/pages/Exams/ExamResultPage";
 import ParticipatedExams from "@/pages/Exams/ParticipatedExams";
 import ExamCalendar from "@/pages/Calendar/ExamCalendar";
 import OrderHistory from "@/pages/Order/OrderHistory";
@@ -31,6 +35,8 @@ import EnrolledCourse from "@/pages/EnrolledCourse/EnrolledCourse";
 import CoursePlayer from "@/pages/CoursePlayer/CoursePlayer";
 import CreditStore from "@/pages/Credits/CreditStore";
 import StudentWallet from "@/pages/Credits/StudentWallet";
+import Forum from "@/pages/Forum/Forum";
+import ForumDetails from "@/pages/Forum/ForumDetails";
 
 export const router = createBrowserRouter([
     {
@@ -106,8 +112,20 @@ export const router = createBrowserRouter([
                 path: "/orders"
             },
             {
-                Component: Exams,
+                Component: ScheduledExamsPage,
                 path: "/exams"
+            },
+            {
+                Component: ScheduledExamDetailsPage,
+                path: "/exams/:id"
+            },
+            {
+                Component: ScheduledExamDetailsPage,
+                path: "/exams/details/:id"
+            },
+            {
+                Component: AIExamPage,
+                path: "/exams/ai-practice"
             },
             {
                 Component: Resources,
@@ -128,6 +146,14 @@ export const router = createBrowserRouter([
             {
                 Component: StudentWallet,
                 path: "/wallet"
+            },
+            {
+                Component: Forum,
+                path: "/forum"
+            },
+            {
+                Component: ForumDetails,
+                path: "/forum/:id"
             }
         ]
     },
@@ -147,5 +173,13 @@ export const router = createBrowserRouter([
     {
         Component: CoursePlayer,
         path: "/courses/enrolled/:id"
+    },
+    {
+        Component: ExamSessionPage,
+        path: "/exams/session/:id"
+    },
+    {
+        Component: ExamResultPage,
+        path: "/exams/result/:id"
     },
 ])

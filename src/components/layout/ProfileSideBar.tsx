@@ -13,8 +13,10 @@ import {
   Settings,
   LogOut,
   Coins,
+  X,
 } from "lucide-react"
 import { ModeToggle } from "./ModeToggler"
+import { useEffect } from "react"
 
 interface SidebarProps {
   isOpen: boolean
@@ -34,7 +36,18 @@ export default function ProfileSidebar({
   const { data } = useUserInfoQuery(undefined)
   const user = data?.data?.user
   const userRole = data?.data?.user?.role
-  console.log(userRole)
+
+  // Prevent background scroll when sidebar is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = "unset"
+    }
+    return () => {
+      document.body.style.overflow = "unset"
+    }
+  }, [isOpen])
 
   const navigation = [
     { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -52,18 +65,18 @@ export default function ProfileSidebar({
 
   return (
     <>
-      {/* Backdrop overlay */}
+      {/* Backdrop overlay covering the entire viewport including sticky header (z-[60] > navbar z-50) */}
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/40 bg-opacity-40 z-40"
+className="fixed inset-0 bg-black/40 backdrop-blur-xs z-[60] transition-opacity duration-300"
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar drawer placed above the backdrop (z-[70]) */}
       <div
-        className={`fixed top-0 right-0 h-full w-80 bg-white dark:bg-black shadow-xl z-50 transform transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 h-full w-80 bg-white dark:bg-black shadow-2xl z-[70] transform transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >
         {/* Sidebar header */}
@@ -71,9 +84,10 @@ export default function ProfileSidebar({
           <h2 className="text-lg font-semibold">Profile</h2>
           <button
             onClick={onClose}
-            className="text-gray-600 hover:text-gray-900"
+            className="text-gray-500 hover:text-gray-900 dark:hover:text-white p-1 rounded-md transition-colors cursor-pointer"
+            aria-label="Close Profile Sidebar"
           >
-            ✕
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -117,6 +131,7 @@ export default function ProfileSidebar({
               );
             })}
           </nav>
+
           {/* Logout button */}
           <Button
             onClick={() => {
@@ -124,7 +139,7 @@ export default function ProfileSidebar({
               onClose()
             }}
             variant="outline"
-            className="w-full py-2 px-4 bg-red-500 text-white rounded-md hover:bg-red-600 flex items-center gap-2 justify-start"
+            className="w-full py-2 px-4 bg-red-500 text-white rounded-md hover:bg-red-600 flex items-center gap-2 justify-start cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             Log Out

@@ -127,6 +127,121 @@
   }
 }
 
+/* Native checkbox and radio controls */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-slate-300);
+  background-color: white;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+input[type="checkbox"] {
+  border-radius: 0.25rem;
+}
+
+input[type="radio"] {
+  border-radius: 9999px;
+}
+
+input[type="checkbox"]:hover:not(:disabled),
+input[type="radio"]:hover:not(:disabled) {
+  border-color: var(--color-sky-400);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  border-color: var(--color-sky-500);
+  outline: 2px solid color-mix(in oklab, var(--color-sky-500) 30%, transparent);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--color-sky-500);
+  background-color: var(--color-sky-500);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.25 6.25 4.8 8.7l4.95-5.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+input[type="checkbox"]:indeterminate {
+  border-color: var(--color-sky-500);
+  background-color: var(--color-sky-500);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+input[type="radio"]:checked {
+  border-color: var(--color-sky-500);
+  background-color: white;
+  background-image: radial-gradient(
+    circle,
+    var(--color-sky-500) 0 36%,
+    transparent 40%
+  );
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dark input[type="checkbox"],
+.dark input[type="radio"] {
+  border-color: var(--color-slate-600);
+  background-color: var(--color-slate-900);
+}
+
+.dark input[type="checkbox"]:checked,
+.dark input[type="checkbox"]:indeterminate {
+  border-color: var(--color-sky-500);
+  background-color: var(--color-sky-500);
+}
+
+.dark input[type="radio"]:checked {
+  border-color: var(--color-sky-400);
+  background-color: var(--color-slate-900);
+  background-image: radial-gradient(
+    circle,
+    var(--color-sky-400) 0 36%,
+    transparent 40%
+  );
+}
+
+/* Compact scrollbar for filter option lists. */
+.filter-scrollbar {
+  scrollbar-color: var(--color-slate-300) transparent;
+  scrollbar-width: thin;
+}
+
+.filter-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.filter-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border-radius: 999px;
+}
+
+.dark .filter-scrollbar {
+  scrollbar-color: var(--color-slate-700) transparent;
+}
+
+.dark .filter-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-slate-700);
+}
+
 /* Tiptap Rich Text Editor Styling */
 .tiptap {
   outline: none;
