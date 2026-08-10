@@ -1,4 +1,5 @@
 import { DollarSign, Coins, Clock, Package } from "lucide-react";
+import CardCornerWave from "@/components/ui/card-corner-wave";
 
 interface AdminCreditStatsProps {
   totalRevenue: number;
@@ -16,71 +17,54 @@ export default function AdminCreditStats({
   maxSlots = 4,
 }: AdminCreditStatsProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {/* Total Revenue */}
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Total Credit Revenue
-          </span>
-          <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-            <DollarSign className="w-4 h-4" />
-          </div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative z-10">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Credit Revenue</p>
+          <span className="mt-1 block text-2xl font-extrabold text-slate-900 dark:text-white">৳{totalRevenue.toFixed(2)}</span>
+          <p className="mt-1 text-[11px] text-slate-400">Paid Purchases</p>
         </div>
-        <span className="text-2xl font-black text-slate-900 dark:text-white">
-          ৳{totalRevenue.toFixed(2)}
-        </span>
-        <p className="text-xs text-slate-400 mt-1">Paid Purchases</p>
+        <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-100 bg-emerald-50 text-emerald-600 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400">
+          <DollarSign className="h-6 w-6" />
+        </div>
+        <CardCornerWave accentClass="text-emerald-500 dark:text-emerald-400" />
       </div>
 
-      {/* Credits In Circulation */}
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Credits In Circulation
-          </span>
-          <div className="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-100 dark:border-sky-800 flex items-center justify-center text-sky-600 dark:text-sky-400">
-            <Coins className="w-4 h-4" />
-          </div>
+      <div className="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative z-10">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Credits In Circulation</p>
+          <span className="mt-1 block text-2xl font-extrabold text-sky-600 dark:text-sky-400">{totalCirculation.toLocaleString()}</span>
+          <p className="mt-1 text-[11px] text-slate-400">Sum of Student Wallets</p>
         </div>
-        <span className="text-2xl font-black text-sky-600 dark:text-sky-400">
-          {totalCirculation.toLocaleString()}
-        </span>
-        <p className="text-xs text-slate-400 mt-1">Sum of Student Wallets</p>
+        <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-400">
+          <Coins className="h-6 w-6" />
+        </div>
+        <CardCornerWave accentClass="text-sky-500 dark:text-sky-400" />
       </div>
 
-      {/* Pending Purchases */}
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Pending Orders
-          </span>
-          <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-100 dark:border-amber-800 flex items-center justify-center text-amber-600 dark:text-amber-400">
-            <Clock className="w-4 h-4" />
-          </div>
+      <div className="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative z-10">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Orders</p>
+          <span className="mt-1 block text-2xl font-extrabold text-amber-500">{pendingPurchases}</span>
+          <p className="mt-1 text-[11px] text-slate-400">Manual Payment Reviews</p>
         </div>
-        <span className="text-2xl font-black text-amber-500">
-          {pendingPurchases}
-        </span>
-        <p className="text-xs text-slate-400 mt-1">Manual Payment Reviews</p>
+        <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-100 bg-amber-50 text-amber-600 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-400">
+          <Clock className="h-6 w-6" />
+        </div>
+        <CardCornerWave accentClass="text-amber-500 dark:text-amber-400" />
       </div>
 
-      {/* Live Store Slots */}
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Live on Store
-          </span>
-          <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-100 dark:border-purple-800 flex items-center justify-center text-purple-600 dark:text-purple-400">
-            <Package className="w-4 h-4" />
-          </div>
+      <div className="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative z-10">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Live on Store</p>
+          <span className="mt-1 block text-2xl font-extrabold text-purple-600 dark:text-purple-400">{activeCount} / {maxSlots}</span>
+          <p className="mt-1 text-[11px] text-slate-400">Active Store Slots</p>
         </div>
-        <span className="text-2xl font-black text-purple-600 dark:text-purple-400">
-          {activeCount} / {maxSlots}
-        </span>
-        <p className="text-xs text-slate-400 mt-1">Active Store Slots</p>
+        <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-purple-100 bg-purple-50 text-purple-600 dark:border-purple-800 dark:bg-purple-950/60 dark:text-purple-400">
+          <Package className="h-6 w-6" />
+        </div>
+        <CardCornerWave accentClass="text-purple-500 dark:text-purple-400" />
       </div>
     </div>
   );
 }
-
