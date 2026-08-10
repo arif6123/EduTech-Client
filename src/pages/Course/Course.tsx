@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useAllCoursesQuery } from "@/redux/features/course/course.api";
 import type { ICourseQueryParams } from "@/redux/features/course/course.type";
-import { ChevronLeft, ChevronRight, LayoutGrid, LayoutList, X } from "lucide-react";
+import { LayoutGrid, LayoutList, X } from "lucide-react";
 import { useState, useMemo } from "react";
+import PublicPageBanner from "@/components/layout/PublicPageBanner";
+import AppPagination from "@/components/ui/app-pagination";
 import CourseCard from "./CourseCard";
 import CourseSidebar from "./CourseSidebar";
 
@@ -200,27 +202,6 @@ export default function Course() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Windowed pagination items
-  const paginationItems = useMemo(() => {
-    if (!meta || meta.totalPage <= 1) return [];
-    const total = meta.totalPage;
-    const current = currentPage;
-
-    if (total <= 7) {
-      return Array.from({ length: total }, (_, i) => i + 1);
-    }
-
-    if (current <= 3) {
-      return [1, 2, 3, 4, "...", total];
-    }
-
-    if (current >= total - 2) {
-      return [1, "...", total - 3, total - 2, total - 1, total];
-    }
-
-    return [1, "...", current - 1, current, current + 1, "...", total];
-  }, [meta?.totalPage, currentPage]);
-
   const sidebarProps = {
     openCategory,
     setOpenCategory,
@@ -267,12 +248,8 @@ export default function Course() {
 
   return (
     <div className="">
-      {/* title */}
-      <div className="bg-sky-500 max-w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw]">
-        <h1 className="max-w-[1256px] mx-auto text-[28px] sm:text-[32px] md:text-[36px] text-white font-bold py-8">
-          Discover Books
-        </h1>
-      </div>
+      {/* Page banner */}
+      <PublicPageBanner title="Discover Courses" />
 
       {/* main content */}
       <div className="flex relative mt-6">
@@ -305,44 +282,50 @@ export default function Course() {
         {/* Main Content Area */}
         <div className="flex flex-col gap-4 sm:gap-6 lg:gap-10 w-full max-w-[918px] ml-auto ">
           {/* Top bar */}
-          <div className="flex flex-col justify-between">
-            <div className="mb-4">
-              <p className="font-semibold text-base">
-                Showing {courses.length} of {meta?.total ?? courses.length}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+            <div>
+              <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                Showing {courses.length} of {meta?.total ?? courses.length} Courses
               </p>
             </div>
 
-            <div className="flex justify-between w-full">
+            <div className="flex items-center gap-3">
               {/* Layout Switcher */}
-              <div className="flex">
-                <div
+              <div className="flex items-center p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                <button
+                  type="button"
                   onClick={() => setLayout("grid")}
-                  className={
+                  aria-label="Grid view"
+                  className={`p-2 rounded-lg transition-colors cursor-pointer ${
                     layout === "grid"
-                      ? "w-12 h-12 bg-sky-500 flex items-center text-white  justify-center rounded-l-xl"
-                      : "w-12 h-12 hover:bg-sky-200 flex justify-center items-center bg-white rounded-l-xl dark:bg-black"
-                  }
+                      ? "bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-2xs font-bold"
+                      : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+                  }`}
                 >
-                  <LayoutGrid className="text-2xl" />
-                </div>
-                <div
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => setLayout("list")}
-                  className={
+                  aria-label="List view"
+                  className={`p-2 rounded-lg transition-colors cursor-pointer ${
                     layout === "list"
-                      ? "w-12 h-12 bg-sky-500 flex items-center justify-center rounded-r-xl"
-                      : "w-12 h-12 hover:bg-sky-200 flex justify-center bg-white items-center rounded-r-xl dark:bg-black"
-                  }
+                      ? "bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-2xs font-bold"
+                      : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+                  }`}
                 >
-                  <LayoutList className="text-2xl" />
-                </div>
+                  <LayoutList className="w-4 h-4" />
+                </button>
               </div>
+
+              {/* Sort Selector */}
               <select
                 value={sortOption}
                 onChange={(e) => {
                   setSortOption(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="select h-10 max-w-[300px] w-full select-info outline-none focus:ring-0 focus:outline-none border border-sky-500 px-4 mr-4 cursor-pointer"
+                className="h-10 px-3.5 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-2xs outline-none focus:border-sky-500 transition-colors cursor-pointer"
               >
                 <option value="createdAt_desc">Release Date (newest first)</option>
                 <option value="createdAt_asc">Release Date (oldest first)</option>
@@ -353,7 +336,8 @@ export default function Course() {
 
               {/* Filter Button (mobile only) */}
               <button
-                className="md:hidden bg-sky-500 text-white px-4 py-2 rounded"
+                type="button"
+                className="md:hidden bg-sky-500 hover:bg-sky-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-2xs cursor-pointer"
                 onClick={() => setIsSidebarOpen(true)}
               >
                 Filter
@@ -384,63 +368,13 @@ export default function Course() {
             )}
           </div>
 
-          {/* Pagination */}
-          {meta && meta.totalPage > 1 && (
-            <div className="flex items-center justify-center my-8 gap-2 flex-wrap">
-              {/* Prev Button */}
-              <button
-                type="button"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="h-9 px-3 flex items-center justify-center gap-1 text-sm font-medium border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-gray-700 dark:text-gray-300 rounded-[4px] cursor-pointer hover:bg-gray-100 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                aria-label="Previous Page"
-              >
-                <ChevronLeft size={16} />
-                <span>Prev</span>
-              </button>
-
-              {/* Page Numbers & Ellipsis */}
-              {paginationItems.map((item, index) => {
-                if (typeof item === "string") {
-                  return (
-                    <span
-                      key={`ellipsis-${index}`}
-                      className="h-9 w-9 flex items-center justify-center text-sm text-gray-400 select-none"
-                    >
-                      ...
-                    </span>
-                  );
-                }
-
-                const isActive = currentPage === item;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => handlePageChange(item)}
-                    className={`min-w-[36px] h-9 px-3 flex items-center justify-center text-sm font-medium border rounded-[4px] cursor-pointer transition-colors ${
-                      isActive
-                        ? "bg-sky-500 border-sky-500 text-white shadow-sm"
-                        : "bg-white dark:bg-neutral-900 border-gray-200 dark:border-neutral-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-neutral-800"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-
-              {/* Next Button */}
-              <button
-                type="button"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === meta.totalPage}
-                className="h-9 px-3 flex items-center justify-center gap-1 text-sm font-medium border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-gray-700 dark:text-gray-300 rounded-[4px] cursor-pointer hover:bg-gray-100 dark:hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                aria-label="Next Page"
-              >
-                <span>Next</span>
-                <ChevronRight size={16} />
-              </button>
-            </div>
+          {meta && (
+            <AppPagination
+              currentPage={currentPage}
+              totalPages={meta.totalPage}
+              onPageChange={handlePageChange}
+              ariaLabel="Course pagination"
+            />
           )}
         </div>
       </div>

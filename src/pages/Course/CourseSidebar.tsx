@@ -1,4 +1,6 @@
 import { ChevronDown, Star } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export interface CourseSidebarProps {
   // Accordion toggle states
@@ -110,329 +112,367 @@ export default function CourseSidebar({
   onClearAll,
 }: CourseSidebarProps) {
   return (
-    <div className="p-4 border-b bg-white dark:bg-black rounded-lg">
+    <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xs space-y-5">
       {/* Top Header */}
-      <div className="flex justify-between items-center mb-4 pb-2 border-b border-gray-100 dark:border-neutral-800">
-        <h2 className="text-lg font-bold">Filter</h2>
+      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h2 className="text-base font-bold text-slate-900 dark:text-white">Filter</h2>
         <button
           type="button"
           onClick={onClearAll}
-          className="text-sm text-blue-600 hover:underline cursor-pointer"
+          className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
         >
           Clear All
         </button>
       </div>
 
       {/* 1. Category Filter */}
-      <div className="mb-6">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
           onClick={() => setOpenCategory(!openCategory)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Category</h3>
+          <span>Category</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openCategory ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openCategory ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openCategory && (
-          <div className="flex flex-col gap-2 pl-2">
-            {CATEGORIES.map((cat) => (
-              <label
-                key={cat}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  className="checkbox checkbox-sm"
-                  onChange={() => handleCategoryChange(cat)}
-                  checked={selectedCategories.includes(cat)}
-                />
-                {cat}
-              </label>
-            ))}
-          </div>
-        )}
+        </button>
+        <AnimatePresence initial={false}>
+          {openCategory && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2.5 pt-1.5 pl-1">
+                {CATEGORIES.map((cat) => (
+                  <label
+                    key={cat}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <Checkbox
+                      checked={selectedCategories.includes(cat)}
+                      onCheckedChange={() => handleCategoryChange(cat)}
+                      className="border-slate-300 data-[state=checked]:border-sky-500 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white dark:border-slate-600"
+                    />
+                    <span className="leading-none">{cat}</span>
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 2. Class Level Filter */}
-      <div className="mb-6">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
           onClick={() => setOpenClass(!openClass)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Class Level</h3>
+          <span>Class Level</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openClass ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openClass ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openClass && (
-          <div className="flex flex-col gap-2 pl-2">
-            {CLASS_LEVELS.map((cl) => (
-              <label
-                key={cl.value}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  className="checkbox checkbox-sm"
-                  onChange={() => handleClassLevelChange(cl.value)}
-                  checked={selectedClassLevels.includes(cl.value)}
-                />
-                {cl.label}
-              </label>
-            ))}
-          </div>
-        )}
+        </button>
+        <AnimatePresence initial={false}>
+          {openClass && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2.5 pt-1.5 pl-1">
+                {CLASS_LEVELS.map((cl) => (
+                  <label
+                    key={cl.value}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <Checkbox
+                      checked={selectedClassLevels.includes(cl.value)}
+                      onCheckedChange={() => handleClassLevelChange(cl.value)}
+                      className="border-slate-300 data-[state=checked]:border-sky-500 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white dark:border-slate-600"
+                    />
+                    <span className="leading-none">{cl.label}</span>
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 3. Subject Filter */}
-      <div className="mb-6">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
           onClick={() => setOpenSubject(!openSubject)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Subject</h3>
+          <span>Subject</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openSubject ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openSubject ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openSubject && (
-          <div className="flex flex-col gap-2 pl-2 max-h-56 overflow-y-auto pr-1">
-            {SUBJECTS.map((sub) => (
-              <label
-                key={sub}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  className="checkbox checkbox-sm"
-                  onChange={() => handleSubjectChange(sub)}
-                  checked={selectedSubjects.includes(sub)}
-                />
-                {sub}
-              </label>
-            ))}
-          </div>
-        )}
+        </button>
+        <AnimatePresence initial={false}>
+          {openSubject && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="filter-scrollbar flex max-h-56 flex-col gap-2.5 overflow-y-auto pl-1 pr-1">
+                {SUBJECTS.map((sub) => (
+                  <label
+                    key={sub}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <Checkbox
+                      checked={selectedSubjects.includes(sub)}
+                      onCheckedChange={() => handleSubjectChange(sub)}
+                      className="border-slate-300 data-[state=checked]:border-sky-500 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white dark:border-slate-600"
+                    />
+                    <span className="leading-none">{sub}</span>
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 4. Course Level / Difficulty Filter */}
-      <div className="mb-6">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
           onClick={() => setOpenLevel(!openLevel)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Level</h3>
+          <span>Level</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openLevel ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openLevel ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openLevel && (
-          <div className="flex flex-col gap-2 pl-2">
-            {LEVELS.map((lvl) => (
-              <label
-                key={lvl}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  className="checkbox checkbox-sm"
-                  onChange={() => handleLevelChange(lvl)}
-                  checked={selectedLevels.includes(lvl)}
-                />
-                {lvl}
-              </label>
-            ))}
-          </div>
-        )}
+        </button>
+        <AnimatePresence initial={false}>
+          {openLevel && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2.5 pt-1.5 pl-1">
+                {LEVELS.map((lvl) => (
+                  <label
+                    key={lvl}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <Checkbox
+                      checked={selectedLevels.includes(lvl)}
+                      onCheckedChange={() => handleLevelChange(lvl)}
+                      className="border-slate-300 data-[state=checked]:border-sky-500 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white dark:border-slate-600"
+                    />
+                    <span className="leading-none">{lvl}</span>
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 5. Language Filter */}
-      <div className="mb-6">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
           onClick={() => setOpenLanguage(!openLanguage)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Language</h3>
+          <span>Language</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openLanguage ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openLanguage ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openLanguage && (
-          <div className="flex flex-col gap-2 pl-2">
-            {LANGUAGES.map((lang) => (
-              <label
-                key={lang}
-                className="flex items-center gap-2 cursor-pointer text-sm"
-              >
-                <input
-                  type="checkbox"
-                  className="checkbox checkbox-sm"
-                  onChange={() => handleLanguageChange(lang)}
-                  checked={selectedLanguages.includes(lang)}
-                />
-                {lang}
-              </label>
-            ))}
-          </div>
-        )}
+        </button>
+        <AnimatePresence initial={false}>
+          {openLanguage && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2.5 pt-1.5 pl-1">
+                {LANGUAGES.map((lang) => (
+                  <label
+                    key={lang}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <Checkbox
+                      checked={selectedLanguages.includes(lang)}
+                      onCheckedChange={() => handleLanguageChange(lang)}
+                      className="border-slate-300 data-[state=checked]:border-sky-500 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white dark:border-slate-600"
+                    />
+                    <span className="leading-none">{lang}</span>
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 6. Price Filter */}
-      <div className="mb-6">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <button
+          type="button"
           onClick={() => setOpenPrice(!openPrice)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Price</h3>
+          <span>Price</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openPrice ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openPrice ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openPrice && (
-          <div className="flex flex-col gap-2 pl-2 text-sm">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="price-filter"
-                className="radio radio-sm"
-                checked={selectedPriceRange === ""}
-                onChange={() => handlePriceRangeChange("")}
-              />
-              All Prices
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="price-filter"
-                className="radio radio-sm"
-                checked={selectedPriceRange === "free"}
-                onChange={() => handlePriceRangeChange("free")}
-              />
-              Free ($0)
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="price-filter"
-                className="radio radio-sm"
-                checked={selectedPriceRange === "under-30"}
-                onChange={() => handlePriceRangeChange("under-30")}
-              />
-              Under $30
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="price-filter"
-                className="radio radio-sm"
-                checked={selectedPriceRange === "30-60"}
-                onChange={() => handlePriceRangeChange("30-60")}
-              />
-              $30 to $60
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="price-filter"
-                className="radio radio-sm"
-                checked={selectedPriceRange === "above-60"}
-                onChange={() => handlePriceRangeChange("above-60")}
-              />
-              $60 & Above
-            </label>
+        </button>
+        <AnimatePresence initial={false}>
+          {openPrice && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2.5 pt-1.5 pl-1">
+                {[
+                  { label: "All Prices", val: "" },
+                  { label: "Free ($0)", val: "free" },
+                  { label: "Under $30", val: "under-30" },
+                  { label: "$30 to $60", val: "30-60" },
+                  { label: "$60 & Above", val: "above-60" },
+                ].map((item) => (
+                  <label
+                    key={item.val}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <input
+                      type="radio"
+                      name="price-filter"
+                      className="h-4 w-4 shrink-0 cursor-pointer accent-sky-500"
+                      checked={selectedPriceRange === item.val}
+                      onChange={() => handlePriceRangeChange(item.val)}
+                    />
+                    <span className="leading-none">{item.label}</span>
+                  </label>
+                ))}
 
-            {/* Custom Min - Max input */}
-            <div className="mt-2 pt-2 border-t border-gray-100 dark:border-neutral-800">
-              <p className="text-xs text-gray-500 mb-1.5">Custom Price ($)</p>
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="Min"
-                  value={minPrice}
-                  onChange={(e) => setMinPrice(e.target.value)}
-                  className="w-1/2 px-2 py-1 text-xs border rounded outline-none focus:border-sky-500 bg-transparent"
-                />
-                <span className="text-gray-400">-</span>
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="Max"
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(e.target.value)}
-                  className="w-1/2 px-2 py-1 text-xs border rounded outline-none focus:border-sky-500 bg-transparent"
-                />
+                {/* Custom Min - Max input */}
+                <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">
+                    Custom Price ($)
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Min"
+                      value={minPrice}
+                      onChange={(e) => setMinPrice(e.target.value)}
+                      className="w-1/2 px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition-colors"
+                    />
+                    <span className="text-slate-400">-</span>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Max"
+                      value={maxPrice}
+                      onChange={(e) => setMaxPrice(e.target.value)}
+                      className="w-1/2 px-2.5 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition-colors"
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 7. Rating Filter */}
-      <div className="mb-4">
-        <div
-          className="flex items-center justify-between mb-2 cursor-pointer select-none"
+      <div className="space-y-3">
+        <button
+          type="button"
           onClick={() => setOpenRating(!openRating)}
+          className="w-full flex items-center justify-between text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none"
         >
-          <h3 className="font-semibold">Rating</h3>
+          <span>Rating</span>
           <ChevronDown
-            size={26}
-            className={`transition-transform duration-300 ${
-              openRating ? "rotate-0" : "-rotate-90"
+            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+              openRating ? "rotate-180" : ""
             }`}
           />
-        </div>
-        {openRating && (
-          <div className="flex flex-col gap-2 pl-2 text-sm">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="rating-filter"
-                className="radio radio-sm"
-                checked={selectedRating === null}
-                onChange={() => handleRatingChange(null)}
-              />
-              All Ratings
-            </label>
-            {[4.5, 4.0, 3.5, 3.0].map((star) => (
-              <label
-                key={star}
-                className="flex items-center gap-2 cursor-pointer"
-              >
-                <input
-                  type="radio"
-                  name="rating-filter"
-                  className="radio radio-sm"
-                  checked={selectedRating === star}
-                  onChange={() => handleRatingChange(star)}
-                />
-                <span className="flex items-center gap-1">
-                  <Star size={14} className="text-amber-400 fill-amber-400" />
-                  <span>{star.toFixed(1)} & up</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
+        </button>
+        <AnimatePresence initial={false}>
+          {openRating && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2.5 pt-1.5 pl-1">
+                <label className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors">
+                  <input
+                    type="radio"
+                    name="rating-filter"
+                    className="h-4 w-4 shrink-0 cursor-pointer accent-sky-500"
+                    checked={selectedRating === null}
+                    onChange={() => handleRatingChange(null)}
+                  />
+                  <span className="leading-none">All Ratings</span>
+                </label>
+                {[4.5, 4.0, 3.5, 3.0].map((star) => (
+                  <label
+                    key={star}
+                    className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer select-none transition-colors"
+                  >
+                    <input
+                      type="radio"
+                      name="rating-filter"
+                      className="h-4 w-4 shrink-0 cursor-pointer accent-sky-500"
+                      checked={selectedRating === star}
+                      onChange={() => handleRatingChange(star)}
+                    />
+                    <span className="flex items-center gap-1 leading-none">
+                      <Star size={14} className="text-amber-400 fill-amber-400" />
+                      <span>{star.toFixed(1)} & up</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
