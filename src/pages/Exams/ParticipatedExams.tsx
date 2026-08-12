@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import ParticipatedExamCard, {
   type IParticipatedExam,
 } from "./components/ParticipatedExamCard";
+import ExamResultAnalysisModal from "./components/ExamResultAnalysisModal";
 
 // Mock Participated Exam Data
 const MOCK_PARTICIPATED_EXAMS: IParticipatedExam[] = [
@@ -112,6 +113,7 @@ export default function ParticipatedExams() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSubject, setSelectedSubject] = useState("All");
   const [sortBy, setSortBy] = useState<"newest" | "score">("newest");
+  const [selectedResultExam, setSelectedResultExam] = useState<IParticipatedExam | null>(null);
 
   // Summary Metrics
   const stats = useMemo(() => {
@@ -164,7 +166,7 @@ export default function ParticipatedExams() {
   }, [activeTab, selectedSubject, searchQuery, sortBy]);
 
   const handleViewResult = (exam: IParticipatedExam) => {
-    toast.info(`Result details for "${exam.title}" will open here.`);
+    setSelectedResultExam(exam);
   };
 
   const handleResetFilters = () => {
@@ -437,6 +439,13 @@ export default function ParticipatedExams() {
           )}
         </motion.div>
       </AnimatePresence>
+
+      {/* Result & Analysis Modal */}
+      <ExamResultAnalysisModal
+        isOpen={!!selectedResultExam}
+        exam={selectedResultExam}
+        onClose={() => setSelectedResultExam(null)}
+      />
     </div>
   );
 }
