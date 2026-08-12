@@ -11,17 +11,17 @@ export default function EBookCard({ book, onRead, onDownload }: EBookCardProps) 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs hover:shadow-md hover:border-sky-200 dark:hover:border-sky-800/70 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between group">
       <div className="space-y-3">
-        {/* Book Cover Image with 2:3 vertical aspect ratio */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 shadow-inner">
+        {/* Book Cover Image - Standard compact height */}
+        <div className="relative h-48 w-full overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center justify-center p-3 border border-slate-100 dark:border-slate-800">
           <img
             src={book.image}
             alt={book.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="h-full w-auto max-w-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300 rounded"
             loading="lazy"
           />
-          {/* Softcopy / E-Book Badge */}
+          {/* E-Book Badge */}
           <div className="absolute top-2.5 right-2.5">
-            <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-sky-500/90 text-white backdrop-blur-xs shadow-2xs">
+            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500 text-white shadow-2xs">
               E-Book
             </span>
           </div>
