@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Sparkles, Trophy, Calendar } from "lucide-react";
 import LiveScheduledExams from "./LiveScheduledExams";
 import AIPracticeGenerator from "./AIPracticeGenerator";
 import ExamLeaderboard from "./ExamLeaderboard";
-import LiveExamModal from "./LiveExamModal";
-import SmartSolutionModal from "./SmartSolutionModal";
 import CreditTopupModal from "./CreditTopupModal";
+import type { IGeneratedMcqSet } from "@/redux/features/exam/exam.types";
+import { useGetMyWalletQuery } from "@/redux/features/credit/credit.api";
 
 const TABS = [
   { id: "live", label: "Live & Scheduled Exams", count: 3, icon: Calendar },
@@ -15,50 +16,21 @@ const TABS = [
 ] as const;
 
 export default function Exams() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<"live" | "ai" | "leaderboard">("live");
   const [selectedClass, setSelectedClass] = useState("all");
-  const [credits, setCredits] = useState(15);
+  const { data: walletRes } = useGetMyWalletQuery();
+  const credits = walletRes?.data?.balance ?? 0;
 
   // Modal States
-  const [isExamModalOpen, setIsExamModalOpen] = useState(false);
-  const [isResultModalOpen, setIsResultModalOpen] = useState(false);
   const [isCreditModalOpen, setIsCreditModalOpen] = useState(false);
 
-  // Active Exam Details
-  const [activeExam, setActiveExam] = useState({
-    title: "",
-    subtitle: "",
-    questions: 15,
-    minutes: 15,
-  });
-
-  // Result details
-  const [activeResult, setActiveResult] = useState({
-    title: "",
-    score: 14,
-    total: 15,
-    accuracy: "93.3%",
-  });
-
-  const handleStartExam = (title: string, subtitle: string, questions: number, minutes: number) => {
-    setActiveExam({ title, subtitle, questions, minutes });
-    setIsExamModalOpen(true);
+  const handleStartExam = (mcqSet: IGeneratedMcqSet) => {
+    navigate(`/exams/session/${mcqSet.id}`, { state: { mcqSet } });
   };
 
-  const handleFinishExam = () => {
-    setIsExamModalOpen(false);
-    setActiveResult({
-      title: activeExam.title,
-      score: 14,
-      total: activeExam.questions,
-      accuracy: "93.3%",
-    });
-    setIsResultModalOpen(true);
-  };
-
-  const handleOpenResult = (title: string, score: number, total: number, accuracy: string) => {
-    setActiveResult({ title, score, total, accuracy });
-    setIsResultModalOpen(true);
+  const handleOpenResultById = (setId: string) => {
+    navigate(`/exams/result/${setId}`);
   };
 
   return (
@@ -66,14 +38,14 @@ export default function Exams() {
       {/* Clean Top Header with Integrated Class Filter */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Exams & Model Tests</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Exams & Model Tests</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
             Class 8–12 Live Competitions, AI Practice Generator & National Leaderboard
           </p>
         </div>
 
         {/* Compact Segmented Class Switcher */}
-        <div className="flex items-center gap-1 p-1 bg-white rounded-xl border border-gray-200/80 shadow-2xs self-start lg:self-auto overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-white dark:bg-slate-900 rounded-xl border border-gray-200/80 dark:border-slate-800 shadow-2xs self-start lg:self-auto overflow-x-auto">
           {[
             { id: "all", label: "All" },
             { id: "8", label: "Class 8" },
@@ -90,7 +62,7 @@ export default function Exams() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                   isActive
                     ? "bg-sky-500 text-white font-bold"
-                    : "text-gray-600 hover:text-gray-900"
+                    : "text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white"
                 }`}
               >
                 {cls.label}
@@ -100,8 +72,8 @@ export default function Exams() {
         </div>
       </div>
 
-      {/* Tabs Navigation with Motion Gliding Underline (1:1 with Cart.tsx) */}
-      <div className="border-b border-gray-200">
+      {/* Tabs Navigation */}
+      <div className="border-b border-gray-200 dark:border-slate-800">
         <div className="flex gap-8">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -112,18 +84,20 @@ export default function Exams() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative pb-3 text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center gap-2 ${
-                  isActive ? "text-sky-600 font-semibold" : "text-gray-500 hover:text-gray-800"
+                  isActive
+                    ? "text-sky-600 dark:text-sky-400 font-semibold"
+                    : "text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200"
                 }`}
               >
                 <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
                 {"count" in tab && Boolean(tab.count) && (
-                  <span className="text-xs bg-sky-50 text-sky-600 font-bold px-2 py-0.5 rounded-full border border-sky-100">
+                  <span className="text-xs bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-bold px-2 py-0.5 rounded-full border border-sky-100 dark:border-sky-900/50">
                     {tab.count}
                   </span>
                 )}
 
-                {/* Gliding Underline with Fluid Spring Physics */}
+                {/* Gliding Underline */}
                 {isActive && (
                   <motion.div
                     layoutId="activeExamTabUnderline"
@@ -137,7 +111,7 @@ export default function Exams() {
         </div>
       </div>
 
-      {/* Tab Contents with Fluid Motion Transition */}
+      {/* Tab Contents */}
       <AnimatePresence mode="wait">
         {activeTab === "live" && (
           <motion.div
@@ -149,7 +123,29 @@ export default function Exams() {
           >
             <LiveScheduledExams
               selectedClass={selectedClass}
-              onStartExam={handleStartExam}
+              onStartExam={(title, subtitle, questions, _minutes) => {
+                navigate("/exams/session/scheduled-demo", {
+                  state: {
+                    mcqSet: {
+                      id: "scheduled-demo",
+                      title,
+                      type: "SCHEDULED",
+                      creditsSpent: 0,
+                      questions: Array.from({ length: questions }).map((_, i) => ({
+                        id: `q-scheduled-${i + 1}`,
+                        questionOrder: i + 1,
+                        question: `${subtitle}: Question #${i + 1}`,
+                        options: {
+                          A: "Option A",
+                          B: "Option B",
+                          C: "Option C",
+                          D: "Option D",
+                        },
+                      })),
+                    },
+                  },
+                });
+              }}
             />
           </motion.div>
         )}
@@ -164,10 +160,10 @@ export default function Exams() {
           >
             <AIPracticeGenerator
               currentCredits={credits}
-              onDeductCredits={(amt) => setCredits((prev) => Math.max(0, prev - amt))}
+              onDeductCredits={() => {}}
               onOpenCreditModal={() => setIsCreditModalOpen(true)}
               onStartExam={handleStartExam}
-              onOpenResultModal={handleOpenResult}
+              onOpenResultModal={handleOpenResultById}
             />
           </motion.div>
         )}
@@ -185,29 +181,11 @@ export default function Exams() {
         )}
       </AnimatePresence>
 
-      {/* Modals */}
-      <LiveExamModal
-        isOpen={isExamModalOpen}
-        title={activeExam.title}
-        subtitle={activeExam.subtitle}
-        totalQuestions={activeExam.questions}
-        durationMinutes={activeExam.minutes}
-        onSubmitExam={handleFinishExam}
-      />
-
-      <SmartSolutionModal
-        isOpen={isResultModalOpen}
-        title={activeResult.title}
-        score={activeResult.score}
-        total={activeResult.total}
-        accuracy={activeResult.accuracy}
-        onClose={() => setIsResultModalOpen(false)}
-      />
-
+      {/* Topup Credits Modal */}
       <CreditTopupModal
         isOpen={isCreditModalOpen}
         onClose={() => setIsCreditModalOpen(false)}
-        onBuyCredits={(amt) => setCredits((prev) => prev + amt)}
+        onBuyCredits={() => {}}
       />
     </div>
   );

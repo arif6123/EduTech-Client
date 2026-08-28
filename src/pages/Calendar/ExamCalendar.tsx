@@ -1,15 +1,14 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router";
 import {
   ChevronLeft,
   ChevronRight,
   Calendar as CalendarIcon,
-  ArrowLeft,
   Grid,
   List,
   Clock,
 } from "lucide-react";
 import { toast } from "sonner";
+import PublicPageBanner from "@/components/layout/PublicPageBanner";
 import ExamEventModal, {
   type ICalendarExamEvent,
 } from "./components/ExamEventModal";
@@ -206,93 +205,74 @@ export default function ExamCalendar() {
   };
 
   return (
-    <div className="py-6 space-y-6 px-4 max-w-7xl mx-auto">
-      {/* Header and Back Link */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-        <div className="space-y-1">
-          <Link
-            to="/exams"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700 dark:text-sky-400 transition-colors mb-1"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Go to Live Exams</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-              Student Exam Calendar
-            </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-200/60 dark:border-sky-800/60">
-              <CalendarIcon className="w-3 h-3" />
-              <span>{MOCK_CALENDAR_EVENTS.length} Scheduled</span>
-            </span>
+    <div className="min-h-screen pb-12">
+      {/* Shared Standard Public Page Header */}
+      <PublicPageBanner title="Student Exam Calendar" />
+
+      <div className="max-w-[1256px] mx-auto px-4 md:px-6 mt-6 space-y-6">
+        {/* Unified Calendar Navigation Bar */}
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3.5 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          {/* Left: Month Navigation & Today Button */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={handlePrevMonth}
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <h2 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white">
+              {monthName} <span className="font-black text-sky-500">{year}</span>
+            </h2>
+
+            <button
+              type="button"
+              onClick={handleNextMonth}
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            {/* Today Button moved beside Month Navigation */}
+            <button
+              type="button"
+              onClick={handleToday}
+              className="ml-1 sm:ml-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              Today
+            </button>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            View your upcoming registered model tests, live exam sessions, and board exam dates.
-          </p>
+
+          {/* Right: View Mode Switcher */}
+          <div className="flex items-center gap-1 p-1 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+            <button
+              type="button"
+              onClick={() => setViewMode("MONTH")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                viewMode === "MONTH"
+                  ? "bg-sky-500 text-white font-bold"
+                  : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              }`}
+            >
+              <Grid className="w-3.5 h-3.5" />
+              <span>Month Grid</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setViewMode("AGENDA")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                viewMode === "AGENDA"
+                  ? "bg-sky-500 text-white font-bold"
+                  : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              }`}
+            >
+              <List className="w-3.5 h-3.5" />
+              <span>Agenda List</span>
+            </button>
+          </div>
         </div>
-
-        {/* View Mode Switcher */}
-        <div className="flex items-center gap-1 p-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setViewMode("MONTH")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
-              viewMode === "MONTH"
-                ? "bg-sky-500 text-white font-bold"
-                : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            <Grid className="w-3.5 h-3.5" />
-            <span>Month Grid</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setViewMode("AGENDA")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
-              viewMode === "AGENDA"
-                ? "bg-sky-500 text-white font-bold"
-                : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            <List className="w-3.5 h-3.5" />
-            <span>Agenda List</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Calendar Navigation Bar (Matching uploaded screenshot) */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handlePrevMonth}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-            {monthName} <span className="font-black text-sky-500">{year}</span>
-          </h2>
-
-          <button
-            type="button"
-            onClick={handleNextMonth}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleToday}
-          className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-        >
-          Today
-        </button>
-      </div>
 
       {/* View Mode: Month Grid (Matching Screenshot) */}
       {viewMode === "MONTH" ? (
@@ -442,6 +422,7 @@ export default function ExamCalendar() {
         onClose={() => setSelectedEvent(null)}
         onEnterExam={handleEnterExam}
       />
+      </div>
     </div>
   );
 }
