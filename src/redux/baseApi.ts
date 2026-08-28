@@ -16,6 +16,7 @@ export const baseApi = createApi({
     "ADDRESS",
     "ADMIN_DASHBOARD",
     "CREDIT",
+    "EXAM",
   ],
   endpoints: () => ({}),
 });

@@ -7,10 +7,11 @@ import {
   RefreshCw,
   AlertCircle,
 } from "lucide-react";
-import { Link } from "react-router";
 import BlogCard from "./BlogCard";
 import BlogSidebar from "./BlogSidebar";
 import { useGetAllBlogsQuery } from "@/redux/features/blog/blog.api";
+import PublicPageBanner from "@/components/layout/PublicPageBanner";
+import AppPagination from "@/components/ui/app-pagination";
 
 export default function Blogs() {
   const [layout, setLayout] = useState<"grid" | "list">("grid");
@@ -122,39 +123,13 @@ export default function Blogs() {
   };
 
   return (
-    <div className="max-w-[1256px] mx-auto px-4 py-8">
-      {/* 1. HERO HEADER AREA */}
-      <div className="flex flex-col items-center text-center pt-4 pb-10">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-500 mb-4">
-          <Link to="/" className="hover:text-sky-500 transition-colors">
-            HOME
-          </Link>
-          <span className="text-slate-400">/</span>
-          <span className="text-slate-900 dark:text-slate-100 font-extrabold">
-            BLOG
-          </span>
-        </nav>
+    <div>
+      {/* Full-width discovery banner */}
+      <PublicPageBanner title="Discover Blogs" />
 
-        {/* Big Bold Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-900 dark:text-slate-100 uppercase mb-4">
-          LEARN,{" "}
-          <span className="relative inline-block bg-clip-text text-sky-500">
-            GROW &
-          </span>{" "}
-          INSPIRE
-        </h1>
-
-        {/* Subtitle */}
-        <p className="max-w-2xl text-slate-500 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
-          Actionable ideas, practical guides and inspiring stories for modern
-          learners. Build skills, advance your career, and make learning a lifelong
-          habit.
-        </p>
-      </div>
-
-      {/* 2. CONTROLS TOOLBAR */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-100 dark:border-border/60">
+      <div className="max-w-[1256px] mx-auto px-4 py-8 md:px-6">
+        {/* 1. CONTROLS TOOLBAR */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-100 dark:border-border/60">
         {/* Left Controls */}
         <div className="flex items-center gap-4">
           {/* Grid / List Switcher */}
@@ -330,39 +305,14 @@ export default function Blogs() {
             </div>
           )}
 
-          {/* Pagination */}
-          {!isLoading && totalPages > 1 && (
-            <div className="flex justify-center items-center mt-12 gap-2">
-              <button
-                disabled={currentPage === 1}
-                onClick={() => handlePageChange(currentPage - 1)}
-                className="px-3.5 py-1.5 text-xs font-semibold border border-slate-200 dark:border-border rounded-xl disabled:opacity-40 bg-white dark:bg-card hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-              >
-                Prev
-              </button>
-
-              {Array.from({ length: totalPages }, (_, index) => (
-                <button
-                  key={index}
-                  onClick={() => handlePageChange(index + 1)}
-                  className={`w-8 h-8 flex items-center justify-center text-xs font-bold rounded-xl border transition-all cursor-pointer ${
-                    currentPage === index + 1
-                      ? "bg-sky-500 text-white border-sky-500 shadow-xs"
-                      : "bg-white dark:bg-card border-slate-200 dark:border-border hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"
-                  }`}
-                >
-                  {index + 1}
-                </button>
-              ))}
-
-              <button
-                disabled={currentPage === totalPages}
-                onClick={() => handlePageChange(currentPage + 1)}
-                className="px-3.5 py-1.5 text-xs font-semibold border border-slate-200 dark:border-border rounded-xl disabled:opacity-40 bg-white dark:bg-card hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-              >
-                Next
-              </button>
-            </div>
+          {!isLoading && (
+            <AppPagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              ariaLabel="Blog pagination"
+              className="mt-12 mb-8"
+            />
           )}
         </div>
 
@@ -383,6 +333,7 @@ export default function Blogs() {
             onClearFilters={handleClearFilters}
           />
         </aside>
+        </div>
       </div>
     </div>
   );

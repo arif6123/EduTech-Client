@@ -6,6 +6,7 @@ import type { IResource, TResourceType } from "@/pages/Resources/resource.types"
 import { INITIAL_RESOURCES, CLASS_LEVELS, SUBJECTS } from "@/pages/Resources/resource.constants";
 import ResourceStatsCards from "./components/ResourceStatsCards";
 import ResourceTable from "./components/ResourceTable";
+import AdminDataPanel from "@/components/ui/admin-data-panel";
 import ResourceFormModal from "./components/ResourceFormModal";
 
 export default function AdminResources() {
@@ -111,7 +112,7 @@ export default function AdminResources() {
       className="space-y-6"
     >
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -147,67 +148,69 @@ export default function AdminResources() {
         totalDownloads={stats.totalDownloads}
       />
 
-      {/* 2. Admin Filter Toolbar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-3">
-        <div className="relative w-full lg:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by title, chapter, or author..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
-          />
+      {/* 2. Filters and Resources Panel */}
+      <AdminDataPanel>
+        <div className="flex min-h-[72px] flex-col items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-900/40 lg:flex-row">
+          <div className="relative w-full lg:w-80">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by title, chapter, or author..."
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-4 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            />
+          </div>
+
+          <div className="flex w-full flex-wrap items-center gap-2.5 lg:w-auto">
+            <select
+              value={filterClass}
+              onChange={(e) => setFilterClass(e.target.value)}
+              className="h-9 cursor-pointer rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              {CLASS_LEVELS.map((cls) => (
+                <option key={cls} value={cls}>
+                  {cls === "All" ? "All Classes" : cls}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={filterSubject}
+              onChange={(e) => setFilterSubject(e.target.value)}
+              className="h-9 cursor-pointer rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              {SUBJECTS.map((sub) => (
+                <option key={sub} value={sub}>
+                  {sub === "All" ? "All Subjects" : sub}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value as "ALL" | TResourceType)}
+              className="h-9 cursor-pointer rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              <option value="ALL">All Types</option>
+              <option value="HANDNOTE">Handnote</option>
+              <option value="FORMULA_SHEET">Formula Sheet</option>
+              <option value="QUESTION_BANK">Question Bank</option>
+            </select>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-          <select
-            value={filterClass}
-            onChange={(e) => setFilterClass(e.target.value)}
-            className="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-sky-500 cursor-pointer"
-          >
-            {CLASS_LEVELS.map((cls) => (
-              <option key={cls} value={cls}>
-                {cls === "All" ? "All Classes" : cls}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={filterSubject}
-            onChange={(e) => setFilterSubject(e.target.value)}
-            className="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-sky-500 cursor-pointer"
-          >
-            {SUBJECTS.map((sub) => (
-              <option key={sub} value={sub}>
-                {sub === "All" ? "All Subjects" : sub}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={filterType}
-            onChange={(e) => setFilterType(e.target.value as "ALL" | TResourceType)}
-            className="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-sky-500 cursor-pointer"
-          >
-            <option value="ALL">All Types</option>
-            <option value="HANDNOTE">Handnote</option>
-            <option value="FORMULA_SHEET">Formula Sheet</option>
-            <option value="QUESTION_BANK">Question Bank</option>
-          </select>
-        </div>
-      </div>
-
-      {/* 3. Resource Management Table */}
-      <ResourceTable
-        resources={filteredResources}
-        onTogglePublished={handleTogglePublished}
-        onEdit={(res) => {
-          setEditingResource(res);
-          setIsModalOpen(true);
-        }}
-        onDelete={handleDelete}
-      />
+        {/* Resource Management Table */}
+        <ResourceTable
+          resources={filteredResources}
+          onTogglePublished={handleTogglePublished}
+          onEdit={(res) => {
+            setEditingResource(res);
+            setIsModalOpen(true);
+          }}
+          onDelete={handleDelete}
+        />
+      </AdminDataPanel>
 
       {/* 4. Add / Edit Resource Modal */}
       <ResourceFormModal

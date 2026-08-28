@@ -10,7 +10,7 @@ import Mentors from "@/components/home/Mentors";
 import FeatureSection from "@/components/home/FeatureSection";
 import LearningResources from "@/components/home/LearningResources";
 import Testimonials from "@/components/home/Testimonials";
-import PopularBooks from "@/components/home/PopularBooks";
+import StudentForumSection from "@/components/home/StudentForumSection";
 
 
 export default function HomePage() {
@@ -69,7 +69,7 @@ export default function HomePage() {
             <img
                 src={heroSpinner2}
                 alt="Top Right SVG"
-                className="absolute top-[-80px] md:right-[-80px] w-[200px] md:w-[300px] h-[200px] md:h-[300px] object-cover animate-spin duration-100"
+                className="absolute top-[-80px] md:right-[-80px] w-[200px] md:w-[300px] h-[200px] md:h-[300px] object-contain animate-pulse pointer-events-none -z-0"
             />
 
             {/* Second SVG - Positioned Bottom Left */}
@@ -96,8 +96,8 @@ export default function HomePage() {
         {/* Feature section  */}
         <FeatureSection/>
 
-        {/* Popular Book  */}
-        <PopularBooks/>
+        {/* Student Forum Section */}
+        <StudentForumSection />
 
         {/* Learingn resources section  */}
         <LearningResources/>

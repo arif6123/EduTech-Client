@@ -15,6 +15,7 @@ import BlogTable from "./components/BlogTable";
 import CreateBlogModal from "./components/CreateBlogModal";
 import BlogLikesModal from "./components/BlogLikesModal";
 import BlogCommentsModal from "./components/BlogCommentsModal";
+import AdminDataPanel from "@/components/ui/admin-data-panel";
 
 export default function AdminBlog() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -92,7 +93,7 @@ export default function AdminBlog() {
   return (
     <div className="flex flex-col gap-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -124,41 +125,46 @@ export default function AdminBlog() {
         totalViews={stats.totalViews}
       />
 
-      {/* Search and Filters */}
-      <BlogFilters
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-        selectedStatus={selectedStatus}
-        onStatusChange={setSelectedStatus}
-        categories={CATEGORIES}
-      />
-
-      {/* Blogs Table / Loading / Error State */}
-      {isLoading ? (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-12 flex flex-col items-center justify-center text-slate-400">
-          <Loader2 className="w-8 h-8 animate-spin text-sky-500 mb-3" />
-          <p className="text-sm font-medium">Fetching articles from server...</p>
-        </div>
-      ) : isError ? (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-rose-100 dark:border-rose-950 p-8 text-center">
-          <p className="text-rose-500 font-semibold mb-2">Failed to load articles from the server.</p>
-          <button
-            onClick={() => refetch()}
-            className="px-4 py-1.5 text-xs font-semibold bg-rose-50 text-rose-600 rounded-lg hover:bg-rose-100 cursor-pointer"
-          >
-            Retry Fetching
-          </button>
-        </div>
-      ) : (
-        <BlogTable
-          blogs={filteredBlogs}
-          onViewLikes={(blog) => setActiveLikesBlog(blog)}
-          onViewComments={(blog) => setActiveCommentsBlog(blog)}
-          onDeleteBlog={handleDeleteBlog}
+      {/* Filters and Blog Results Panel */}
+      <AdminDataPanel>
+        <BlogFilters
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          selectedStatus={selectedStatus}
+          onStatusChange={setSelectedStatus}
+          categories={CATEGORIES}
         />
-      )}
+
+        {/* Blogs Table / Loading / Error State */}
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center p-12 text-slate-400">
+            <Loader2 className="mb-3 h-8 w-8 animate-spin text-sky-500" />
+            <p className="text-sm font-medium">Fetching articles from server...</p>
+          </div>
+        ) : isError ? (
+          <div className="p-8 text-center">
+            <p className="mb-2 font-semibold text-rose-500">
+              Failed to load articles from the server.
+            </p>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              className="cursor-pointer rounded-lg bg-rose-50 px-4 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-100 dark:bg-rose-950/60 dark:text-rose-300"
+            >
+              Retry Fetching
+            </button>
+          </div>
+        ) : (
+          <BlogTable
+            blogs={filteredBlogs}
+            onViewLikes={(blog) => setActiveLikesBlog(blog)}
+            onViewComments={(blog) => setActiveCommentsBlog(blog)}
+            onDeleteBlog={handleDeleteBlog}
+          />
+        )}
+      </AdminDataPanel>
 
       {/* Modals */}
       <CreateBlogModal

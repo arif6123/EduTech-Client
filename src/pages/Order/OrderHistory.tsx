@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { IBookOrder } from "@/redux/features/order/order.types";
 import OrderInvoiceModal from "./components/OrderInvoiceModal";
+import PublicPageBanner from "@/components/layout/PublicPageBanner";
 
 // Realistic Mock Book Orders for Student
 const MOCK_BOOK_ORDERS: IBookOrder[] = [
@@ -165,75 +166,89 @@ export default function OrderHistory() {
   }, [searchQuery]);
 
   return (
-    <div className="py-6 space-y-6 px-4 max-w-7xl mx-auto">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Order & Enrollment History
-          </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            View your past book purchases, delivery status, and course enrollment receipts.
-          </p>
-        </div>
+    <div>
+      {/* Full-width Standard Public Header Banner */}
+      <PublicPageBanner title="Order & Enrollment History" />
 
-        {/* Quick Search */}
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search orders or courses..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 transition-colors shadow-2xs"
-          />
-        </div>
-      </div>
+      {/* Main Content Container */}
+      <div className="py-6 space-y-6 max-w-[1256px] mx-auto px-4 md:px-6">
+        {/* Segmented Filter Tabs and Search Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Segmented Tab Buttons */}
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-slate-800/80">
+            <button
+              type="button"
+              onClick={() => setActiveTab("BOOKS")}
+              aria-pressed={activeTab === "BOOKS"}
+              className={`relative shrink-0 cursor-pointer select-none rounded-lg px-3.5 py-2 text-xs font-bold transition-colors flex items-center gap-2 ${
+                activeTab === "BOOKS"
+                  ? "text-sky-600 dark:text-sky-400"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              {activeTab === "BOOKS" && (
+                <motion.span
+                  layoutId="activeOrderHistoryTabPill"
+                  className="absolute inset-0 rounded-lg border border-slate-200/60 bg-white shadow-2xs dark:border-slate-700/60 dark:bg-slate-900"
+                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                />
+              )}
+              <Book className="relative z-10 w-4 h-4" />
+              <span className="relative z-10">Book Orders</span>
+              <span
+                className={`relative z-10 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                  activeTab === "BOOKS"
+                    ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300"
+                    : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+                }`}
+              >
+                {MOCK_BOOK_ORDERS.length}
+              </span>
+            </button>
 
-      {/* Segmented Tab Switcher (Matching Exams underline style) */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 shadow-xs flex items-center justify-between">
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setActiveTab("BOOKS")}
-            className={`relative px-4 py-2 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 rounded-lg ${
-              activeTab === "BOOKS"
-                ? "text-sky-600 dark:text-sky-400"
-                : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            <Book className="w-4 h-4" />
-            <span>Book Orders ({MOCK_BOOK_ORDERS.length})</span>
-            {activeTab === "BOOKS" && (
-              <motion.div
-                layoutId="activeOrderTab"
-                className="absolute bottom-0 inset-x-2 h-0.5 bg-sky-500 rounded-full"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("COURSES")}
+              aria-pressed={activeTab === "COURSES"}
+              className={`relative shrink-0 cursor-pointer select-none rounded-lg px-3.5 py-2 text-xs font-bold transition-colors flex items-center gap-2 ${
+                activeTab === "COURSES"
+                  ? "text-sky-600 dark:text-sky-400"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              {activeTab === "COURSES" && (
+                <motion.span
+                  layoutId="activeOrderHistoryTabPill"
+                  className="absolute inset-0 rounded-lg border border-slate-200/60 bg-white shadow-2xs dark:border-slate-700/60 dark:bg-slate-900"
+                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                />
+              )}
+              <GraduationCap className="relative z-10 w-4 h-4" />
+              <span className="relative z-10">Course Enrollments</span>
+              <span
+                className={`relative z-10 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                  activeTab === "COURSES"
+                    ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300"
+                    : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+                }`}
+              >
+                {MOCK_COURSE_ENROLLMENTS.length}
+              </span>
+            </button>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("COURSES")}
-            className={`relative px-4 py-2 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 rounded-lg ${
-              activeTab === "COURSES"
-                ? "text-sky-600 dark:text-sky-400"
-                : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>Course Enrollments ({MOCK_COURSE_ENROLLMENTS.length})</span>
-            {activeTab === "COURSES" && (
-              <motion.div
-                layoutId="activeOrderTab"
-                className="absolute bottom-0 inset-x-2 h-0.5 bg-sky-500 rounded-full"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              />
-            )}
-          </button>
+          {/* Quick Search moved to right side of tabs */}
+          <div className="relative w-full sm:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search orders or courses..."
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 transition-colors shadow-2xs"
+            />
+          </div>
         </div>
-      </div>
 
       {/* Tab Content Display */}
       <AnimatePresence mode="wait">
@@ -452,6 +467,7 @@ export default function OrderHistory() {
         order={selectedInvoiceOrder}
         onClose={() => setSelectedInvoiceOrder(null)}
       />
+    </div>
     </div>
   );
 }

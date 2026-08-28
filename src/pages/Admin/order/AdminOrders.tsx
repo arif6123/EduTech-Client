@@ -13,6 +13,7 @@ import OrderFilters from "./components/OrderFilters";
 import OrderTable from "./components/OrderTable";
 import OrderDetailsModal from "./components/OrderDetailsModal";
 import CourierDispatchModal from "./components/CourierDispatchModal";
+import AdminDataPanel from "@/components/ui/admin-data-panel";
 
 export default function AdminOrders() {
   // 1. RTK Query Hooks
@@ -258,29 +259,31 @@ export default function AdminOrders() {
         onFilterShipped={() => setCurrentStatus("SHIPPED")}
       />
 
-      {/* 2. Filter Toolbar */}
-      <OrderFilters
-        currentStatus={currentStatus}
-        onStatusChange={setCurrentStatus}
-        statusCounts={stats.counts}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        paymentMethod={paymentMethod}
-        onMethodChange={setPaymentMethod}
-        formatFilter={formatFilter}
-        onFormatChange={setFormatFilter}
-        onReset={handleResetFilters}
-        totalFiltered={filteredOrders.length}
-      />
+      {/* 2. Filters and Orders Panel */}
+      <AdminDataPanel>
+        <OrderFilters
+          currentStatus={currentStatus}
+          onStatusChange={setCurrentStatus}
+          statusCounts={stats.counts}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          paymentMethod={paymentMethod}
+          onMethodChange={setPaymentMethod}
+          formatFilter={formatFilter}
+          onFormatChange={setFormatFilter}
+          onReset={handleResetFilters}
+          totalFiltered={filteredOrders.length}
+        />
 
-      {/* 3. Orders Table */}
-      <OrderTable
-        orders={filteredOrders}
-        isLoading={isLoading}
-        onViewDetails={(order) => setActiveDetailsOrder(order)}
-        onDispatchCourier={(order) => setActiveDispatchOrder(order)}
-        onPrintInvoice={handlePrintInvoice}
-      />
+        {/* Orders Table */}
+        <OrderTable
+          orders={filteredOrders}
+          isLoading={isLoading}
+          onViewDetails={(order) => setActiveDetailsOrder(order)}
+          onDispatchCourier={(order) => setActiveDispatchOrder(order)}
+          onPrintInvoice={handlePrintInvoice}
+        />
+      </AdminDataPanel>
 
       {/* 4. Order Details Modal */}
       <OrderDetailsModal
