@@ -4,7 +4,7 @@ export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     singleCourse: builder.query({
       query: (id) => ({
-        url: `/course/${id}`,
+        url: `/courses/${id}`,
         method: "GET",
       }),
     }),
@@ -12,7 +12,7 @@ export const authApi = baseApi.injectEndpoints({
     // user info 
     allCourses: builder.query({
       query: () => ({
-        url: "/course",
+        url: "/courses",
         method: "GET",
       }),
     }),

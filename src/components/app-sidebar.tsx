@@ -26,7 +26,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   }
   // console.log("from app-sidebar :",userData?.data?.user?.role)
   const dispatch = useDispatch()
-const [logout] = useLogoutMutation()
+  const [logout] = useLogoutMutation()
   const handleLogout = async () => {
     await logout(undefined)
     dispatch(authApi.util.resetApiState())
@@ -34,10 +34,12 @@ const [logout] = useLogoutMutation()
   return (
     <Sidebar {...props}>
       <SidebarHeader className="">
+        <Link to="/" className="mx-auto">
         <h1 className="text-4xl font-bold text-sky-500 mx-auto">EduTech</h1>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
-        <div className="flex flex-col items-center justify-center border-t pt-2">
+        <div className="flex flex-col items-center justify-center pt-2">
           <div className="grid grid-cols-3 gap-1 my-4 md:my-6">
             {[...Array(9)].map((_, i) => (
               <div key={i} className="w-4 h-4 rounded-full bg-gray-400" />
@@ -48,10 +50,10 @@ const [logout] = useLogoutMutation()
             <p className="text-[13px] text-gray-500 font-bold">Admin</p>
             <p className="text-[13px] text-gray-500 font-bold">arif@gmail.com</p>
             <Button
-            onClick={() => {
-              handleLogout()
-            }}
-             className="bg-red-500 mt-2 hover:bg-red-600">logout</Button>
+              onClick={() => {
+                handleLogout()
+              }}
+              className="bg-red-500 mt-2 hover:bg-red-600">logout</Button>
           </div>
         </div>
         {/* We create a SidebarGroup for each parent. */}

@@ -3,9 +3,6 @@ import { Link } from "react-router";
 import CourseCard from "../course/CourseCard";
 
 export default function PopularCourses() {
-
-
-    
   return (
       <div className="p-6 mt-24 flex flex-col gap-4 sm:gap-6 lg:gap-10">
         {/* Categories Section */}

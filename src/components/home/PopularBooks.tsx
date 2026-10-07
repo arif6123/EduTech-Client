@@ -8,8 +8,6 @@ import { books } from "@/data/books";
 
 export default function PopularBooks() {
 
-
-
   return (
     <div className="relative mt-[150px] mb-[150px]">
         <div className='flex justify-between mb-6'>

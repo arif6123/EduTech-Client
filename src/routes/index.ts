@@ -17,6 +17,7 @@ import { createBrowserRouter } from "react-router";
 import { adminSidebarItems } from "./adminSidebarItems";
 import Cart from "@/pages/Cart/Cart";
 import Blogs from "@/pages/Blogs/Blogs";
+import BlogDetails from "@/pages/Blogs/BlogDetails";
 import Resources from "@/pages/Resources/Resources";
 import Forum from "@/pages/Forum/Forum";
 import Exams from "@/pages/Exams/Exams";
@@ -107,6 +108,10 @@ export const router = createBrowserRouter([
             {
                 Component: Blogs,
                 path: "/blogs"
+            },
+            {
+                Component: BlogDetails,
+                path: "/blogs/:id"
             }
         ]
     },

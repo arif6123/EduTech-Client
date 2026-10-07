@@ -104,6 +104,7 @@ export default function HomePage() {
 
         {/* Testimonials section  */}
         <Testimonials/>
+        
     </div>
   )
 }
