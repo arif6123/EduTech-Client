@@ -16,6 +16,8 @@ export interface Course {
   averageRating?: number;
 }
 
+import type { LucideIcon } from "lucide-react";
+
 export type TRole = "ADMIN"
 
 export interface ISidebarItem {
@@ -24,6 +26,7 @@ export interface ISidebarItem {
     title: string;
     url: string;
     component: ComponentType;
+    icon?: LucideIcon;
   }[];
 }
 

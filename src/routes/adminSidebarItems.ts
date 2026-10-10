@@ -1,22 +1,31 @@
 import AdminCourses from "@/pages/Admin/AdminCourses";
 import AdminDashboard from "@/pages/Admin/AdminDashboard";
+import AdminBlog from "@/pages/Admin/blog/AdminBlog";
 import type { ISidebarItem } from "@/type/type";
+import { LayoutDashboard, BookOpen, BookOpenText } from "lucide-react";
 
-
-export const adminSidebarItems : ISidebarItem[] = [
+export const adminSidebarItems: ISidebarItem[] = [
   {
-    title: "Admin Dashboard",
+    title: "Menu",
     items: [
       {
         title: "Overview",
         url: "/admin",
-        component: AdminDashboard
+        component: AdminDashboard,
+        icon: LayoutDashboard,
       },
       {
         title: "Course",
         url: "/admin/course",
-        component: AdminCourses
+        component: AdminCourses,
+        icon: BookOpen,
+      },
+      {
+        title: "Blog",
+        url: "/admin/blog",
+        component: AdminBlog,
+        icon: BookOpenText,
       },
     ],
-  }
-]
+  },
+];

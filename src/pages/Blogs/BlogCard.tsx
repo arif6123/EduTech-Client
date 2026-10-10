@@ -1,33 +1,12 @@
-import { Eye, Heart, MessageSquare, Pin, Lock } from "lucide-react";
-import { useState } from "react";
+import { Eye, Heart, MessageSquare, Pin, Lock, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import { toast } from "sonner";
+import type { IBlog } from "@/redux/features/blog/blog.type";
+import { useToggleLikeMutation } from "@/redux/features/blog/blog.api";
+import { formatBlogContent } from "./BlogDetails";
 
-export interface IBlogAuthor {
-  name: string;
-  picture?: string | null;
-  role?: string;
-}
-
-export interface IBlog {
-  id: string;
-  title: string;
-  content: string;
-  coverImage?: string;
-  category: string;
-  tags: string[];
-  isEveryoneTagged?: boolean;
-  visibility: "PUBLIC" | "PRIVATE";
-  isPinned?: boolean;
-  pinnedUntil?: string | null;
-  viewsCount: number;
-  author: IBlogAuthor;
-  _count: {
-    likes: number;
-    comments: number;
-  };
-  isLikedByMe?: boolean;
-  createdAt: string;
-}
+export type { IBlog };
 
 interface BlogCardProps {
   blog: IBlog;
@@ -35,18 +14,38 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ blog, layout = "grid" }: BlogCardProps) {
+  const [toggleLike, { isLoading: isLiking }] = useToggleLikeMutation();
   const [isLiked, setIsLiked] = useState(blog.isLikedByMe ?? false);
-  const [likesCount, setLikesCount] = useState(blog._count.likes);
+  const [likesCount, setLikesCount] = useState(blog._count?.likes ?? 0);
 
-  const handleLikeToggle = (e: React.MouseEvent) => {
+  // Keep local state in sync when blog props update
+  useEffect(() => {
+    setIsLiked(blog.isLikedByMe ?? false);
+    setLikesCount(blog._count?.likes ?? 0);
+  }, [blog.isLikedByMe, blog._count?.likes]);
+
+  const handleLikeToggle = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (isLiked) {
-      setIsLiked(false);
-      setLikesCount((prev) => Math.max(0, prev - 1));
-    } else {
-      setIsLiked(true);
-      setLikesCount((prev) => prev + 1);
+    if (isLiking) return;
+
+    // Optimistic UI update
+    const previousLiked = isLiked;
+    const previousCount = likesCount;
+    setIsLiked(!previousLiked);
+    setLikesCount(previousLiked ? Math.max(0, previousCount - 1) : previousCount + 1);
+
+    try {
+      const res = await toggleLike(blog.id).unwrap();
+      if (res?.data) {
+        setIsLiked(res.data.isLiked);
+        setLikesCount(res.data.totalLikes);
+      }
+    } catch (err: any) {
+      // Revert optimistic update
+      setIsLiked(previousLiked);
+      setLikesCount(previousCount);
+      toast.error(err?.data?.message || err?.message || "Please login to like this article");
     }
   };
 
@@ -55,6 +54,13 @@ export default function BlogCard({ blog, layout = "grid" }: BlogCardProps) {
     day: "numeric",
     year: "numeric",
   });
+
+  const authorName = blog.author?.name || "Author";
+  const commentsCount = blog._count?.comments ?? 0;
+  const viewsCount = blog.viewsCount ?? 0;
+  const plainTextContent = formatBlogContent(blog.content || "")
+    .replace(/<[^>]+>/g, "")
+    .trim();
 
   // List layout
   if (layout === "list") {
@@ -98,7 +104,7 @@ export default function BlogCard({ blog, layout = "grid" }: BlogCardProps) {
             </Link>
 
             <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-3">
-              {blog.content.replace(/<[^>]+>/g, "")}
+              {plainTextContent}
             </p>
           </div>
 
@@ -106,31 +112,36 @@ export default function BlogCard({ blog, layout = "grid" }: BlogCardProps) {
             <div className="flex items-center gap-1.5 font-medium">
               <span>{formattedDate}</span>
               <span>|</span>
-              <span>by {blog.author.name}</span>
+              <span>by {authorName}</span>
             </div>
 
             <div className="flex items-center gap-3">
               <button
                 onClick={handleLikeToggle}
-                className={`flex items-center gap-1 transition-colors ${
+                disabled={isLiking}
+                className={`flex items-center gap-1 transition-colors cursor-pointer ${
                   isLiked ? "text-rose-500 font-semibold" : "hover:text-rose-500"
                 }`}
-                title="Like"
+                title="Like article"
               >
-                <Heart
-                  className={`w-3.5 h-3.5 ${
-                    isLiked ? "fill-rose-500 text-rose-500" : ""
-                  }`}
-                />
+                {isLiking ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Heart
+                    className={`w-3.5 h-3.5 ${
+                      isLiked ? "fill-rose-500 text-rose-500" : ""
+                    }`}
+                  />
+                )}
                 <span>{likesCount}</span>
               </button>
               <div className="flex items-center gap-1">
                 <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
-                <span>{blog._count.comments}</span>
+                <span>{commentsCount}</span>
               </div>
               <div className="flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5 text-slate-400" />
-                <span>{blog.viewsCount}</span>
+                <span>{viewsCount}</span>
               </div>
             </div>
           </div>
@@ -139,7 +150,7 @@ export default function BlogCard({ blog, layout = "grid" }: BlogCardProps) {
     );
   }
 
-  // Grid layout (matches reference image cards)
+  // Grid layout
   return (
     <div className="group flex flex-col justify-between transition-all duration-300">
       <div>
@@ -194,27 +205,32 @@ export default function BlogCard({ blog, layout = "grid" }: BlogCardProps) {
         <div className="flex items-center gap-1.5 font-medium truncate">
           <span>{formattedDate}</span>
           <span>|</span>
-          <span className="truncate">by {blog.author.name}</span>
+          <span className="truncate">by {authorName}</span>
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0 ml-2">
           <button
             onClick={handleLikeToggle}
-            className={`flex items-center gap-1 transition-colors ${
+            disabled={isLiking}
+            className={`flex items-center gap-1 transition-colors cursor-pointer ${
               isLiked ? "text-rose-500 font-semibold" : "hover:text-rose-500"
             }`}
-            title="Like"
+            title="Like article"
           >
-            <Heart
-              className={`w-3.5 h-3.5 ${
-                isLiked ? "fill-rose-500 text-rose-500" : ""
-              }`}
-            />
+            {isLiking ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Heart
+                className={`w-3.5 h-3.5 ${
+                  isLiked ? "fill-rose-500 text-rose-500" : ""
+                }`}
+              />
+            )}
             <span>{likesCount}</span>
           </button>
           <div className="flex items-center gap-1" title="Comments">
             <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
-            <span>{blog._count.comments}</span>
+            <span>{commentsCount}</span>
           </div>
         </div>
       </div>

@@ -5,11 +5,10 @@ import {
   FileCheck,
   Book,
   ChevronRight,
-  ChevronDown,
 } from "lucide-react";
-import { useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router";
-import type { IBlog } from "./BlogCard";
+import type { IBlog } from "@/redux/features/blog/blog.type";
 
 interface BlogSidebarProps {
   selectedCategory: string | null;
@@ -20,6 +19,29 @@ interface BlogSidebarProps {
   onClearFilters: () => void;
 }
 
+const CATEGORY_DEFINITIONS = [
+  {
+    name: "Technology",
+    icon: <Code2 className="w-4 h-4 text-sky-500" />,
+  },
+  {
+    name: "Study Tips",
+    icon: <BookOpen className="w-4 h-4 text-sky-500" />,
+  },
+  {
+    name: "Career & Future",
+    icon: <Briefcase className="w-4 h-4 text-sky-500" />,
+  },
+  {
+    name: "Education News",
+    icon: <FileCheck className="w-4 h-4 text-sky-500" />,
+  },
+  {
+    name: "Others",
+    icon: <Book className="w-4 h-4 text-sky-500" />,
+  },
+];
+
 export default function BlogSidebar({
   selectedCategory,
   onSelectCategory,
@@ -28,48 +50,32 @@ export default function BlogSidebar({
   latestBlogs,
   onClearFilters,
 }: BlogSidebarProps) {
-  const [openProgramming, setOpenProgramming] = useState(true);
+  // Dynamically extract unique tags from real articles
+  const dynamicTags = useMemo(() => {
+    const tagSet = new Set<string>();
+    latestBlogs.forEach((blog) => {
+      if (Array.isArray(blog.tags)) {
+        blog.tags.forEach((tag) => {
+          if (tag && tag.trim()) tagSet.add(tag.trim().toLowerCase());
+        });
+      }
+    });
 
-  const categories = [
-    {
-      id: "programming",
-      name: "Programming",
-      icon: <Code2 className="w-4 h-4 text-sky-500" />,
-      subcategories: ["Web Development", "App Development"],
-    },
-    {
-      id: "study-tips",
-      name: "Study Tips",
-      icon: <BookOpen className="w-4 h-4 text-sky-500" />,
-    },
-    {
-      id: "career-advice",
-      name: "Career Advice",
-      icon: <Briefcase className="w-4 h-4 text-sky-500" />,
-    },
-    {
-      id: "exam-preparation",
-      name: "Exam Preparation",
-      icon: <FileCheck className="w-4 h-4 text-sky-500" />,
-    },
-    {
-      id: "book-reviews",
-      name: "Book Reviews",
-      icon: <Book className="w-4 h-4 text-sky-500" />,
-    },
-  ];
+    const tags = Array.from(tagSet);
+    if (tags.length > 0) return tags.slice(0, 12);
+    // Sensible defaults if database has no tagged articles yet
+    return ["technology", "react", "programming", "education", "career", "study tips"];
+  }, [latestBlogs]);
 
-  const popularTags = [
-    "react",
-    "javascript",
-    "ui design",
-    "study plan",
-    "interview",
-    "career",
-    "python",
-    "data science",
-    "books",
-  ];
+  // Count articles per category
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    latestBlogs.forEach((blog) => {
+      const cat = blog.category || "Others";
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return counts;
+  }, [latestBlogs]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -77,12 +83,12 @@ export default function BlogSidebar({
       <div className="bg-white dark:bg-card border border-slate-100 dark:border-border rounded-2xl p-6 shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
-            All Categories
+            Categories
           </h3>
           {(selectedCategory || selectedTag) && (
             <button
               onClick={onClearFilters}
-              className="text-xs text-sky-500 hover:underline font-semibold"
+              className="text-xs text-sky-500 hover:underline font-semibold cursor-pointer"
             >
               Reset
             </button>
@@ -90,21 +96,16 @@ export default function BlogSidebar({
         </div>
 
         <div className="flex flex-col divide-y divide-slate-100 dark:divide-border/60">
-          {categories.map((cat) => {
-            const hasSub = Boolean(cat.subcategories);
+          {CATEGORY_DEFINITIONS.map((cat) => {
             const isMainActive = selectedCategory === cat.name;
+            const count = categoryCounts[cat.name] || 0;
 
             return (
-              <div key={cat.id} className="py-2.5 first:pt-0 last:pb-0">
-                <div
-                  onClick={() => {
-                    if (hasSub) {
-                      setOpenProgramming(!openProgramming);
-                    } else {
-                      onSelectCategory(isMainActive ? null : cat.name);
-                    }
-                  }}
-                  className={`flex items-center justify-between py-1 cursor-pointer group transition-colors ${
+              <div key={cat.name} className="py-2.5 first:pt-0 last:pb-0">
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory(isMainActive ? null : cat.name)}
+                  className={`w-full flex items-center justify-between py-1 cursor-pointer group transition-colors text-left ${
                     isMainActive
                       ? "text-sky-500 font-semibold"
                       : "text-slate-700 dark:text-slate-200 hover:text-sky-500"
@@ -117,49 +118,18 @@ export default function BlogSidebar({
                     <span className="text-sm font-medium">{cat.name}</span>
                   </div>
 
-                  {hasSub ? (
-                    <ChevronDown
-                      size={16}
-                      className={`text-slate-400 transition-transform duration-200 ${
-                        openProgramming ? "rotate-0" : "-rotate-90"
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                      {count}
+                    </span>
+                    <ChevronRight
+                      size={14}
+                      className={`text-slate-400 group-hover:translate-x-0.5 transition-transform ${
+                        isMainActive ? "text-sky-500" : ""
                       }`}
                     />
-                  ) : (
-                    <ChevronRight
-                      size={16}
-                      className="text-slate-400 group-hover:translate-x-0.5 transition-transform"
-                    />
-                  )}
-                </div>
-
-                {/* Subcategories (e.g. Web Development, App Development) */}
-                {hasSub && openProgramming && cat.subcategories && (
-                  <div className="pl-9 pr-2 pt-2 flex flex-col gap-2">
-                    {cat.subcategories.map((sub) => {
-                      const isSubActive = selectedCategory === sub;
-                      return (
-                        <button
-                          key={sub}
-                          onClick={() =>
-                            onSelectCategory(isSubActive ? null : sub)
-                          }
-                          className={`text-left text-xs transition-colors flex items-center gap-2 ${
-                            isSubActive
-                              ? "text-sky-500 font-bold"
-                              : "text-slate-500 hover:text-sky-500 dark:text-slate-400"
-                          }`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              isSubActive ? "bg-sky-500" : "bg-slate-300 dark:bg-slate-600"
-                            }`}
-                          />
-                          {sub}
-                        </button>
-                      );
-                    })}
                   </div>
-                )}
+                </button>
               </div>
             );
           })}
@@ -172,50 +142,54 @@ export default function BlogSidebar({
           Latest Posts
         </h3>
 
-        <div className="flex flex-col gap-4">
-          {latestBlogs.slice(0, 3).map((item) => {
-            const formattedDate = new Date(item.createdAt).toLocaleDateString(
-              "en-US",
-              {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              }
-            );
+        {latestBlogs.length === 0 ? (
+          <p className="text-xs text-slate-400 py-3">No articles published yet.</p>
+        ) : (
+          <div className="flex flex-col gap-4">
+            {latestBlogs.slice(0, 3).map((item) => {
+              const formattedDate = new Date(item.createdAt).toLocaleDateString(
+                "en-US",
+                {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                }
+              );
 
-            return (
-              <div key={item.id} className="flex items-center gap-3 group">
-                <Link
-                  to={`/blogs/${item.id}`}
-                  className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800"
-                >
-                  <img
-                    src={
-                      item.coverImage ||
-                      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=300&q=80"
-                    }
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                  />
-                </Link>
-
-                <div className="flex flex-col justify-center flex-1 min-w-0">
-                  <Link to={`/blogs/${item.id}`}>
-                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-500 transition-colors line-clamp-2 leading-snug">
-                      {item.title}
-                    </h4>
+              return (
+                <div key={item.id} className="flex items-center gap-3 group">
+                  <Link
+                    to={`/blogs/${item.id}`}
+                    className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800"
+                  >
+                    <img
+                      src={
+                        item.coverImage ||
+                        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=300&q=80"
+                      }
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    />
                   </Link>
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    {formattedDate}
-                  </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                    by {item.author.name}
-                  </p>
+
+                  <div className="flex flex-col justify-center flex-1 min-w-0">
+                    <Link to={`/blogs/${item.id}`}>
+                      <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-500 transition-colors line-clamp-2 leading-snug">
+                        {item.title}
+                      </h4>
+                    </Link>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      {formattedDate}
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      by {item.author?.name || "Author"}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* 3. POPULAR TAGS */}
@@ -225,23 +199,24 @@ export default function BlogSidebar({
         </h3>
 
         <div className="flex flex-wrap gap-2">
-          {popularTags.map((tag) => {
+          {dynamicTags.map((tag) => {
             const isActive =
               selectedTag?.toLowerCase() === tag.toLowerCase();
 
             return (
               <button
                 key={tag}
+                type="button"
                 onClick={() =>
                   onSelectTag(isActive ? null : tag)
                 }
-                className={`text-xs px-3.5 py-1.5 rounded-full transition-all capitalize ${
+                className={`text-xs px-3.5 py-1.5 rounded-full transition-all capitalize cursor-pointer ${
                   isActive
                     ? "bg-sky-500 text-white font-medium shadow-xs"
                     : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-normal"
                 }`}
               >
-                {tag}
+                #{tag}
               </button>
             );
           })}

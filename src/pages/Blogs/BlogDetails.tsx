@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useState, useEffect } from "react";
+import { Link, useParams } from "react-router";
 import {
   Heart,
   MessageSquare,
@@ -12,154 +12,103 @@ import {
   Trash2,
   Check,
   ChevronRight,
+  Loader2,
+  ArrowLeft,
+  AlertCircle,
+  RefreshCw,
 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  useGetSingleBlogQuery,
+  useGetAllBlogsQuery,
+  useToggleLikeMutation,
+  useAddCommentMutation,
+  useDeleteCommentMutation,
+} from "@/redux/features/blog/blog.api";
+import { useUserInfoQuery } from "@/redux/features/auth/auth.api";
 
-interface IComment {
-  id: string;
-  author: {
-    name: string;
-    picture?: string | null;
-  };
-  content: string;
-  createdAt: string;
+// Helper to decode entity-escaped HTML content if it was pasted as raw markup
+export function formatBlogContent(content: string): string {
+  if (!content) return "";
+
+  // Check if content has entity-encoded HTML tags (e.g. &lt;h2&gt;, &lt;p&gt;, &lt;pre&gt;)
+  if (/&lt;(h[1-6]|p|div|ul|ol|li|blockquote|pre|code|hr|strong|em|a|br)\b/i.test(content)) {
+    const doc = new DOMParser().parseFromString(content, "text/html");
+    const unescaped = doc.body.textContent || "";
+    if (/<(h[1-6]|p|div|ul|ol|li|blockquote|pre|code|hr|strong|em|a|br)\b/i.test(unescaped)) {
+      return unescaped;
+    }
+  }
+
+  return content;
 }
 
-// Sample static details matching the 9-endpoint backend API schema
-const SAMPLE_BLOG_DETAILS = {
-  id: "blog-1",
-  title: "A Beginner’s Roadmap to Web Development in 2024",
-  coverImage:
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
-  category: "Web Development",
-  tags: ["react", "javascript", "career", "frontend"],
-  visibility: "PUBLIC" as const,
-  isPinned: true,
-  viewsCount: 1241,
-  readTime: "6 min read",
-  author: {
-    name: "Daniel Kim",
-    picture:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-    role: "Senior Instructor & Tech Lead",
-    bio: "Passionate educator with 8+ years building enterprise full-stack web applications. Passionate about React, TypeScript, and developer tooling.",
-  },
-  _count: {
-    likes: 78,
-    comments: 3,
-  },
-  isLikedByMe: false,
-  createdAt: "2024-01-12T10:00:00.000Z",
-  content: `
-    <p class="lead text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6 font-medium">
-      Starting your web development journey in 2024 can feel overwhelming with the massive amount of technologies, frameworks, and conflicting advice out there. This guide strips away the noise and provides a pragmatic, battle-tested learning path.
-    </p>
-
-    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-8 mb-4">
-      Phase 1: The Core Web Fundamentals
-    </h2>
-    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-      Before touching React, Next.js, or any state management library, ensure you have a resilient foundation in standard web primitives:
-    </p>
-    <ul class="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-300 mb-6">
-      <li><strong>Semantic HTML5:</strong> Accessibility (a11y), clean document outlines, and proper SEO structure.</li>
-      <li><strong>Modern CSS:</strong> Flexbox, CSS Grid, custom properties (variables), and Tailwind CSS utility workflows.</li>
-      <li><strong>JavaScript Deep Dive:</strong> ES6+ syntax, asynchronous programming (Promises, async/await), DOM manipulation, and Fetch API.</li>
-    </ul>
-
-    <div class="p-4 bg-sky-50 dark:bg-sky-950/40 border-l-4 border-sky-500 rounded-r-xl my-6">
-      <p class="text-sm font-medium text-sky-900 dark:text-sky-200">
-        💡 <strong>Pro Tip:</strong> Spend at least 3 weeks building pure Vanilla JS projects (calculators, todo apps, interactive quizzes) before jumping into React. Frameworks come and go, but JS primitives stay.
-      </div>
-
-    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-8 mb-4">
-      Phase 2: Modern Frontend with React 19 & TypeScript
-    </h2>
-    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-      Once comfortable with vanilla JavaScript, modern web development relies heavily on component-driven architectures. TypeScript is no longer optional—it is the industry standard for production-grade web apps.
-    </p>
-    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-      Focus on state management (Redux Toolkit or Zustand), custom hooks, routing with React Router, and data fetching with RTK Query or Axios.
-    </p>
-
-    <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-8 mb-4">
-      Phase 3: Backend Fundamentals & APIs
-    </h2>
-    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-      Understanding backend architectures turns you from a UI coder into an indispensable engineer. Learn Express/Node.js, relational databases with PostgreSQL + Prisma ORM, and JWT authentication.
-    </p>
-  `,
-};
-
-const INITIAL_COMMENTS: IComment[] = [
-  {
-    id: "c-1",
-    author: {
-      name: "Arifur Rahman",
-      picture: null,
-    },
-    content:
-      "This is spot on! Focusing on Vanilla JS before diving into React saved me so much confusion when learning state lifecycles.",
-    createdAt: "2024-01-13T14:20:00.000Z",
-  },
-  {
-    id: "c-2",
-    author: {
-      name: "Sadia Afrin",
-      picture: null,
-    },
-    content:
-      "Great breakdown! Would love to see a follow-up article discussing deployment setups with Docker and Vercel.",
-    createdAt: "2024-01-14T09:15:00.000Z",
-  },
-];
-
-const RELATED_POSTS = [
-  {
-    id: "blog-7",
-    title: "5 In-Demand Tech Skills to Learn in 2024",
-    date: "Jan 10, 2024",
-    image:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=300&q=80",
-  },
-  {
-    id: "blog-2",
-    title: "10 Study Habits That Actually Make a Difference",
-    date: "Jan 08, 2024",
-    image:
-      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=300&q=80",
-  },
-  {
-    id: "blog-5",
-    title: "7 Must-Read Programming Books for Every Developer",
-    date: "Dec 14, 2023",
-    image:
-      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80",
-  },
-];
-
 export default function BlogDetails() {
-  const blog = SAMPLE_BLOG_DETAILS;
+  const { id } = useParams<{ id: string }>();
 
-  // Interactive static state
-  const [isLiked, setIsLiked] = useState(blog.isLikedByMe);
-  const [likesCount, setLikesCount] = useState(blog._count.likes);
+  // Fetch real blog details by ID
+  const {
+    data: blogResponse,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useGetSingleBlogQuery(id || "", { skip: !id });
+
+  // Fetch all blogs for related articles
+  const { data: allBlogsResponse } = useGetAllBlogsQuery();
+
+  // Fetch current user (to check comment permissions)
+  const { data: meResponse } = useUserInfoQuery(undefined);
+  const currentUser = meResponse?.data;
+
+  // Mutations
+  const [toggleLike, { isLoading: isLiking }] = useToggleLikeMutation();
+  const [addComment, { isLoading: isAddingComment }] = useAddCommentMutation();
+  const [deleteComment] = useDeleteCommentMutation();
+
+  const blog = blogResponse?.data;
+
+  // Local interactive state
+  const [isLiked, setIsLiked] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  // Comments state
-  const [comments, setComments] = useState<IComment[]>(INITIAL_COMMENTS);
   const [commentText, setCommentText] = useState("");
 
-  const handleLike = () => {
-    if (isLiked) {
-      setIsLiked(false);
-      setLikesCount((prev) => Math.max(0, prev - 1));
-      toast.info("Blog unliked");
-    } else {
-      setIsLiked(true);
-      setLikesCount((prev) => prev + 1);
-      toast.success("Blog liked!");
+  // Sync like state when blog data loads
+  useEffect(() => {
+    if (blog) {
+      setIsLiked(blog.isLikedByMe ?? false);
+      setLikesCount(blog._count?.likes ?? 0);
+    }
+  }, [blog]);
+
+  // Related articles (matching or other recent articles)
+  const relatedPosts = (allBlogsResponse?.data || [])
+    .filter((b) => b.id !== id)
+    .slice(0, 3);
+
+  // Like handler
+  const handleLike = async () => {
+    if (!blog?.id || isLiking) return;
+
+    const previousLiked = isLiked;
+    const previousCount = likesCount;
+    setIsLiked(!previousLiked);
+    setLikesCount(previousLiked ? Math.max(0, previousCount - 1) : previousCount + 1);
+
+    try {
+      const res = await toggleLike(blog.id).unwrap();
+      if (res?.data) {
+        setIsLiked(res.data.isLiked);
+        setLikesCount(res.data.totalLikes);
+        toast.success(res.data.isLiked ? "Article liked!" : "Article unliked");
+      }
+    } catch (err: any) {
+      setIsLiked(previousLiked);
+      setLikesCount(previousCount);
+      toast.error(err?.data?.message || err?.message || "Please login to like this article");
     }
   };
 
@@ -170,35 +119,102 @@ export default function BlogDetails() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleAddComment = (e: React.FormEvent) => {
+  // Add Comment handler
+  const handleAddComment = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!commentText.trim()) return;
+    if (!commentText.trim() || !blog?.id || isAddingComment) return;
 
-    const newComment: IComment = {
-      id: `c-${Date.now()}`,
-      author: {
-        name: "Current User",
-        picture: null,
-      },
-      content: commentText.trim(),
-      createdAt: new Date().toISOString(),
-    };
-
-    setComments((prev) => [newComment, ...prev]);
-    setCommentText("");
-    toast.success("Comment posted successfully!");
+    try {
+      await addComment({ blogId: blog.id, content: commentText.trim() }).unwrap();
+      setCommentText("");
+      toast.success("Comment posted successfully!");
+    } catch (err: any) {
+      toast.error(err?.data?.message || err?.message || "Please login to comment");
+    }
   };
 
-  const handleDeleteComment = (commentId: string) => {
-    setComments((prev) => prev.filter((c) => c.id !== commentId));
-    toast.success("Comment deleted");
+  // Delete Comment handler
+  const handleDeleteComment = async (commentId: string) => {
+    if (!blog?.id) return;
+    try {
+      await deleteComment({ commentId, blogId: blog.id }).unwrap();
+      toast.success("Comment removed");
+    } catch (err: any) {
+      toast.error(err?.data?.message || err?.message || "Failed to delete comment");
+    }
   };
+
+  // Loading skeleton
+  if (isLoading) {
+    return (
+      <div className="max-w-[1256px] mx-auto px-4 py-12 animate-pulse">
+        <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded mb-8" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            <div className="h-6 w-24 bg-slate-200 dark:bg-slate-800 rounded" />
+            <div className="h-10 w-4/5 bg-slate-200 dark:bg-slate-800 rounded" />
+            <div className="h-12 w-full bg-slate-100 dark:bg-slate-800 rounded-xl" />
+            <div className="w-full aspect-16/9 bg-slate-200 dark:bg-slate-800 rounded-2xl my-4" />
+            <div className="space-y-3">
+              <div className="h-4 w-full bg-slate-200 dark:bg-slate-800 rounded" />
+              <div className="h-4 w-5/6 bg-slate-200 dark:bg-slate-800 rounded" />
+              <div className="h-4 w-4/6 bg-slate-200 dark:bg-slate-800 rounded" />
+            </div>
+          </div>
+          <div className="lg:col-span-4">
+            <div className="h-64 bg-slate-100 dark:bg-slate-800 rounded-2xl" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Error or Not Found state
+  if (isError || !blog) {
+    return (
+      <div className="max-w-[800px] mx-auto px-4 py-20 text-center">
+        <AlertCircle className="w-12 h-12 text-rose-500 mx-auto mb-4" />
+        <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">
+          Article Not Found
+        </h2>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-md mx-auto">
+          {(error as any)?.data?.message ||
+            "The article you are looking for may have been removed or is temporarily unavailable."}
+        </p>
+        <div className="flex items-center justify-center gap-3">
+          <Link
+            to="/blogs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors"
+          >
+            <ArrowLeft size={14} /> Back to Articles
+          </Link>
+          <button
+            onClick={() => refetch()}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0ea5e9] hover:bg-sky-600 text-white text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <RefreshCw size={14} /> Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const formattedDate = new Date(blog.createdAt).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
   });
+
+  const commentsList = blog.comments || [];
+  const authorName = blog.author?.name || "Author";
+  const viewsCount = blog.viewsCount ?? 0;
+
+  // Formatted HTML content (auto-decodes if escaped)
+  const formattedHtml = formatBlogContent(blog.content || "");
+
+  // Approximate reading time
+  const plainWords = formattedHtml.replace(/<[^>]+>/g, "").split(/\s+/).filter(Boolean);
+  const readTime = `${Math.max(1, Math.ceil(plainWords.length / 200))} min read`;
 
   return (
     <div className="max-w-[1256px] mx-auto px-4 py-8">
@@ -240,30 +256,30 @@ export default function BlogDetails() {
           {/* Author Meta Row */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100 dark:border-border/60">
             <div className="flex items-center gap-3">
-              {blog.author.picture ? (
+              {blog.author?.picture ? (
                 <img
                   src={blog.author.picture}
-                  alt={blog.author.name}
+                  alt={authorName}
                   className="w-11 h-11 rounded-full object-cover border border-slate-200 dark:border-border"
                 />
               ) : (
                 <div className="w-11 h-11 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 flex items-center justify-center font-bold text-sm">
-                  {blog.author.name.charAt(0)}
+                  {authorName.charAt(0)}
                 </div>
               )}
               <div>
                 <p className="font-bold text-sm text-slate-800 dark:text-slate-200">
-                  {blog.author.name}
+                  {authorName}
                 </p>
                 <div className="flex items-center gap-2 text-xs text-slate-400">
                   <span>{formattedDate}</span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Clock size={12} /> {blog.readTime}
+                    <Clock size={12} /> {readTime}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Eye size={12} /> {blog.viewsCount} views
+                    <Eye size={12} /> {viewsCount} views
                   </span>
                 </div>
               </div>
@@ -273,7 +289,7 @@ export default function BlogDetails() {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleShare}
-                className="p-2 rounded-xl border border-slate-200 dark:border-border hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                className="p-2 rounded-xl border border-slate-200 dark:border-border hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
                 title="Share link"
               >
                 {copied ? <Check size={16} className="text-emerald-500" /> : <Share2 size={16} />}
@@ -285,7 +301,7 @@ export default function BlogDetails() {
                     isBookmarked ? "Removed from bookmarks" : "Bookmarked for later!"
                   );
                 }}
-                className={`p-2 rounded-xl border border-slate-200 dark:border-border transition-colors ${
+                className={`p-2 rounded-xl border border-slate-200 dark:border-border transition-colors cursor-pointer ${
                   isBookmarked
                     ? "bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border-sky-300"
                     : "hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
@@ -298,61 +314,70 @@ export default function BlogDetails() {
           </div>
 
           {/* Featured Cover Image */}
-          <div className="w-full aspect-16/9 rounded-2xl overflow-hidden mb-8 shadow-xs bg-slate-100 dark:bg-slate-800">
-            <img
-              src={blog.coverImage}
-              alt={blog.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
+          {blog.coverImage && (
+            <div className="w-full aspect-16/9 rounded-2xl overflow-hidden mb-8 shadow-xs bg-slate-100 dark:bg-slate-800">
+              <img
+                src={blog.coverImage}
+                alt={blog.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
 
-          {/* Article HTML Content */}
+          {/* Article Tiptap HTML Content */}
           <div
-            className="article-content text-slate-700 dark:text-slate-200"
-            dangerouslySetInnerHTML={{ __html: blog.content }}
+            className="tiptap text-slate-700 dark:text-slate-200 leading-relaxed text-sm sm:text-base font-normal mb-8"
+            dangerouslySetInnerHTML={{ __html: formattedHtml }}
           />
 
           {/* Tags */}
-          <div className="flex flex-wrap items-center gap-2 pt-6 mt-8 border-t border-slate-100 dark:border-border/60">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">
-              Tags:
-            </span>
-            {blog.tags.map((tag) => (
-              <Link
-                key={tag}
-                to={`/blogs?searchTerm=${tag}`}
-                className="bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/40 text-slate-600 dark:text-slate-300 hover:text-sky-500 text-xs px-3 py-1 rounded-full transition-colors font-medium"
-              >
-                #{tag}
-              </Link>
-            ))}
-          </div>
+          {Array.isArray(blog.tags) && blog.tags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-6 mt-8 border-t border-slate-100 dark:border-border/60">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">
+                Tags:
+              </span>
+              {blog.tags.map((tag) => (
+                <Link
+                  key={tag}
+                  to={`/blogs?searchTerm=${tag}`}
+                  className="bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/40 text-slate-600 dark:text-slate-300 hover:text-sky-500 text-xs px-3 py-1 rounded-full transition-colors font-medium"
+                >
+                  #{tag}
+                </Link>
+              ))}
+            </div>
+          )}
 
           {/* Engagement Bar (Like button & stats) */}
           <div className="flex items-center justify-between p-4 my-8 bg-slate-50 dark:bg-card border border-slate-200 dark:border-border rounded-2xl">
             <div className="flex items-center gap-3">
               <button
                 onClick={handleLike}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all ${
+                disabled={isLiking}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all cursor-pointer ${
                   isLiked
                     ? "bg-rose-500 text-white shadow-xs"
                     : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 hover:text-rose-500"
                 }`}
               >
-                <Heart size={16} className={isLiked ? "fill-white" : ""} />
+                {isLiking ? (
+                  <Loader2 size={16} className="animate-spin" />
+                ) : (
+                  <Heart size={16} className={isLiked ? "fill-white" : ""} />
+                )}
                 <span>{isLiked ? "Liked" : "Like"}</span>
                 <span className="opacity-80">({likesCount})</span>
               </button>
 
               <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium ml-2">
                 <MessageSquare size={16} />
-                <span>{comments.length} Comments</span>
+                <span>{commentsList.length} Comments</span>
               </div>
             </div>
 
             <button
               onClick={handleShare}
-              className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-500 transition-colors"
+              className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-500 transition-colors cursor-pointer"
             >
               <Share2 size={15} />
               <span>Share</span>
@@ -361,15 +386,15 @@ export default function BlogDetails() {
 
           {/* Author Box */}
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-6 bg-white dark:bg-card border border-slate-100 dark:border-border rounded-2xl mb-12 shadow-xs">
-            {blog.author.picture ? (
+            {blog.author?.picture ? (
               <img
                 src={blog.author.picture}
-                alt={blog.author.name}
+                alt={authorName}
                 className="w-16 h-16 rounded-full object-cover shrink-0"
               />
             ) : (
               <div className="w-16 h-16 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 flex items-center justify-center font-bold text-xl shrink-0">
-                {blog.author.name.charAt(0)}
+                {authorName.charAt(0)}
               </div>
             )}
             <div className="text-center sm:text-left flex-1">
@@ -377,11 +402,11 @@ export default function BlogDetails() {
                 Written by
               </span>
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                {blog.author.name}
+                {authorName}
               </h3>
-              <p className="text-xs text-slate-400 mb-2">{blog.author.role}</p>
+              <p className="text-xs text-slate-400 mb-1">{blog.author?.email || "Instructor"}</p>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {blog.author.bio}
+                Contributing insights, guides, and practical experiences for the EduTech community.
               </p>
             </div>
           </div>
@@ -390,7 +415,7 @@ export default function BlogDetails() {
           <section className="pt-4">
             <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-6 flex items-center gap-2">
               <MessageSquare size={20} className="text-sky-500" />
-              Comments ({comments.length})
+              Comments ({commentsList.length})
             </h3>
 
             {/* Add Comment Form */}
@@ -409,58 +434,86 @@ export default function BlogDetails() {
                   </span>
                   <button
                     type="submit"
-                    disabled={!commentText.trim()}
-                    className="flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2 rounded-xl transition-all shadow-xs"
+                    disabled={!commentText.trim() || isAddingComment}
+                    className="flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer"
                   >
-                    <Send size={13} /> Post Comment
+                    {isAddingComment ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : (
+                      <Send size={13} />
+                    )}
+                    <span>Post Comment</span>
                   </button>
                 </div>
               </div>
             </form>
 
             {/* Comment List */}
-            <div className="flex flex-col gap-4">
-              {comments.map((comment) => (
-                <div
-                  key={comment.id}
-                  className="p-4 bg-white dark:bg-card border border-slate-100 dark:border-border rounded-2xl shadow-xs"
-                >
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-xs">
-                        {comment.author.name.charAt(0)}
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                          {comment.author.name}
-                        </h4>
-                        <span className="text-[11px] text-slate-400">
-                          {new Date(comment.createdAt).toLocaleDateString(
-                            "en-US",
-                            {
-                              month: "short",
-                              day: "numeric",
-                              year: "numeric",
-                            }
-                          )}
-                        </span>
-                      </div>
-                    </div>
+            {commentsList.length === 0 ? (
+              <p className="text-xs text-slate-400 italic py-4">
+                No comments yet. Be the first to share your thoughts!
+              </p>
+            ) : (
+              <div className="flex flex-col gap-4">
+                {commentsList.map((comment) => {
+                  const commenterName = comment.user?.name || "User";
+                  const canDelete =
+                    currentUser &&
+                    (currentUser.id === comment.userId || currentUser.role === "ADMIN");
 
-                    <button
-                      onClick={() => handleDeleteComment(comment.id)}
-                      className="text-slate-400 hover:text-rose-500 transition-colors p-1"
-                      title="Delete Comment"
+                  return (
+                    <div
+                      key={comment.id}
+                      className="p-4 bg-white dark:bg-card border border-slate-100 dark:border-border rounded-2xl shadow-xs"
                     >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 pl-10 leading-relaxed">
-                    {comment.content}
-                  </p>
-                </div>
-              ))}
-            </div>
+                      <div className="flex items-start justify-between gap-3 mb-2">
+                        <div className="flex items-center gap-2.5">
+                          {comment.user?.picture ? (
+                            <img
+                              src={comment.user.picture}
+                              alt={commenterName}
+                              className="w-8 h-8 rounded-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-xs">
+                              {commenterName.charAt(0)}
+                            </div>
+                          )}
+                          <div>
+                            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                              {commenterName}
+                            </h4>
+                            <span className="text-[11px] text-slate-400">
+                              {new Date(comment.createdAt).toLocaleDateString(
+                                "en-US",
+                                {
+                                  month: "short",
+                                  day: "numeric",
+                                  year: "numeric",
+                                }
+                              )}
+                            </span>
+                          </div>
+                        </div>
+
+                        {canDelete && (
+                          <button
+                            onClick={() => handleDeleteComment(comment.id)}
+                            className="text-slate-400 hover:text-rose-500 transition-colors p-1 cursor-pointer"
+                            title="Delete Comment"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 pl-10 leading-relaxed">
+                        {comment.content}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </section>
         </article>
 
@@ -472,31 +525,42 @@ export default function BlogDetails() {
               Related Articles
             </h3>
 
-            <div className="flex flex-col gap-4">
-              {RELATED_POSTS.map((post) => (
-                <Link
-                  key={post.id}
-                  to={`/blogs/${post.id}`}
-                  className="flex items-center gap-3 group"
-                >
-                  <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-500 transition-colors line-clamp-2 leading-snug">
-                      {post.title}
-                    </h4>
-                    <span className="text-[11px] text-slate-400 mt-1 block">
-                      {post.date}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            {relatedPosts.length === 0 ? (
+              <p className="text-xs text-slate-400">No related articles found.</p>
+            ) : (
+              <div className="flex flex-col gap-4">
+                {relatedPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    to={`/blogs/${post.id}`}
+                    className="flex items-center gap-3 group"
+                  >
+                    <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800">
+                      <img
+                        src={
+                          post.coverImage ||
+                          "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=300&q=80"
+                        }
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-500 transition-colors line-clamp-2 leading-snug">
+                        {post.title}
+                      </h4>
+                      <span className="text-[11px] text-slate-400 mt-1 block">
+                        {new Date(post.createdAt).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Quick Back to All Blogs Button */}
