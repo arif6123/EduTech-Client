@@ -4,32 +4,35 @@ import CardRating from '@/components/ui/cardRating';
 import { Link } from 'react-router';
 
 export interface BookType {
-  _id: string;
+  id?: string;
+  _id?: string;
   title: string;
   author: string;
   image: string;
   category: string;
-  copyType: "Softcopy" | "Hardcopy"; // can be stricter if only these two exist
+  copyType: "Softcopy" | "Hardcopy" | string;
   softPrice: number;
   hardPrice: number;
   stock: number;
   rating: number;
   language: string;
   details: string;
-  publishedDate: string; // can use Date if you parse it
-  createdAt: string;
-  updatedAt: string;
-  reviews: any[]; // replace with ReviewType[] if you define reviews later
+  publishedDate?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  reviews?: any[];
 }
 
 interface BookProps {
   book: BookType;
 }
-export default function Book({book} : BookProps) {
-    const {_id, title,image, hardPrice } = book;
-    console.log(_id)
+
+export default function Book({ book }: BookProps) {
+  const bookId = book.id || book._id;
+  const { title, image, hardPrice } = book;
+
   return (
-        <Link to={`/books/${_id}`} className='mx-auto'>
+    <Link to={`/books/${bookId}`} className="mx-auto">
         <div className="">
             <div className="border max-w-[272px] text-white p-2 text-center rounded-lg">
                 <div className='w-[254.4px] h-[192px] bg-slate-200 py-3'>

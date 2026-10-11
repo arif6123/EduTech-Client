@@ -9,10 +9,13 @@ import { toast } from "sonner"
 export default function BookDetails() {
     const {id} = useParams()
 
-    const {data,isLoading,error} = useSingleBookQuery(id)
-    const book = data?.data
+    const { data, isLoading, error } = useSingleBookQuery(id as string, {
+      skip: !id,
+    });
+    const book = data?.data;
     // console.log(book)
-    const {_id:bookId,title, hardPrice, softPrice, author, copy, image} = book || {};
+    const { title, hardPrice, softPrice, author, copy, image } = book || {};
+    const bookId = book?.id || book?._id;
 
     const [addBookCart, { isLoading: bookCartLoading }] = useAddBookCartMutation()
     const handleAddToCart = async (copyType: "Softcopy" | "Hardcopy") => {

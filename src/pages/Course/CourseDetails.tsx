@@ -23,7 +23,9 @@ export default function CourseDetails() {
     useAddCourseCartMutation();
 
   // data fetch
-  const { data, isLoading, error } = useSingleCourseQuery(id);
+  const { data, isLoading, error } = useSingleCourseQuery(id as string, {
+    skip: !id,
+  });
   const course = data?.data;
   const thumbnail = course?.thumbnail;
   console.log(id);

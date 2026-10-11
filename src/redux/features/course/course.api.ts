@@ -1,25 +1,28 @@
 import { baseApi } from "@/redux/baseApi";
+import type { ICourseApiResponse, ICourseQueryParams } from "./course.type";
 
-export const authApi = baseApi.injectEndpoints({
+export const courseApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     singleCourse: builder.query({
-      query: (id) => ({
+      query: (id: string) => ({
         url: `/courses/${id}`,
         method: "GET",
       }),
     }),
 
-    // user info 
-    allCourses: builder.query({
-      query: () => ({
+    // all courses with query filtering & pagination
+    allCourses: builder.query<ICourseApiResponse, ICourseQueryParams | void>({
+      query: (params) => ({
         url: "/courses",
         method: "GET",
+        params,
       }),
+      providesTags: ["COURSE"],
     }),
   }),
 });
 
 export const {
-    useAllCoursesQuery,
-    useSingleCourseQuery
-} = authApi;
+  useAllCoursesQuery,
+  useSingleCourseQuery,
+} = courseApi;
