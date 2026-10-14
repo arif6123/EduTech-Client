@@ -19,10 +19,20 @@ export const courseApi = baseApi.injectEndpoints({
       }),
       providesTags: ["COURSE"],
     }),
+
+    // Get full course with sections and lessons
+    getFullCourse: builder.query({
+      query: (id: string) => ({
+        url: `/courses/${id}/full`,
+        method: "GET",
+      }),
+      providesTags: ["COURSE"],
+    }),
   }),
 });
 
 export const {
   useAllCoursesQuery,
   useSingleCourseQuery,
+  useGetFullCourseQuery,
 } = courseApi;
