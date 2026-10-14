@@ -7,3 +7,7 @@
 4. always write code those actually mention to work
 
 5. For Error Always mention is error frontend site or backend
+
+6. If i tell you to read anything then just read those things perfeclty. no need suggestion or other explaination. just perfectly read my given things and tell you just read all things perfectly
+
+7. Text, color, padding, radius and those types of things should be match my design pattern
