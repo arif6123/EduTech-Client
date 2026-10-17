@@ -6,9 +6,15 @@ interface BkashNagadCheckoutProps {
   method: "Bkash" | "Nagad";
   totalAmount?: number;
   onClose: () => void;
+  onSuccess?: (details: { contactNumber: string; transactionId: string }) => void;
 }
 
-export default function BkashNagadCheckout({ method, totalAmount = 0, onClose }: BkashNagadCheckoutProps) {
+export default function BkashNagadCheckout({
+  method,
+  totalAmount = 0,
+  onClose,
+  onSuccess,
+}: BkashNagadCheckoutProps) {
   const [contactNumber, setContactNumber] = useState("");
   const [transactionId, setTransactionId] = useState("");
 
@@ -21,7 +27,11 @@ export default function BkashNagadCheckout({ method, totalAmount = 0, onClose }:
     }
 
     toast.success(`Payment request submitted for ${method}. Admin will verify shortly.`);
-    onClose();
+    if (onSuccess) {
+      onSuccess({ contactNumber, transactionId });
+    } else {
+      onClose();
+    }
   };
 
   return (

@@ -15,7 +15,7 @@ import PopularBooks from "@/components/home/PopularBooks";
 
 export default function HomePage() {
   return (
-    <div className="py-[110px]">
+    <div className="py-[110px] overflow-hidden">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-5 px-4">
             {/* description section  */}
             <div className="w-full lg:max-w-[618px] pr-0 lg:pr-6 flex flex-col gap-6 text-center lg:text-left">

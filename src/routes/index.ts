@@ -16,6 +16,8 @@ import { withAuth } from "@/utils/withAuth";
 import { createBrowserRouter } from "react-router";
 import { adminSidebarItems } from "./adminSidebarItems";
 import Cart from "@/pages/Cart/Cart";
+import Checkout from "@/pages/Checkout/Checkout";
+import OrderSuccess from "@/pages/Checkout/OrderSuccess";
 import Blogs from "@/pages/Blogs/Blogs";
 import BlogDetails from "@/pages/Blogs/BlogDetails";
 import Resources from "@/pages/Resources/Resources";
@@ -64,6 +66,14 @@ export const router = createBrowserRouter([
             {
                 Component: Cart,
                 path: "/cart"
+            },
+            {
+                Component: Checkout,
+                path: "/checkout"
+            },
+            {
+                Component: OrderSuccess,
+                path: "/order-success/:orderId"
             },
             {
                 Component: EnrolledCourse,
