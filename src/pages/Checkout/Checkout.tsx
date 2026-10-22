@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useGetBookCartQuery } from "@/redux/features/cart/cart.api";
 import { useCheckoutOrderMutation } from "@/redux/features/order/order.api";
 import type { ICheckoutPayload } from "@/redux/features/order/order.types";
-import CheckoutAddressForm, { INewAddressState } from "./CheckoutAddressForm";
+import CheckoutAddressForm, { type INewAddressState } from "./CheckoutAddressForm";
 import CheckoutPaymentOptions from "./CheckoutPaymentOptions";
 import CheckoutOrderSummary from "./CheckoutOrderSummary";
 import BookPaymentModal from "./BookPaymentModal";

@@ -117,7 +117,7 @@ export default function Exams() {
               >
                 <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
-                {tab.count && (
+                {"count" in tab && Boolean(tab.count) && (
                   <span className="text-xs bg-sky-50 text-sky-600 font-bold px-2 py-0.5 rounded-full border border-sky-100">
                     {tab.count}
                   </span>

@@ -27,7 +27,7 @@ export default function CheckoutAddressForm({
   newAddress,
   onNewAddressChange,
 }: AddressFormProps) {
-  const { data: addressResponse, isLoading } = useGetMyAddressesQuery();
+  const { data: addressResponse } = useGetMyAddressesQuery();
   const savedAddresses: IUserAddress[] = addressResponse?.data || [];
 
   const [useNewAddress, setUseNewAddress] = useState(false);
