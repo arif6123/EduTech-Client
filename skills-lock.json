@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "playwright-cli": {
+      "source": "screenci/screenci",
+      "sourceType": "github",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "computedHash": "b532dcac9934c7b13e85b2f9ce10fb675059ad0977e6fa30dbe113f85d21df10"
+    },
+    "screenci": {
+      "source": "screenci/screenci",
+      "sourceType": "github",
+      "skillPath": "skills/screenci/SKILL.md",
+      "computedHash": "cc9522256cbf8680cffb750f49203b1e5f35400af6b70dd8247efbb0553d948d"
+    }
+  }
+}
