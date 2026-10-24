@@ -25,6 +25,7 @@ import Resources from "@/pages/Resources/Resources";
 import SavedResources from "@/pages/Resources/SavedResources";
 import Exams from "@/pages/Exams/Exams";
 import ParticipatedExams from "@/pages/Exams/ParticipatedExams";
+import ExamCalendar from "@/pages/Calendar/ExamCalendar";
 import Development from "@/pages/Development";
 import EnrolledCourse from "@/pages/EnrolledCourse/EnrolledCourse";
 import CoursePlayer from "@/pages/EnrolledCourse/CoursePlayer";
@@ -99,7 +100,7 @@ export const router = createBrowserRouter([
                 path: "/exams/perticipated"
             },
             {
-                Component: Development,
+                Component: ExamCalendar,
                 path: "/calendar"
             },
             {
