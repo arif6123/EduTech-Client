@@ -858,7 +858,7 @@
                   </select>
                 </td>
                 <td class="py-4 px-4 text-right">
-                  <button class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer" title="View details">
+                  <button onclick="openAdminOrderModal('ORD-2026-1042')" class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" title="View details & Invoice">
                     <i data-lucide="eye" class="w-4 h-4"></i>
                   </button>
                 </td>
@@ -891,7 +891,7 @@
                   </span>
                 </td>
                 <td class="py-4 px-4 text-right">
-                  <button class="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
+                  <button onclick="openAdminOrderModal('ORD-2026-1041')" class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer" title="View details & Invoice">
                     <i data-lucide="eye" class="w-4 h-4"></i>
                   </button>
                 </td>
@@ -902,6 +902,128 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================= -->
+    <!-- ADMIN ORDER DETAILS & INVOICE MODAL -->
+    <!-- ======================================================================= -->
+    <div id="admin-order-details-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" onclick="if(event.target===this)closeAdminOrderModal()">
+      <div class="bg-white rounded-3xl max-w-2xl w-full border border-gray-100 shadow-2xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-mono font-bold border border-blue-100">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="adm-modal-order-id" class="text-lg font-bold text-gray-900 font-mono">#ORD-2026-1042</h3>
+                <span id="adm-modal-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                  PARTIALLY PAID
+                </span>
+              </div>
+              <p class="text-xs text-gray-500 mt-0.5">Placed: 24 July 2026 • Method: HYBRID (Online + COD)</p>
+            </div>
+          </div>
+          <button onclick="closeAdminOrderModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs">
+          <!-- Customer & Courier Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-gray-400 text-[10px]">Customer & Delivery</p>
+              <h4 id="adm-modal-cust-name" class="font-bold text-gray-900 text-sm">Arif Hassan</h4>
+              <p id="adm-modal-cust-phone" class="text-gray-600 font-mono">01712-345678</p>
+              <p class="text-gray-600">House 14, Road 5, Mirpur-10, Dhaka</p>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-gray-400 text-[10px]">Logistics Partner</p>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-500">Courier:</span>
+                <span class="font-bold text-gray-900">Steadfast Courier</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-500">Tracking Code:</span>
+                <span class="font-mono font-bold text-blue-600">STDF-991204</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-500">Delivery Status:</span>
+                <span class="font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">IN TRANSIT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Items Table -->
+          <div>
+            <p class="font-bold uppercase tracking-wider text-gray-400 text-[10px] mb-2">Purchased Items</p>
+            <div class="border border-gray-200 rounded-xl overflow-hidden">
+              <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 font-bold uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2.5 px-3">Item</th>
+                    <th class="py-2.5 px-3">Format</th>
+                    <th class="py-2.5 px-3 text-center">Qty</th>
+                    <th class="py-2.5 px-3 text-right">Price</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold text-gray-900">Class 10 Higher Mathematics Solution</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">📦 Hardcopy</span></td>
+                    <td class="py-2.5 px-3 text-center font-bold">1</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-gray-900">৳600</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold text-gray-900">Modern Next.js 15 & React Guide</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">💻 PDF eBook</span></td>
+                    <td class="py-2.5 px-3 text-center font-bold">1</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-gray-900">৳200</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Financial Breakdown -->
+          <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-2">
+            <div class="flex justify-between text-gray-600">
+              <span>Items Total:</span>
+              <span class="font-mono">৳800</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Courier Delivery Fee (Inside Dhaka):</span>
+              <span class="font-mono">৳60</span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between font-bold text-sm text-gray-900">
+              <span>Grand Total:</span>
+              <span class="font-mono">৳860</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white border border-blue-100 flex items-center justify-between">
+              <span class="font-semibold text-blue-700">Advance Paid Online (bKash):</span>
+              <span class="font-mono font-bold text-emerald-600">-৳200</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+              <span class="font-bold text-amber-900">COD Cash to Collect on Delivery:</span>
+              <span class="font-mono font-extrabold text-amber-900 text-sm">৳600</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <button onclick="alert('Printing packing slip & invoice...')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print Invoice</span>
+          </button>
+          <button onclick="closeAdminOrderModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-xs font-bold cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
 
   </div>
 
@@ -1125,6 +1247,28 @@
         rows.forEach(r => {
           r.style.display = (r.dataset.kind === 'digital') ? '' : 'none';
         });
+      }
+    }
+
+    // 5. Admin Order Details Modal Controls
+    function openAdminOrderModal(orderId) {
+      const modal = document.getElementById('admin-order-details-modal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+      const titleEl = document.getElementById('adm-modal-order-id');
+      if (titleEl && orderId) {
+        titleEl.innerText = orderId.startsWith('#') ? orderId : '#' + orderId;
+      }
+      if (window.lucide) {
+        try { lucide.createIcons(); } catch(e) {}
+      }
+    }
+
+    function closeAdminOrderModal() {
+      const modal = document.getElementById('admin-order-details-modal');
+      if (modal) {
+        modal.style.display = 'none';
       }
     }
   </script>
