@@ -41,7 +41,7 @@ export default function ProfileSidebar({
     { label: "Cart", href: "/cart", icon: ShoppingCart },
     { label: "My Profile", href: "/profile", icon: User },
     { label: "Enrolled Courses", href: "/courses/enrolled", icon: BookOpen },
-    { label: "Purchased Books", href: "/books/purchased", icon: Book },
+    { label: "Purchased E-Books", href: "/books/purchased", icon: BookOpen },
     { label: "Saved Resources", href: "/resources/saved", icon: FileText },
     { label: "Participated Exams", href: "/exams/perticipated", icon: AlertCircle },
     { label: "Calendar", href: "/calendar", icon: Calendar },
