@@ -6,7 +6,6 @@ import {
   ShoppingCart,
   User,
   BookOpen,
-  Book,
   FileText,
   Trophy,
   Calendar,

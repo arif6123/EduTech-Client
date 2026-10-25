@@ -12,7 +12,6 @@ import {
   RotateCcw,
   BarChart2,
 } from "lucide-react";
-import { toast } from "sonner";
 import ParticipatedExamCard, {
   type IParticipatedExam,
 } from "./components/ParticipatedExamCard";

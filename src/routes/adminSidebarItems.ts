@@ -3,8 +3,9 @@ import AdminDashboard from "@/pages/Admin/AdminDashboard";
 import AdminBlog from "@/pages/Admin/blog/AdminBlog";
 import AdminOrders from "@/pages/Admin/order/AdminOrders";
 import AdminResources from "@/pages/Admin/resource/AdminResources";
+import AdminScheduledExams from "@/pages/Admin/scheduledExam/AdminScheduledExams";
 import type { ISidebarItem } from "@/type/type";
-import { LayoutDashboard, BookOpen, BookOpenText, Package, FolderKanban } from "lucide-react";
+import { LayoutDashboard, BookOpen, BookOpenText, Package, FolderKanban, Clock } from "lucide-react";
 
 export const adminSidebarItems: ISidebarItem[] = [
   {
@@ -15,6 +16,12 @@ export const adminSidebarItems: ISidebarItem[] = [
         url: "/admin",
         component: AdminDashboard,
         icon: LayoutDashboard,
+      },
+      {
+        title: "Scheduled Exams",
+        url: "/admin/scheduled-exams",
+        component: AdminScheduledExams,
+        icon: Clock,
       },
       {
         title: "Orders",
