@@ -17,3 +17,4 @@
 9. code must shuld be optimized
 
 10. always write comment without emoji for each section, component, important fucniton and where need.
+11. don't use emoji type icon.

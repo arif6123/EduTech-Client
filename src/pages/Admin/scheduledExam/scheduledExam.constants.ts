@@ -1,0 +1,77 @@
+import type { IScheduledExam } from "./scheduledExam.types";
+
+export const INITIAL_SCHEDULED_EXAMS: IScheduledExam[] = [
+  {
+    id: "exam-101",
+    title: "HSC 2026 Physics 1st Paper Mega Model Test: Mechanics & Waves",
+    classLevel: "Class 11-12",
+    subject: "Physics",
+    paper: "1st Paper",
+    chapter: "অধ্যায় ২: ভেক্টর ও অধ্যায় ৪: নিউটনিয়ান বলবিদ্যা",
+    startAt: "2026-10-27T10:00:00",
+    endAt: "2026-10-27T11:00:00",
+    durationMinutes: 45,
+    negativeMark: 0.25,
+    status: "SCHEDULED",
+    isPublished: true,
+    totalParticipants: 420,
+    questions: [
+      {
+        id: "q-1",
+        questionText: "একটি কৃত্রিম উপগ্রহ ভূপৃষ্ঠ হতে নির্দিষ্ট উচ্চতায় বৃত্তাকার কক্ষপথে ঘুরছে। পৃথিবীর ভর M এবং ব্যাসার্ধ R হলে উপগ্রহটির মুক্তিবেগ কত হবে?",
+        options: [
+          { id: "A", text: "sqrt(GM / (R + h))" },
+          { id: "B", text: "sqrt(2GM / (R + h))" },
+          { id: "C", text: "sqrt(GM / R)" },
+          { id: "D", text: "sqrt(2gR)" },
+        ],
+        correctOption: "B",
+        marks: 1,
+        explanation: "কক্ষীয় বেগ Vo = sqrt(GM/(R+h)), কিন্তু মুক্তিবেগ Ve = sqrt(2)*Vo = sqrt(2GM/(R+h))।",
+      },
+      {
+        id: "q-2",
+        questionText: "দুটি সমমানের ভেক্টরের লব্ধির মান এদের যেকোনো একটির মানের সমান হলে ভেক্টরদ্বয়ের মধ্যবর্তী কোণ কত?",
+        options: [
+          { id: "A", text: "60 deg" },
+          { id: "B", text: "90 deg" },
+          { id: "C", text: "120 deg" },
+          { id: "D", text: "180 deg" },
+        ],
+        correctOption: "C",
+        marks: 1,
+        explanation: "R = P = Q হলে cos θ = -1/2 => θ = 120 deg।",
+      },
+    ],
+  },
+  {
+    id: "exam-102",
+    title: "Organic Chemistry Reaction Mechanism & Hydrocarbons Live Exam",
+    classLevel: "Class 11-12",
+    subject: "Chemistry",
+    paper: "2nd Paper",
+    chapter: "অধ্যায় ২: জৈব রসায়ন",
+    startAt: "2026-10-26T18:00:00",
+    endAt: "2026-10-26T19:00:00",
+    durationMinutes: 40,
+    negativeMark: 0.25,
+    status: "LIVE",
+    isPublished: true,
+    totalParticipants: 185,
+    questions: [
+      {
+        id: "q-101",
+        questionText: "নিচের কোন যৌগটি অ্যালডল ঘনীভবন বিক্রিয়া দেয় না?",
+        options: [
+          { id: "A", text: "CH3-CHO" },
+          { id: "B", text: "H-CHO" },
+          { id: "C", text: "CH3-CO-CH3" },
+          { id: "D", text: "CH3-CH2-CHO" },
+        ],
+        correctOption: "B",
+        marks: 1,
+        explanation: "ফর্মালডিহাইডে (HCHO) আলফা-হাইড্রোজেন অনুপস্থিত থাকায় এটি ক্যানিজারো বিক্রিয়া দেয়, অ্যালডল দেয় না।",
+      },
+    ],
+  },
+];

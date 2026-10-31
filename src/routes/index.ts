@@ -25,9 +25,12 @@ import Resources from "@/pages/Resources/Resources";
 import SavedResources from "@/pages/Resources/SavedResources";
 import Exams from "@/pages/Exams/Exams";
 import ParticipatedExams from "@/pages/Exams/ParticipatedExams";
-import Development from "@/pages/Development";
+import ExamCalendar from "@/pages/Calendar/ExamCalendar";
+import OrderHistory from "@/pages/Order/OrderHistory";
 import EnrolledCourse from "@/pages/EnrolledCourse/EnrolledCourse";
-import CoursePlayer from "@/pages/EnrolledCourse/CoursePlayer";
+import CoursePlayer from "@/pages/CoursePlayer/CoursePlayer";
+import CreditStore from "@/pages/Credits/CreditStore";
+import StudentWallet from "@/pages/Credits/StudentWallet";
 
 export const router = createBrowserRouter([
     {
@@ -83,10 +86,6 @@ export const router = createBrowserRouter([
                 path: "/my-courses"
             },
             {
-                Component: CoursePlayer,
-                path: "/courses/enrolled/:id"
-            },
-            {
                 Component: PurchasedEBooks,
                 path: "/books/purchased"
             },
@@ -99,11 +98,11 @@ export const router = createBrowserRouter([
                 path: "/exams/perticipated"
             },
             {
-                Component: Development,
+                Component: ExamCalendar,
                 path: "/calendar"
             },
             {
-                Component: Development,
+                Component: OrderHistory,
                 path: "/orders"
             },
             {
@@ -121,6 +120,14 @@ export const router = createBrowserRouter([
             {
                 Component: BlogDetails,
                 path: "/blogs/:id"
+            },
+            {
+                Component: CreditStore,
+                path: "/credits"
+            },
+            {
+                Component: StudentWallet,
+                path: "/wallet"
             }
         ]
     },
@@ -136,5 +143,9 @@ export const router = createBrowserRouter([
     {
         Component: Register,
         path: "/register"
+    },
+    {
+        Component: CoursePlayer,
+        path: "/courses/enrolled/:id"
     },
 ])

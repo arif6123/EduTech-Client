@@ -18,6 +18,7 @@ import { authApi, useLogoutMutation, useUserInfoQuery } from "@/redux/features/a
 import { useDispatch } from "react-redux"
 import ProfileSidebar from "./ProfileSideBar"
 import Notifications from "../Notifications"
+import { Coins } from "lucide-react"
 
 // Navigation links array to be used in both desktop and mobile menus
 const navigationLinks = [
@@ -25,6 +26,7 @@ const navigationLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/books", label: "Books" },
   { href: "/exams", label: "Exams" },
+  { href: "/credits", label: "Credits" },
 
   { href: "/resources", label: "Resources" },
   { href: "/blogs", label: "Blogs" },
@@ -56,13 +58,13 @@ export default function Navbar() {
   }, [])
   return (
   <>
-    <header className={` w-full sticky top-0 z-50 transition-all duration-300 mx-auto  border-b bg-white dark:bg-gray-900  ${
+    <header className={`w-full sticky top-0 z-50 transition-all duration-300 mx-auto border-b bg-white/95 dark:bg-gray-900/95 backdrop-blur-md ${
       isScrolled
-      ? "h-20 shadow-md backdrop-blur-md"
-      : "h-20 backdrop-blur-sm"
+      ? "h-20 shadow-md border-slate-200 dark:border-slate-800"
+      : "h-20 border-slate-200/60 dark:border-slate-800/60"
     }`}>
 
-      <div className="max-w-[1256px] mx-auto flex h-16 items-center justify-between gap-4">
+      <div className="max-w-[1256px] mx-auto px-4 md:px-6 flex h-20 items-center justify-between gap-4">
         {/*---------- Left side ----------- */}
         <div className="flex items-center gap-2">
           {/* Mobile menu trigger */}
@@ -158,8 +160,19 @@ export default function Navbar() {
           </NavigationMenu>
         </div>
 
-        {/* ---------- Right side ---------  */}
-        <div className="flex items-end justify-end gap-2">
+                {/* ---------- Right side ---------  */}
+        <div className="flex items-center justify-end gap-3">
+          {/* Credit Wallet Button on Navbar */}
+          <Link
+            to="/wallet"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/60 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 transition-all cursor-pointer shadow-2xs group"
+            title="View Credit Balance & Wallet"
+          >
+            <Coins className="w-4 h-4 text-sky-500 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-bold text-sky-600 dark:text-sky-400">450</span>
+            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Credits</span>
+          </Link>
+
           {/* profile */}
           {email ? (
             <div className="flex gap-2 justify-end">

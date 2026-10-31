@@ -79,13 +79,13 @@ export default function CourseCart() {
             transition={{ duration: 0.3 }}
             className="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm my-6"
           >
-            <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-4">
               <ShoppingBag className="w-8 h-8" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-1">Your course cart is empty</h3>
             <p className="text-sm text-gray-500 mb-6">Looks like you haven't added any courses to your cart yet.</p>
             <Link to="/courses">
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl">
+              <Button className="bg-sky-600 hover:bg-sky-700 text-white rounded-xl">
                 Browse Courses
               </Button>
             </Link>
@@ -139,7 +139,7 @@ export default function CourseCart() {
                             className="w-24 h-24 sm:w-28 sm:h-24 rounded-xl object-cover flex-shrink-0"
                           />
                           <div className="space-y-1">
-                            <span className="inline-block bg-blue-50 text-blue-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            <span className="inline-block bg-sky-50 text-sky-600 font-semibold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                               Course
                             </span>
                             <h3 className="font-semibold text-gray-900 text-base sm:text-lg line-clamp-2">
@@ -210,7 +210,7 @@ export default function CourseCart() {
           {/* Coupon Code Card */}
           <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-2">
-              <Ticket className="w-5 h-5 text-blue-600" />
+              <Ticket className="w-5 h-5 text-sky-600" />
               <h3 className="font-bold text-gray-900 text-lg">Coupon Code</h3>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed mb-4">
@@ -224,14 +224,14 @@ export default function CourseCart() {
               <button
                 type="button"
                 onClick={() => setCoupon("EDU10")}
-                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
+                className="text-xs bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Coupon : EDU10
               </button>
               <button
                 type="button"
                 onClick={() => setCoupon("FLAT500")}
-                className="text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
+                className="text-xs bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Coupon : FLAT500
               </button>
@@ -242,11 +242,11 @@ export default function CourseCart() {
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
                 placeholder="ENTER COUPON CODE"
-                className="rounded-xl border-gray-200 bg-gray-50/50 uppercase font-semibold text-xs focus-visible:ring-blue-500"
+                className="rounded-xl border-gray-200 bg-gray-50/50 uppercase font-semibold text-xs focus-visible:ring-sky-500"
               />
               <Button
                 onClick={handleCouponApply}
-                className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-6 font-medium text-xs cursor-pointer transition-colors"
+                className="bg-sky-600 hover:bg-sky-700 text-white rounded-xl px-6 font-medium text-xs cursor-pointer transition-colors"
               >
                 Apply
               </Button>
@@ -277,7 +277,7 @@ export default function CourseCart() {
             <div className="border-t border-gray-100 pt-4 mb-6">
               <div className="flex justify-between items-center">
                 <span className="font-bold text-gray-900 text-base">Total Amount</span>
-                <span className="font-bold text-2xl text-blue-600">৳{finalPrice}</span>
+                <span className="font-bold text-2xl text-sky-600">৳{finalPrice}</span>
               </div>
             </div>
 
@@ -289,7 +289,7 @@ export default function CourseCart() {
                 }
               }}
               disabled={visibleItems.length === 0}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 text-base h-auto"
+              className="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3.5 rounded-xl shadow-md shadow-sky-500/20 flex items-center justify-center gap-2 text-base h-auto"
             >
               <Lock className="w-4 h-4" />
               Proceed to Checkout
@@ -297,7 +297,7 @@ export default function CourseCart() {
 
             <p className="text-xs text-gray-400 text-center mt-3">
               By proceeding, you agree to our{" "}
-              <span className="text-blue-600 cursor-pointer hover:underline">Terms of Service</span>.
+              <span className="text-sky-600 cursor-pointer hover:underline">Terms of Service</span>.
             </p>
           </div>
         </div>

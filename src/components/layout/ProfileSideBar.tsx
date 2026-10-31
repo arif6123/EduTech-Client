@@ -6,13 +6,13 @@ import {
   ShoppingCart,
   User,
   BookOpen,
-  Book,
   FileText,
   Trophy,
   Calendar,
   ListOrdered,
   Settings,
   LogOut,
+  Coins,
 } from "lucide-react"
 import { ModeToggle } from "./ModeToggler"
 
@@ -46,6 +46,7 @@ export default function ProfileSidebar({
     { label: "Participated Exams", href: "/exams/perticipated", icon: Trophy },
     { label: "Calendar", href: "/calendar", icon: Calendar },
     { label: "Order History", href: "/orders", icon: ListOrdered },
+    { label: "Credit & Wallet", href: "/wallet", icon: Coins },
     { label: "Admin Panel", href: "/admin", icon: Settings },
   ]
 
