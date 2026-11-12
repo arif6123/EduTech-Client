@@ -32,38 +32,41 @@ export default function Book({ book }: BookProps) {
   const { title, image, hardPrice } = book;
 
   return (
-    <Link to={`/books/${bookId}`} className="mx-auto">
-        <div className="">
-            <div className="border max-w-[272px] text-white p-2 text-center rounded-lg">
-                <div className='w-[254.4px] h-[192px] bg-slate-200 py-3'>
-                <img src={image} alt="" className='h-full w-[106.66px] mx-auto shadow-lg shadow-slate-700' />
-                </div>
-                <h1 className='text-left text-base text-black font-semibold mb-5 mt-2 dark:text-white'>{title}</h1>
-                <div className='flex flex-col gap-2'>
-                    <div className='flex justify-between'>
-                        <h1 className='text-xl font-bold text-sky-500'>TK {hardPrice}</h1>
-                        <p className='font-bold text-sky-500'>Read Demo</p>
-                    </div>
-                    <div className='flex justify-between'>
-                        {/* <div className="rating rating-xs gap-2">
-                            {[1, 2, 3, 4, 5].map((star) => (
-                                <input
-                                    key={star}
-                                    type="radio"
-                                    name={`rating-${title}`} // Unique name for each book
-                                    className="mask mask-star-2 bg-amber-300"
-                                    aria-label={`${star} star`}
-                                    checked={newRating === star} // Ensure the rating is checked properly
-                                    onChange={() => setNewRating(star)} // Update the rating when changed
-                                />
-                            ))}
-                        </div> */}
-                        <CardRating/>
-                        <p className='text-green-500'>✓ {hardPrice}</p>
-                    </div>
-                </div>
-            </div>
+    <Link to={`/books/${bookId}`} className="mx-auto group block w-full max-w-[280px]">
+      <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-2xs hover:shadow-md hover:border-sky-300 dark:hover:border-sky-700/60 transition-all flex flex-col justify-between h-full">
+        <div>
+          {/* Restored previous top image mat & 3D shadow */}
+          <div className="w-full h-[192px] bg-slate-200 dark:bg-slate-800 py-3 rounded-xl flex items-center justify-center overflow-hidden">
+            <img
+              src={image}
+              alt={title}
+              className="h-full w-[106.66px] mx-auto shadow-lg shadow-slate-700/60 dark:shadow-black/70 object-cover rounded-sm group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-2 leading-snug mt-3 mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+            {title}
+          </h3>
         </div>
-        </Link>
-  )
+
+        {/* Current bottom section (retained as requested) */}
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-base font-bold text-sky-600 dark:text-sky-400">
+              TK {hardPrice}
+            </span>
+            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 group-hover:underline">
+              Read Demo
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-xs text-slate-500">
+            <CardRating />
+            <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+              In Stock
+            </span>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
 }

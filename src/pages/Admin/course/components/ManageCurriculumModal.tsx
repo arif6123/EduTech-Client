@@ -8,11 +8,14 @@ import {
   PlayCircle,
   ExternalLink,
   Loader2,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
   useGetFullCourseQuery,
   useCreateSectionMutation,
+  useDeleteLessonMutation,
 } from "@/redux/features/course/course.api";
 import AddLessonModal from "./AddLessonModal";
 
@@ -39,15 +42,30 @@ export default function ManageCurriculumModal({
   const [newSectionTitle, setNewSectionTitle] = useState("");
   const [newSectionOrder, setNewSectionOrder] = useState<number>(sections.length + 1);
 
-  // Add Lesson sub-modal state
+  // Add / Edit Lesson sub-modal state
   const [activeSectionForLesson, setActiveSectionForLesson] = useState<{
     id: string;
     title: string;
     nextOrder: number;
   } | null>(null);
+  const [lessonToEdit, setLessonToEdit] = useState<any | null>(null);
 
-  // 3. Section creation mutation
+  // 3. Section and Lesson mutations
   const [createSection, { isLoading: isCreatingSection }] = useCreateSectionMutation();
+  const [deleteLesson] = useDeleteLessonMutation();
+
+  const handleDeleteLesson = async (lessonId: string, lessonTitle: string) => {
+    if (confirm(`Are you sure you want to delete "${lessonTitle}"?`)) {
+      try {
+        const res = await deleteLesson(lessonId).unwrap();
+        if (res?.success) {
+          toast.success("Lecture deleted successfully");
+        }
+      } catch (err: any) {
+        toast.error(err?.data?.message || err?.message || "Failed to delete lesson");
+      }
+    }
+  };
 
   if (!courseId) return null;
 
@@ -288,21 +306,44 @@ export default function ManageCurriculumModal({
                                     )}
                                   </div>
 
-                                  <div className="flex items-center gap-3 shrink-0 text-xs">
-                                    <span className="text-slate-400 font-medium">
-                                      {lesson.duration || "5m"}
+                                  <div className="flex items-center gap-2 shrink-0 text-xs">
+                                    <span className="text-slate-400 font-medium font-mono">
+                                      {lesson.duration || "10:00"}
                                     </span>
                                     {lesson.videoUrl && (
                                       <a
                                         href={lesson.videoUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        title="Open video URL in new tab"
+                                        title="Preview video URL in new tab"
                                         className="p-1 text-slate-400 hover:text-[#0ea5e9] transition-colors"
                                       >
                                         <ExternalLink className="w-3.5 h-3.5" />
                                       </a>
                                     )}
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setLessonToEdit(lesson);
+                                        setActiveSectionForLesson({
+                                          id: section.id,
+                                          title: section.title,
+                                          nextOrder: lesson.order,
+                                        });
+                                      }}
+                                      title="Edit lecture"
+                                      className="p-1 text-slate-400 hover:text-[#0ea5e9] transition-colors cursor-pointer"
+                                    >
+                                      <Pencil className="w-3.5 h-3.5" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleDeleteLesson(lesson.id, lesson.title)}
+                                      title="Delete lecture"
+                                      className="p-1 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
                                   </div>
                                 </div>
                               );
@@ -333,14 +374,18 @@ export default function ManageCurriculumModal({
         </div>
       </div>
 
-      {/* Sub-Modal: Add Lesson */}
+      {/* Sub-Modal: Add / Edit Lesson */}
       {activeSectionForLesson && (
         <AddLessonModal
           isOpen={Boolean(activeSectionForLesson)}
           sectionId={activeSectionForLesson.id}
           sectionTitle={activeSectionForLesson.title}
           nextOrder={activeSectionForLesson.nextOrder}
-          onClose={() => setActiveSectionForLesson(null)}
+          lessonToEdit={lessonToEdit}
+          onClose={() => {
+            setActiveSectionForLesson(null);
+            setLessonToEdit(null);
+          }}
         />
       )}
     </>

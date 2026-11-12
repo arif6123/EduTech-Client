@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Wallet balance cards · EduTech</title>
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: #f1f5f9;
+    }
+
+    main {
+      width: min(1256px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 44px 0;
+    }
+
+    .context {
+      margin: 0 0 30px;
+      color: #526b8a;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      --accent: #0284c7;
+      --icon-bg: #f0f9ff;
+      --icon-border: #e0f2fe;
+      position: relative;
+      min-width: 0;
+      min-height: 142px;
+      overflow: hidden;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .card.reserved {
+      --accent: #f59e0b;
+      --icon-bg: #fffbeb;
+      --icon-border: #fef3c7;
+    }
+
+    .card.total {
+      --accent: #64748b;
+      --icon-bg: #f1f5f9;
+      --icon-border: #e2e8f0;
+    }
+
+    .card-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      margin: 0;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .icon-box {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      place-items: center;
+      color: var(--accent);
+      background: var(--icon-bg);
+      border: 1px solid var(--icon-border);
+      border-radius: 12px;
+    }
+
+    .icon-box svg,
+    .note svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .amount {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount strong {
+      color: var(--accent);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .total .amount strong { color: #1e293b; }
+
+    .amount span {
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .note {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100% - 78px);
+      margin: 8px 0 0;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .note svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      color: #10b981;
+    }
+
+    .reserved .note svg { color: #f59e0b; }
+
+    .technical-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .corner-motif {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      z-index: 0;
+      width: 132px;
+      height: 72px;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .corner-motif svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+
+    .corner-motif path:nth-child(1) { opacity: 0.06; }
+    .corner-motif path:nth-child(2) { opacity: 0.10; }
+    .corner-motif path:nth-child(3) { opacity: 0.16; }
+
+    @media (max-width: 840px) {
+      main { width: min(760px, calc(100% - 40px)); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .total { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 560px) {
+      main {
+        width: calc(100% - 28px);
+        padding: 30px 0;
+      }
+
+      .context { margin-bottom: 22px; }
+      .cards { grid-template-columns: 1fr; gap: 14px; }
+      .total { grid-column: auto; }
+      .card { min-height: 142px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="context">Monitor your real-time spendable balance, reserved exam slots, and immutable transaction audit logs.</p>
+
+    <section class="cards" aria-label="Wallet balance summary">
+      <article class="card spendable">
+        <header class="card-header">
+          <h2 class="label">Spendable Balance</h2>
+          <span class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg>
+          </span>
+        </header>
+        <p class="amount"><strong>445</strong><span>Credits</span></p>
+        <p class="note">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          Ready to spend immediately
+        </p>
+        <span class="corner-motif" aria-hidden="true">
+          <svg viewBox="0 0 132 72" preserveAspectRatio="none">
+            <path d="M132 0V72H0C20 60 29 39 54 32C78 25 94 13 132 0Z"/>
+            <path d="M132 24V72H18C38 63 48 48 70 44C94 40 107 31 132 24Z"/>
+            <path d="M132 44V72H43C63 66 74 57 94 55C111 53 121 48 132 44Z"/>
+          </svg>
+        </span>
+      </article>
+
+      <article class="card reserved">
+        <header class="card-header">
+          <h2 class="label">Reserved Balance</h2>
+          <span class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+        </header>
+        <p class="amount"><strong>50</strong><span>Credits</span></p>
+        <p class="note">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Held for live exam contest
+        </p>
+        <span class="corner-motif" aria-hidden="true">
+          <svg viewBox="0 0 132 72" preserveAspectRatio="none">
+            <path d="M132 0V72H0C20 60 29 39 54 32C78 25 94 13 132 0Z"/>
+            <path d="M132 24V72H18C38 63 48 48 70 44C94 40 107 31 132 24Z"/>
+            <path d="M132 44V72H43C63 66 74 57 94 55C111 53 121 48 132 44Z"/>
+          </svg>
+        </span>
+      </article>
+
+      <article class="card total">
+        <header class="card-header">
+          <h2 class="label">Total In Wallet</h2>
+          <span class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 8V5a1 1 0 0 0-1-1H6a3 3 0 0 0-3 3v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a1 1 0 0 0-1-1H6a1 1 0 0 1 0-2"/><path d="M21 12h-5v4h5"/></svg>
+          </span>
+        </header>
+        <p class="amount"><strong>495</strong><span>Credits</span></p>
+        <p class="note technical-note">CreditWallet.balance</p>
+        <span class="corner-motif" aria-hidden="true">
+          <svg viewBox="0 0 132 72" preserveAspectRatio="none">
+            <path d="M132 0V72H0C20 60 29 39 54 32C78 25 94 13 132 0Z"/>
+            <path d="M132 24V72H18C38 63 48 48 70 44C94 40 107 31 132 24Z"/>
+            <path d="M132 44V72H43C63 66 74 57 94 55C111 53 121 48 132 44Z"/>
+          </svg>
+        </span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

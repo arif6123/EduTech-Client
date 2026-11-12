@@ -4,6 +4,10 @@ export interface ILesson {
   duration: string;
   videoUrl?: string;
   isCompleted?: boolean;
+  order?: number;
+  isPreview?: boolean;
+  durationSeconds?: number;
+  sectionId?: string;
 }
 
 export interface IModule {
@@ -13,6 +17,7 @@ export interface IModule {
   totalDuration: string;
   completedCount: number;
   totalCount: number;
+  isCompleted?: boolean;
   lessons: ILesson[];
 }
 

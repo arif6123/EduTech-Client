@@ -103,11 +103,11 @@ export default function Notifications() {
 
   return (
     <Popover>
-      <PopoverTrigger className=" h-[44px] w-[44px]" asChild>
+      <PopoverTrigger asChild>
         <Button
           size="icon"
           variant="outline"
-          className="relative"
+          className="relative h-10 w-10 cursor-pointer"
           aria-label="Open notifications"
         >
           <BellIcon size={16} aria-hidden="true" />

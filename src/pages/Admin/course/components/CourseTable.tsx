@@ -1,6 +1,7 @@
-import { Layers, Trash2, ExternalLink, BookOpen, Users } from "lucide-react";
+import { Layers, Trash2, ExternalLink, BookOpen, Users, Pencil } from "lucide-react";
 import { Link } from "react-router";
 import type { ICourseItem } from "@/redux/features/course/course.type";
+import AppPagination from "@/components/ui/app-pagination";
 
 interface CourseTableProps {
   courses: ICourseItem[];
@@ -13,6 +14,7 @@ interface CourseTableProps {
   currentPage: number;
   onPageChange: (page: number) => void;
   onManageCurriculum: (course: ICourseItem) => void;
+  onEditCourse: (course: ICourseItem) => void;
   onDeleteCourse: (courseId: string, courseTitle: string) => void;
 }
 
@@ -22,10 +24,11 @@ export default function CourseTable({
   currentPage,
   onPageChange,
   onManageCurriculum,
+  onEditCourse,
   onDeleteCourse,
 }: CourseTableProps) {
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -132,6 +135,13 @@ export default function CourseTable({
                           <ExternalLink className="w-4 h-4" />
                         </Link>
                         <button
+                          onClick={() => onEditCourse(course)}
+                          title="Edit course details"
+                          className="p-1.5 text-slate-400 hover:text-[#0ea5e9] hover:bg-sky-50 dark:hover:bg-sky-950/40 rounded-lg transition-colors cursor-pointer"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                        <button
                           onClick={() => onDeleteCourse(courseId, course.title)}
                           title="Delete course"
                           className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
@@ -156,49 +166,13 @@ export default function CourseTable({
             {Math.min(currentPage * meta.limit, meta.total)} of {meta.total} courses
           </span>
 
-          <div className="flex items-center gap-1.5">
-            {/* Prev Button */}
-            <button
-              type="button"
-              disabled={currentPage === 1}
-              onClick={() => onPageChange(currentPage - 1)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-            >
-              Previous
-            </button>
-
-            {/* Dynamic Page Number Buttons */}
-            {Array.from({ length: meta.totalPage }, (_, i) => i + 1)
-              .filter((p) => p === 1 || p === meta.totalPage || Math.abs(p - currentPage) <= 1)
-              .map((p, idx, arr) => (
-                <span key={p} className="flex items-center">
-                  {idx > 0 && arr[idx - 1] !== p - 1 && (
-                    <span className="px-1 text-slate-400">...</span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => onPageChange(p)}
-                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                      currentPage === p
-                        ? "bg-[#0ea5e9] text-white shadow-2xs"
-                        : "border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700"
-                    }`}
-                  >
-                    {p}
-                  </button>
-                </span>
-              ))}
-
-            {/* Next Button */}
-            <button
-              type="button"
-              disabled={currentPage === meta.totalPage}
-              onClick={() => onPageChange(currentPage + 1)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-            >
-              Next
-            </button>
-          </div>
+          <AppPagination
+            currentPage={currentPage}
+            totalPages={meta.totalPage}
+            onPageChange={onPageChange}
+            ariaLabel="Admin course pagination"
+            className="my-0 justify-end"
+          />
         </div>
       )}
     </div>

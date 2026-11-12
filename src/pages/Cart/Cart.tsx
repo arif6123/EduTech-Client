@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import CourseCart from "./CourseCart";
@@ -25,56 +24,48 @@ export default function Cart() {
   const currentCount = activeTab === "tab-1" ? courseCount : bookCount;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-      {/* Header section (kept unchanged per design requirements) */}
+    <div className="max-w-[1256px] mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
+      {/* Header section */}
       <div>
-        <h1 className="text-2xl font-bold">You want to buy</h1>
-        <p className="text-gray-600 text-sm">
-          Review and manage your selected items. Whenever sure, click on Checkout to proceed.
-        </p>
-        <p className="text-sm mt-2">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">You want to buy</h1>
+        <p className="text-sm mt-1 text-slate-600 dark:text-slate-400">
           {currentCount} item in your cart.{" "}
-          <button className="text-blue-500 hover:underline">Clear Cart</button>
+          <button type="button" className="text-sky-500 hover:underline cursor-pointer">
+            Clear Cart
+          </button>
         </p>
       </div>
 
-      {/* Tabs navigation with Motion gliding underline */}
-      <div className="border-b border-gray-200">
-        <div className="flex gap-8">
-          {TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative pb-3 text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                  isActive
-                    ? "text-blue-600 font-semibold"
-                    : "text-gray-500 hover:text-gray-800"
-                }`}
-              >
-                {tab.label}
-
-                {/* Gliding underline indicator with fluid spring physics */}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeCartTabUnderline"
-                    className="absolute bottom-0 inset-x-0 h-0.5 bg-blue-600 rounded-full"
-                    transition={{
-                      type: "spring",
-                      stiffness: 450,
-                      damping: 35,
-                    }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
+      {/* Segmented Tabs Navigation */}
+      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-slate-800/80 w-fit">
+        {TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              aria-pressed={isActive}
+              className={`relative shrink-0 cursor-pointer select-none rounded-lg px-4 py-2 text-xs font-bold transition-colors ${
+                isActive
+                  ? "text-sky-600 dark:text-sky-400"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="activeCartSegmentedTabPill"
+                  className="absolute inset-0 rounded-lg border border-slate-200/60 bg-white shadow-2xs dark:border-slate-700/60 dark:bg-slate-900"
+                  transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Tab Content with pure opacity fade (preserves position: sticky on children) */}
+      {/* Tab Content with pure opacity fade */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}

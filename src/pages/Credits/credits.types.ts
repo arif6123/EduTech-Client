@@ -44,7 +44,8 @@ export interface ICreditTransaction {
   amount: number;
   balanceAfter: number;
   referenceId?: string | null;
-  idempotencyKey: string;
+  idempotencyKey?: string;
+  status?: string;
   createdAt: string;
 }
 
