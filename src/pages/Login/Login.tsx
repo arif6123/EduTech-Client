@@ -86,22 +86,8 @@ export default function LoginCard() {
   }
 
   return (
-    <main className="relative isolate min-h-svh overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(186,230,253,0.78),transparent_31%),linear-gradient(135deg,#ffffff_5%,#f0f9ff_54%,#dff4ff_100%)] text-slate-950">
-      {/* Sky background ornaments */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-72 -top-72 size-[48rem] rounded-full border-[5rem] border-sky-300/35"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-72 -left-72 size-[44rem] rounded-full border-[5rem] border-sky-300/30"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-80 -right-72 size-[46rem] rounded-full border-[5rem] border-sky-300/30"
-      />
-
-      <div className="relative z-10 mx-auto grid min-h-svh w-full max-w-[1600px] lg:grid-cols-[minmax(430px,0.88fr)_minmax(0,1.12fr)]">
+    <main className="min-h-svh bg-white text-slate-950">
+      <div className="mx-auto grid min-h-svh w-full max-w-[1600px] lg:grid-cols-[minmax(430px,0.88fr)_minmax(0,1.12fr)]">
         {/* Login panel */}
         <section className="flex px-5 py-6 sm:px-10 sm:py-8 lg:px-12 xl:px-20">
           <div className="mx-auto flex w-full max-w-[560px] flex-col">
@@ -267,13 +253,8 @@ export default function LoginCard() {
         </section>
 
         {/* Learning story panel */}
-        <aside className="relative hidden min-h-svh flex-col items-center justify-center overflow-hidden px-8 py-10 lg:flex xl:px-14">
-          <div
-            aria-hidden="true"
-            className="absolute left-[3%] top-[32%] h-[61%] w-[94%] rounded-[50%] bg-sky-200/60"
-          />
-
-          <div className="relative z-10 w-full max-w-3xl text-center">
+        <aside className="hidden min-h-svh items-center justify-center px-8 py-10 lg:flex xl:px-14">
+          <div className="flex w-full max-w-[760px] flex-col items-center justify-center text-center">
             <h2 className="whitespace-nowrap text-[clamp(2.75rem,3.5vw,4rem)] font-black leading-[1.02] tracking-[-0.055em] text-slate-950">
               Learn. <span className="relative text-sky-500">Grow.</span>{" "}
               <span className="relative inline-block">
@@ -288,14 +269,10 @@ export default function LoginCard() {
               Access quality courses, track your progress, and achieve your
               goals with EduTech.
             </p>
-          </div>
-
-          <div className="relative z-10 mt-4 flex w-full max-w-[700px] flex-1 items-start justify-center pb-[clamp(3rem,7vh,5.5rem)]">
-            <div className="absolute inset-x-[10%] bottom-[12%] h-16 rounded-[50%] bg-sky-400/20 blur-2xl" />
             <img
               src={loginImage}
               alt="A study lamp illuminating books, a graduation cap, and a green plant"
-              className="relative max-h-[47vh] w-full max-w-[690px] object-contain drop-shadow-[0_24px_30px_rgba(2,132,199,0.16)] [mask-image:radial-gradient(ellipse_93%_88%_at_50%_52%,black_58%,transparent_100%)]"
+              className="mt-6 max-h-[52vh] w-full max-w-[720px] object-contain"
             />
           </div>
         </aside>

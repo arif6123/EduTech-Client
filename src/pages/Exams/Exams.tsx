@@ -185,7 +185,6 @@ export default function Exams() {
       <CreditTopupModal
         isOpen={isCreditModalOpen}
         onClose={() => setIsCreditModalOpen(false)}
-        onBuyCredits={() => {}}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Elements } from "@stripe/react-stripe-js";
 import { stripePromise } from "@/lib/stripe";
 import { X, CreditCard } from "lucide-react";
@@ -17,25 +17,51 @@ export default function CreditPurchaseModal({
   pkg,
 }: CreditPurchaseModalProps) {
   const [isProcessing, setIsProcessing] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   // Close on ESC key and prevent body scroll when open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen && !isProcessing) {
+        e.preventDefault();
         onClose();
+        return;
+      }
+
+      if (e.key !== "Tab" || !isOpen) return;
+      const focusable = Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
     if (isOpen) {
+      returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
+      closeButtonRef.current?.focus();
+      document.addEventListener("keydown", handleKeyDown);
     } else {
       document.body.style.overflow = "unset";
     }
 
     return () => {
       document.body.style.overflow = "unset";
-      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      returnFocusRef.current?.focus();
     };
   }, [isOpen, isProcessing, onClose]);
 
@@ -44,39 +70,48 @@ export default function CreditPurchaseModal({
   const priceNum = typeof pkg.price === "number" ? pkg.price : Number(pkg.price) || 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 max-w-lg w-full rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden relative">
-        {/* Close Button */}
-        <button
-          onClick={() => {
-            if (!isProcessing) onClose();
-          }}
-          disabled={isProcessing}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white disabled:opacity-30 w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-xs animate-in fade-in duration-200 sm:p-4">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="credit-purchase-title"
+        aria-describedby="credit-purchase-description"
+        className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:max-h-[calc(100dvh-2rem)]"
+      >
         {/* Modal Header */}
-        <div className="p-6 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-2.5 mb-1.5">
-            <div className="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950 flex items-center justify-center text-sky-600 dark:text-sky-400">
-              <CreditCard className="w-4 h-4" />
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-4 dark:border-slate-800 sm:p-6">
+          <div className="min-w-0">
+            <div className="mb-1.5 flex items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950 dark:text-sky-400">
+                <CreditCard className="h-4 w-4" />
+              </div>
+              <h3 id="credit-purchase-title" className="min-w-0 text-lg font-bold leading-tight text-slate-900 dark:text-white">
+                Buy Credits with Stripe
+              </h3>
             </div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              Buy Credits with Stripe
-            </h3>
+            <p id="credit-purchase-description" className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+              Instant credit top-up with secure Stripe payment confirmation.
+            </p>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Instant credit top-up with secure Stripe payment confirmation.
-          </p>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={() => {
+              if (!isProcessing) onClose();
+            }}
+            disabled={isProcessing}
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-800 dark:hover:text-white"
+            aria-label="Close payment dialog"
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 space-y-5">
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4 sm:p-6">
           {/* Selected Package Summary Card */}
-          <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700/60 dark:bg-slate-800/60 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between">
             <div>
               <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold block">
                 Selected Package
@@ -88,7 +123,7 @@ export default function CreditPurchaseModal({
                 +{pkg.credits} Credits Added
               </span>
             </div>
-            <div className="text-right">
+            <div className="text-left min-[380px]:text-right">
               <span className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold block">
                 Total Payable
               </span>

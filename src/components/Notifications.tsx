@@ -107,12 +107,12 @@ export default function Notifications() {
         <Button
           size="icon"
           variant="outline"
-          className="relative h-10 w-10 cursor-pointer"
+          className="relative h-9 w-9 shrink-0 cursor-pointer rounded-xl p-0 sm:h-10 sm:w-10"
           aria-label="Open notifications"
         >
           <BellIcon size={16} aria-hidden="true" />
           {unreadCount > 0 && (
-            <Badge className="absolute -top-2 left-full min-w-5 -translate-x-1/2 px-1">
+            <Badge className="absolute -right-1.5 -top-1.5 h-4 min-w-4 justify-center rounded-full px-1 text-[10px] leading-none">
               {unreadCount > 99 ? "99+" : unreadCount}
             </Badge>
           )}
