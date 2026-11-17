@@ -8,6 +8,7 @@ export interface IQuestionOption {
 export interface IExamQuestion {
   id: string;
   questionText: string;
+  chapter?: string;
   questionImage?: string;
   options: IQuestionOption[];
   correctOption: "A" | "B" | "C" | "D" | "";

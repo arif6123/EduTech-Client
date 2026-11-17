@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Section · Design Options</title>
+  <style>
+    :root {
+      font-family: Inter, "Noto Sans Bengali", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --surface: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: #f8fafc; }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: 46px 0 90px; }
+
+    .preview-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 25px 28px;
+      margin-bottom: 24px;
+      color: #fff;
+      background: #0f172a;
+      border-radius: 20px;
+    }
+    .preview-head small { color: #7dd3fc; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .preview-head h1 { margin: 7px 0 5px; font-size: clamp(27px, 3.5vw, 42px); letter-spacing: -.035em; }
+    .preview-head p { max-width: 650px; margin: 0; color: #cbd5e1; font-size: 13px; line-height: 1.6; }
+    .recommended { flex: 0 0 auto; padding: 8px 12px; color: #075985; background: #e0f2fe; border-radius: 999px; font-size: 11px; font-weight: 850; }
+
+    .demo-nav { display: flex; gap: 9px; overflow-x: auto; padding: 1px 1px 26px; scrollbar-width: none; }
+    .demo-nav::-webkit-scrollbar { display: none; }
+    .demo-nav button { flex: 0 0 auto; padding: 10px 15px; color: #475569; background: white; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 750; }
+    .demo-nav button.active { color: white; background: var(--sky); border-color: var(--sky); }
+    .demo { display: none; }
+    .demo.active { display: block; }
+
+    .option-label { margin: 0 0 7px; color: var(--sky-dark); font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .option-copy { max-width: 760px; margin: 0 0 28px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .section-shell { padding: 32px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 20px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+    .section-title { margin: 0; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -.04em; }
+    .section-title span { color: var(--sky); }
+    .actions { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; }
+    .action { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 7px; padding: 0 15px; border: 1px solid var(--line); border-radius: 11px; background: white; font-size: 12px; font-weight: 800; }
+    .action.primary { color: white; background: var(--sky); border-color: var(--sky); box-shadow: 0 8px 18px rgba(14,165,233,.2); }
+    .action svg { width: 15px; height: 15px; }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; padding: 8px 13px; color: #475569; background: white; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .tab.active { color: white; background: #0f172a; border-color: #0f172a; }
+
+    .forum-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .thread-card { min-width: 0; padding: 18px; background: white; border: 1px solid var(--line); border-radius: 15px; transition: .25s ease; }
+    .thread-card:hover { transform: translateY(-3px); border-color: #7dd3fc; box-shadow: 0 15px 32px rgba(15,23,42,.07); }
+    .thread-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+    .pills { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .pill { overflow: hidden; padding: 4px 8px; color: var(--sky-dark); background: #f0f9ff; border: 1px solid #e0f2fe; border-radius: 6px; font-size: 10px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .pill.solved { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+    .pill.waiting { color: #d97706; background: #fffbeb; border-color: #fde68a; }
+    .time { flex: 0 0 auto; color: #94a3b8; font-size: 10px; }
+    .thread-title { min-height: 48px; margin: 0; font-size: 16px; line-height: 1.5; }
+    .thread-summary { min-height: 42px; margin: 7px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .tag { padding: 3px 7px; color: #64748b; background: #f1f5f9; border-radius: 6px; font-size: 9px; font-weight: 650; }
+    .thread-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #f1f5f9; }
+    .author { display: flex; min-width: 0; align-items: center; gap: 8px; }
+    .avatar { display: grid; flex: 0 0 auto; width: 29px; height: 29px; place-items: center; color: #0369a1; background: #e0f2fe; border-radius: 50%; font-size: 9px; font-weight: 900; }
+    .author strong { display: block; overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .author small { display: block; overflow: hidden; margin-top: 2px; color: #94a3b8; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .stats { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; }
+    .stats span { display: inline-flex; align-items: center; gap: 3px; }
+
+    .thread-list { display: grid; gap: 10px; }
+    .list-row { display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 16px 18px; background: white; border: 1px solid var(--line); border-radius: 14px; transition: .2s; }
+    .list-row:hover { border-color: #7dd3fc; box-shadow: 0 10px 24px rgba(15,23,42,.05); }
+    .score { text-align: center; }
+    .score strong { display: block; color: var(--sky-dark); font-size: 17px; }
+    .score small { color: #94a3b8; font-size: 9px; }
+    .list-copy { min-width: 0; }
+    .list-copy h3 { overflow: hidden; margin: 0 0 5px; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+    .list-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
+    .reply-count { min-width: 65px; padding: 8px 10px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 9px; text-align: center; font-size: 10px; font-weight: 800; }
+
+    .featured-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .featured-thread { display: flex; min-height: 340px; flex-direction: column; justify-content: space-between; padding: 25px; background: linear-gradient(145deg, #0f172a, #172554); border-radius: 17px; color: white; }
+    .featured-thread .pill { display: inline-block; color: #bae6fd; background: rgba(14,165,233,.16); border-color: rgba(125,211,252,.22); }
+    .featured-thread h3 { max-width: 560px; margin: 16px 0 10px; font-size: clamp(21px, 2.5vw, 30px); line-height: 1.45; }
+    .featured-thread p { max-width: 560px; margin: 0; color: #cbd5e1; font-size: 12px; line-height: 1.7; }
+    .featured-thread .thread-foot { border-color: rgba(255,255,255,.12); }
+    .featured-thread .author small, .featured-thread .stats { color: #94a3b8; }
+    .side-threads { display: grid; gap: 12px; }
+    .compact-card { display: flex; min-height: 164px; flex-direction: column; justify-content: space-between; padding: 17px; background: white; border: 1px solid var(--line); border-radius: 15px; }
+    .compact-card h3 { margin: 9px 0; font-size: 14px; line-height: 1.55; }
+
+    .verdict { margin-top: 20px; padding: 15px 18px; color: #334155; background: #fff; border: 1px solid #bae6fd; border-radius: 12px; font-size: 12px; line-height: 1.6; }
+    .verdict strong { color: #0369a1; }
+
+    @media (max-width: 800px) {
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .featured-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 28px, 440px); padding: 28px 0 60px; }
+      .preview-head { align-items: flex-start; flex-direction: column; padding: 22px; }
+      .section-shell { padding: 20px 14px; }
+      .actions { width: 100%; }
+      .action { flex: 1; padding: 0 10px; }
+      .forum-grid { grid-template-columns: 1fr; }
+      .list-row { grid-template-columns: 34px minmax(0,1fr); gap: 10px; }
+      .reply-count { display: none; }
+      .thread-summary { min-height: auto; }
+      .featured-thread { min-height: 390px; padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="preview-head">
+      <div><small>Homepage forum comparison</small><h1>তিনটি ফোরাম সেকশন ডিজাইন</h1><p>প্রতিটি অপশনে একটি মূল শিরোনাম, ডান পাশে দুটি অ্যাকশন, ক্যাটাগরি ট্যাব এবং কোনো সার্চ ইনপুট নেই।</p></div>
+      <span class="recommended">Option 1 recommended</span>
+    </header>
+
+    <nav class="demo-nav" aria-label="Design options">
+      <button class="active" data-demo="balanced">1 · Balanced grid</button>
+      <button data-demo="compact">2 · Compact list</button>
+      <button data-demo="featured">3 · Featured discussion</button>
+    </nav>
+
+    <section class="demo active" id="balanced">
+      <p class="option-label">Option 1 · Recommended</p>
+      <p class="option-copy">বর্তমান কনটেন্টের শক্তি রেখে হোমপেজের অন্যান্য সেকশনের মতো পরিষ্কার হেডার, অ্যাকশন এবং ট্যাব ব্যবহার করা হয়েছে। চারটি প্রশ্ন দ্রুত স্ক্যান করা যায়।</p>
+      <div class="section-shell">
+        <div class="section-head"></div>
+        <div class="tabs"></div>
+        <div class="forum-grid"></div>
+        <div class="verdict"><strong>সেরা ব্যবহার:</strong> হোমপেজে পর্যাপ্ত ফোরাম কনটেন্ট দেখাতে এবং বর্তমান দুই-কলাম বিন্যাস ধরে রাখতে।</div>
+      </div>
+    </section>
+
+    <section class="demo" id="compact">
+      <p class="option-label">Option 2 · Most compact</p>
+      <p class="option-copy">কার্ডের বদলে আলোচনাগুলো ছোট সারিতে দেখানো হয়েছে। এতে সেকশন কম উচ্চতা নেয় এবং ভোট ও উত্তরের সংখ্যা বেশি গুরুত্ব পায়।</p>
+      <div class="section-shell">
+        <div class="section-head"></div>
+        <div class="tabs"></div>
+        <div class="thread-list"></div>
+        <div class="verdict"><strong>সেরা ব্যবহার:</strong> হোমপেজ দীর্ঘ হলে এবং ফোরামকে কম জায়গায় কার্যকরভাবে দেখাতে।</div>
+      </div>
+    </section>
+
+    <section class="demo" id="featured">
+      <p class="option-label">Option 3 · Strong visual focus</p>
+      <p class="option-copy">সবচেয়ে আলোচিত প্রশ্নকে বড় করে দেখানো হয়েছে এবং পাশে দুটি সাম্প্রতিক প্রশ্ন রাখা হয়েছে। এটি বেশি সম্পাদকীয় অনুভূতি দেয়।</p>
+      <div class="section-shell">
+        <div class="section-head"></div>
+        <div class="tabs"></div>
+        <div class="featured-layout">
+          <article class="featured-thread">
+            <div><span class="pill">সবচেয়ে আলোচিত</span><h3>React 19 এ useActionState এবং Server Actions কীভাবে একসাথে কাজ করে?</h3><p>ফর্ম সাবমিশন, স্টেট সিনক্রোনাইজেশন এবং এরর হ্যান্ডলিংয়ের সঠিক প্যাটার্ন নিয়ে কমিউনিটির আলোচনা।</p></div>
+            <div class="thread-foot"><div class="author"><span class="avatar">TA</span><div><strong>তানভীর আহমেদ</strong><small>ওয়েব ডেভেলপমেন্ট শিক্ষার্থী</small></div></div><div class="stats"><span>♡ 38</span><span>◯ 14</span><span>◉ 420</span></div></div>
+          </article>
+          <div class="side-threads"></div>
+        </div>
+        <div class="verdict"><strong>সেরা ব্যবহার:</strong> যখন একটি আলোচনাকে নিয়মিতভাবে ফিচার করার জন্য সম্পাদকীয় নিয়ন্ত্রণ থাকবে।</div>
+      </div>
+    </section>
+  </main>
+
+  <template id="header-template">
+    <div class="section-head">
+      <h2 class="section-title">শিক্ষার্থীদের <span>প্রশ্ন ও উত্তর</span></h2>
+      <div class="actions">
+        <a class="action primary" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M12 7v6M9 10h6"/></svg>প্রশ্ন করুন</a>
+        <a class="action" href="#">সকল আলোচনা <span>→</span></a>
+      </div>
+    </div>
+  </template>
+
+  <template id="tabs-template">
+    <div class="tabs"><button class="tab active">সকল প্রশ্ন</button><button class="tab">ওয়েব ডেভেলপমেন্ট</button><button class="tab">ডাটাবেজ</button><button class="tab">মেশিন লার্নিং</button><button class="tab">অ্যালগরিদম</button></div>
+  </template>
+
+  <script>
+    const questions = [
+      { category:'ওয়েব ডেভেলপমেন্ট', status:'সমাধান হয়েছে', solved:true, time:'২ ঘন্টা আগে', title:'React 19 এ useActionState এবং Server Actions কীভাবে একসাথে কাজ করে?', summary:'আধুনিক React এ ফর্ম সাবমিশন এবং স্টেট সিনক্রোনাইজেশনের সঠিক প্যাটার্ন কী?', tags:['React','JavaScript','Frontend'], author:'তানভীর আহমেদ', role:'ওয়েব ডেভেলপমেন্ট শিক্ষার্থী', initials:'TA', votes:38, replies:14, views:420 },
+      { category:'ডাটাবেজ', status:'সমাধান হয়েছে', solved:true, time:'৫ ঘন্টা আগে', title:'PostgreSQL ইনডেক্সিং এবং ক্যোয়ারী অপ্টিমাইজেশন করার সেরা উপায় কী?', summary:'B-Tree বনাম GIN ইনডেক্স এবং EXPLAIN ANALYZE দিয়ে স্লো ক্যোয়ারী বের করার কৌশল।', tags:['PostgreSQL','Database','Backend'], author:'রাফি হাসান', role:'ব্যাকএন্ড শিক্ষার্থী', initials:'RH', votes:27, replies:9, views:310 },
+      { category:'মেশিন লার্নিং', status:'উত্তরের অপেক্ষায়', solved:false, time:'১ দিন আগে', title:'ম্যাথমেটিকাল ব্যাকগ্রাউন্ড ছাড়া মেশিন লার্নিং শেখা শুরু করবো কীভাবে?', summary:'লিনিয়ার অ্যালজেব্রা ও ক্যালকুলাসের কোন ফান্ডামেন্টাল বিষয়গুলো আগে শেখা উচিত?', tags:['Python','Machine Learning','Math'], author:'নুসরাত জাহান', role:'ডাটা সাইন্স শিক্ষার্থী', initials:'NJ', votes:54, replies:22, views:780 },
+      { category:'অ্যালগরিদম', status:'সমাধান হয়েছে', solved:true, time:'২ দিন আগে', title:'ডায়নামিক প্রোগ্রামিংয়ের মেমোইজেশন ও ট্যাবুলেশন সহজে বোঝার উপায় কী?', summary:'রিকার্সিভ ট্রি ও সাব-প্রবলেমের মাধ্যমে দুটি অ্যাপ্রোচ বুঝতে অভিজ্ঞদের পরামর্শ চাই।', tags:['DP','Algorithms','Problem Solving'], author:'মাহমুদুল হাসান', role:'অ্যালগরিদম লার্নার', initials:'MH', votes:46, replies:18, views:650 }
+    ];
+
+    document.querySelectorAll('.section-head').forEach(node => node.replaceWith(document.querySelector('#header-template').content.firstElementChild.cloneNode(true)));
+    document.querySelectorAll('.tabs').forEach(node => node.replaceWith(document.querySelector('#tabs-template').content.firstElementChild.cloneNode(true)));
+
+    function card(q) {
+      return `<article class="thread-card"><div><div class="thread-top"><div class="pills"><span class="pill">${q.category}</span><span class="pill ${q.solved?'solved':'waiting'}">${q.solved?'✓':'◷'} ${q.status}</span></div><span class="time">${q.time}</span></div><h3 class="thread-title">${q.title}</h3><p class="thread-summary">${q.summary}</p><div class="tags">${q.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div></div><div class="thread-foot"><div class="author"><span class="avatar">${q.initials}</span><div><strong>${q.author}</strong><small>${q.role}</small></div></div><div class="stats"><span>♡ ${q.votes}</span><span>◯ ${q.replies}</span><span>◉ ${q.views}</span></div></div></article>`;
+    }
+
+    document.querySelector('.forum-grid').innerHTML = questions.map(card).join('');
+    document.querySelector('.thread-list').innerHTML = questions.map(q => `<article class="list-row"><div class="score"><strong>${q.votes}</strong><small>ভোট</small></div><div class="list-copy"><h3>${q.title}</h3><div class="list-meta"><span class="pill">${q.category}</span><span>${q.author}</span><span>${q.time}</span><span>◉ ${q.views}</span></div></div><div class="reply-count">${q.replies} উত্তর</div></article>`).join('');
+    document.querySelector('.side-threads').innerHTML = questions.slice(1,3).map(q => `<article class="compact-card"><div><div class="thread-top"><span class="pill">${q.category}</span><span class="time">${q.time}</span></div><h3>${q.title}</h3></div><div class="thread-foot"><div class="author"><span class="avatar">${q.initials}</span><strong>${q.author}</strong></div><div class="stats"><span>◯ ${q.replies}</span><span>◉ ${q.views}</span></div></div></article>`).join('');
+
+    document.querySelectorAll('.demo-nav button').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.demo-nav button').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.demo').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById(button.dataset.demo).classList.add('active');
+    }));
+
+    document.querySelectorAll('.tabs').forEach(group => group.addEventListener('click', event => {
+      const tab = event.target.closest('.tab');
+      if (!tab) return;
+      group.querySelectorAll('.tab').forEach(item => item.classList.remove('active'));
+      tab.classList.add('active');
+    }));
+  </script>
+</body>
+</html>

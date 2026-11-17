@@ -134,6 +134,7 @@ export default function CourseDetails() {
             <div className="w-full lg:w-2/3">
               {/* Tab menu  */}
               <CourseTab
+                courseId={id as string}
                 overview={course?.overview}
                 curriculum={course?.curriculum}
                 instructors={course?.instructors}

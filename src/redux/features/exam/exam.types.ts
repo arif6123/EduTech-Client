@@ -252,7 +252,7 @@ export interface ICreateScheduledExamQuestionPayload {
   optionD: string;
   correctOption: string;
   explanation?: string;
-  chapter?: string;
+  chapter: string;
 }
 
 export interface ICreateScheduledExamPayload {

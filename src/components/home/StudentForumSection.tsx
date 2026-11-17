@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, useReducedMotion } from "motion/react"
 import {
   MessageSquarePlus,
   CheckCircle2,
@@ -8,9 +8,7 @@ import {
   ThumbsUp,
   MessageCircle,
   Eye,
-  Search,
   ArrowRight,
-  Sparkles,
   HelpCircle,
 } from "lucide-react"
 
@@ -35,176 +33,182 @@ interface ForumQuestion {
 const mockQuestions: ForumQuestion[] = [
   {
     id: "q-1",
-    title: "React 19 এ useActionState এবং Server Actions কীভাবে একসাথে কাজ করে?",
-    description: "Next.js বা আধুনিক React এ ফর্ম সাবমিশন এবং স্টেট সিনক্রোনাইজেশনের জন্য useActionState হুকের সঠিক প্যাটার্ন এবং এরর হ্যান্ডলিং কীভাবে করতে হয়?",
+    title: "How do useActionState and Server Actions work together in React 19?",
+    description: "What is the correct pattern for form submission, state synchronization, and error handling with useActionState in Next.js or modern React?",
     author: {
-      name: "তানভীর আহমেদ",
+      name: "Tanvir Ahmed",
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
-      role: "ওয়েব ডেভেলপমেন্ট শিক্ষার্থী",
+      role: "Web Development Student",
     },
-    category: "ওয়েব ডেভেলপমেন্ট",
+    category: "Web Development",
     repliesCount: 14,
     upvotesCount: 38,
     viewsCount: 420,
     isSolved: true,
-    createdAt: "২ ঘন্টা আগে",
+    createdAt: "2 hours ago",
     tags: ["React", "JavaScript", "Frontend"],
   },
   {
     id: "q-2",
-    title: "PostgreSQL ইনডেক্সিং এবং ক্যোয়ারী অপ্টিমাইজেশন করার সেরা উপায় কী?",
-    description: "লক্ষণীয় ডেটাবেজ সাইজে B-Tree বনাম GIN ইনডেক্স ব্যবহারের পার্থক্য এবং EXPLAIN ANALYZE দিয়ে স্লো ক্যোয়ারী বের করার কৌশল জানতে চাই।",
+    title: "What are the best practices for PostgreSQL indexing and query optimization?",
+    description: "How do B-Tree and GIN indexes differ on large databases, and how can EXPLAIN ANALYZE help identify slow queries?",
     author: {
-      name: "রাফি হাসান",
+      name: "Rafi Hasan",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80",
-      role: "ব্যাকএন্ড শিক্ষার্থী",
+      role: "Backend Development Student",
     },
-    category: "ডাটাবেজ",
+    category: "Database",
     repliesCount: 9,
     upvotesCount: 27,
     viewsCount: 310,
     isSolved: true,
-    createdAt: "৫ ঘন্টা আগে",
+    createdAt: "5 hours ago",
     tags: ["PostgreSQL", "Database", "Backend"],
   },
   {
     id: "q-3",
-    title: "ডাটা সাইন্সে ম্যাথমেটিকাল ব্যাকগ্রাউন্ড ছাড়া মেশিন লার্নিং শেখা শুরু করবো কীভাবে?",
-    description: "লিনিয়ার অ্যালজেব্রা ও ক্যালকুলাসের কোন কোন ফান্ডামেন্টাল টপিকগুলো স্কিপ না করে পাইথন দিয়ে প্র্যাকটিক্যাল এমএল শুরু করা যুক্তিযুক্ত?",
+    title: "How can I start learning machine learning without a strong mathematics background?",
+    description: "Which fundamentals of linear algebra and calculus should I learn before starting practical machine learning with Python?",
     author: {
-      name: "নুসরাত জাহান",
+      name: "Nusrat Jahan",
       avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80",
-      role: "ডাটা সাইন্স শিক্ষার্থী",
+      role: "Data Science Student",
     },
-    category: "মেশিন লার্নিং",
+    category: "Machine Learning",
     repliesCount: 22,
     upvotesCount: 54,
     viewsCount: 780,
     isSolved: false,
-    createdAt: "১ দিন আগে",
+    createdAt: "1 day ago",
     tags: ["Python", "Machine Learning", "Math"],
   },
   {
     id: "q-4",
-    title: "ডায়নামিক প্রোগ্রামিং (DP) এর মেমোজাইজেশন এবং ট্যাবুরেশন অ্যাপ্রোচ কীভাবে সহজে বোঝা যায়?",
-    description: "রিকার্সিভ ট্রির মাধ্যমে সাব-প্রবলেম আইডেন্টিফাই করা এবং স্পেস অপ্টিমাইজেশনের ফ্রেমওয়ার্ক নিয়ে অভিজ্ঞদের পরামর্শ চাই।",
+    title: "How can I understand memoization and tabulation in dynamic programming?",
+    description: "I need guidance on identifying subproblems with recursive trees and applying a practical framework for space optimization.",
     author: {
-      name: "মাহমুদুল হাসান",
+      name: "Mahmudul Hasan",
       avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
-      role: "অ্যালগরিদম লার্নার",
+      role: "Algorithms Student",
     },
-    category: "অ্যালগরিদম",
+    category: "Algorithms",
     repliesCount: 18,
     upvotesCount: 46,
     viewsCount: 650,
     isSolved: true,
-    createdAt: "২ দিন আগে",
+    createdAt: "2 days ago",
     tags: ["DP", "Algorithms", "Problem Solving"],
   },
 ]
 
 const categories = [
-  "সকল প্রশ্ন",
-  "ওয়েব ডেভেলপমেন্ট",
-  "ডাটাবেজ",
-  "মেশিন লার্নিং",
-  "অ্যালগরিদম",
+  { label: "All Questions", value: "all" },
+  { label: "Web Development", value: "Web Development" },
+  { label: "Database", value: "Database" },
+  { label: "Machine Learning", value: "Machine Learning" },
+  { label: "Algorithms", value: "Algorithms" },
 ]
 
 export default function StudentForumSection() {
-  const [selectedCategory, setSelectedCategory] = useState("সকল প্রশ্ন")
-  const [searchQuery, setSearchQuery] = useState("")
+  const [selectedCategory, setSelectedCategory] = useState("all")
+  const shouldReduceMotion = useReducedMotion()
 
-  const filteredQuestions = mockQuestions.filter((q) => {
-    const matchesCategory =
-      selectedCategory === "সকল প্রশ্ন" || q.category === selectedCategory
-    const matchesSearch =
-      q.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      q.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      q.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
-    return matchesCategory && matchesSearch
-  })
+  const filteredQuestions = mockQuestions.filter(
+    (question) =>
+      selectedCategory === "all" || question.category === selectedCategory
+  )
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.06,
+        delayChildren: shouldReduceMotion ? 0 : 0.03,
+      },
+    },
+    exit: {
+      opacity: 0,
+      transition: { duration: shouldReduceMotion ? 0 : 0.12 },
+    },
+  }
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: shouldReduceMotion ? 0 : 0.32 },
+    },
+  }
 
   return (
-    <section className="py-16 bg-slate-50/60 dark:bg-slate-950/40 border-y border-slate-200/70 dark:border-slate-800/70">
+    <section className="py-16">
       <div className="max-w-[1256px] mx-auto px-4 md:px-6">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/80 text-sky-600 dark:text-sky-400 text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>লার্নিং কমিউনিটি ফোরাম</span>
-            </div>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-              শিক্ষার্থীদের <span className="text-sky-500">প্রশ্ন ও উত্তর</span> সমূহ
-            </h2>
-            <p className="mt-2 text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-              শেখার পথে যে কোনো দ্বিধা দূর করুন। প্রশ্ন করুন, অভিজ্ঞ মেন্টর ও সহপাঠীদের সাথে সমাধান আলোচনা করুন।
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              to="/forum"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-medium text-sm transition-all shadow-md shadow-sky-500/20 active:scale-95"
-            >
-              <MessageSquarePlus className="w-4 h-4" />
-              <span>প্রশ্ন করুন</span>
-            </Link>
-            <Link
-              to="/forum"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm transition-all"
-            >
-              <span>সকল আলোচনা</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold tracking-[-0.04em] text-slate-900 sm:text-4xl lg:text-[42px] dark:text-white">
+            Student <span className="text-sky-500">Questions &amp; Answers</span>
+          </h2>
         </div>
 
-        {/* Filter Bar & Search */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
-          {/* Categories Tab */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
-            {categories.map((cat) => (
+        {/* Category tabs and actions */}
+        <div className="mb-5 flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {categories.map((category) => (
               <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs md:text-sm font-medium whitespace-nowrap transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? "bg-slate-900 text-white dark:bg-sky-500 dark:text-white shadow-sm"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800"
+                type="button"
+                key={category.value}
+                onClick={() => setSelectedCategory(category.value)}
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-[9px] border px-[13px] py-2 text-xs font-bold transition-colors ${
+                  selectedCategory === category.value
+                    ? "border-sky-500 bg-sky-500 text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-700 dark:hover:text-sky-400"
                 }`}
               >
-                {cat}
+                {category.label}
               </button>
             ))}
           </div>
 
-          {/* Search Box */}
-          <div className="relative min-w-[260px] md:min-w-[320px]">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="প্রশ্ন বা টপিক খুঁজুন..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 text-slate-800 dark:text-slate-200 placeholder:text-slate-400"
-            />
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              to="/forum"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-sky-500 px-3 text-xs font-semibold text-white shadow-md shadow-sky-500/20 transition-all hover:-translate-y-0.5 hover:bg-sky-600 hover:shadow-lg hover:shadow-sky-500/20 active:translate-y-0 active:scale-[0.98] sm:px-3.5 sm:text-sm"
+            >
+              <MessageSquarePlus className="size-4" />
+              <span className="hidden sm:inline">Ask a Question</span>
+              <span className="sm:hidden">Ask</span>
+            </Link>
+            <Link
+              to="/forum"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:text-sky-600 active:translate-y-0 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-700 dark:hover:text-sky-400 sm:px-3.5 sm:text-sm"
+            >
+              <span className="hidden md:inline">View All Discussions</span>
+              <span className="md:hidden">View All</span>
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
         </div>
 
         {/* Question Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filteredQuestions.map((q) => (
-              <motion.div
+        <AnimatePresence mode="wait">
+          {filteredQuestions.length > 0 ? (
+            <motion.div
+              key={selectedCategory}
+              variants={containerVariants}
+              initial={shouldReduceMotion ? false : "hidden"}
+              animate="visible"
+              exit="exit"
+              className="grid grid-cols-1 gap-4 md:grid-cols-2"
+            >
+              {filteredQuestions.map((q) => (
+              <motion.article
                 key={q.id}
                 layout
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
-                className="group p-5 md:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700/60 shadow-xs hover:shadow-lg hover:shadow-sky-500/5 transition-all flex flex-col justify-between"
+                variants={cardVariants}
+                whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-[border-color,box-shadow] duration-300 hover:border-sky-300 hover:shadow-[0_15px_32px_rgba(15,23,42,0.07)] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-700/60 md:p-5"
               >
                 <div>
                   {/* Top Meta: Category, Solved Status, Time */}
@@ -216,12 +220,12 @@ export default function StudentForumSection() {
                       {q.isSolved ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>সমাধান হয়েছে</span>
+                          <span>Solved</span>
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/60">
                           <Clock className="w-3.5 h-3.5" />
-                          <span>উত্তরের অপেক্ষায়</span>
+                          <span>Awaiting Answer</span>
                         </span>
                       )}
                     </div>
@@ -291,23 +295,28 @@ export default function StudentForumSection() {
                     </span>
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+              </motion.article>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="rounded-2xl border border-slate-200 bg-white py-12 text-center dark:border-slate-800 dark:bg-slate-900"
+            >
+              <HelpCircle className="mx-auto mb-3 h-10 w-10 text-slate-400" />
+              <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200">
+                No questions found
+              </h3>
+              <p className="mt-1 text-xs text-slate-500 md:text-sm">
+                Try another category or start a new discussion.
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {/* Empty State */}
-        {filteredQuestions.length === 0 && (
-          <div className="py-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <HelpCircle className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200">
-              কোনো প্রশ্ন খুঁজে পাওয়া যায়নি
-            </h3>
-            <p className="text-xs md:text-sm text-slate-500 mt-1">
-              অন্য কোনো কি-ওয়ার্ড দিয়ে খুঁজুন অথবা নতুন কোনো প্রশ্ন তৈরি করুন।
-            </p>
-          </div>
-        )}
       </div>
     </section>
   )

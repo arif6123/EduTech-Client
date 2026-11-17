@@ -50,6 +50,7 @@ export default function QuestionStudio({
     const newQ: IExamQuestion = {
       id: `q-${Date.now()}`,
       questionText: "",
+      chapter: exam.chapter?.trim() || "",
       options: [
         { id: "A", text: "" },
         { id: "B", text: "" },
@@ -85,12 +86,28 @@ export default function QuestionStudio({
   };
 
   const handleBulkImport = (imported: IExamQuestion[]) => {
-    setExam({ ...exam, questions: [...exam.questions, ...imported] });
+    const importedChapter = imported.find((question) => question.chapter?.trim())
+      ?.chapter?.trim();
+    const chapter = exam.chapter?.trim() || importedChapter || "";
+    const normalizedQuestions = imported.map((question) => ({
+      ...question,
+      chapter: question.chapter?.trim() || chapter,
+    }));
+
+    setExam({
+      ...exam,
+      chapter,
+      questions: [...exam.questions, ...normalizedQuestions],
+    });
   };
 
   const handleSaveDraft = () => {
     if (!exam.title.trim()) {
       toast.error("Please enter an exam title");
+      return;
+    }
+    if (!exam.chapter?.trim()) {
+      toast.error("Please enter a chapter or topic name");
       return;
     }
     if (exam.questions.length === 0) {
@@ -111,6 +128,10 @@ export default function QuestionStudio({
   const handleSchedulePublish = () => {
     if (!exam.title.trim()) {
       toast.error("Please enter an exam title");
+      return;
+    }
+    if (!exam.chapter?.trim()) {
+      toast.error("Please enter a chapter or topic name");
       return;
     }
     if (exam.questions.length === 0) {

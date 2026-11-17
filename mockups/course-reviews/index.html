@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Reviews · Design Options</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0f172a;
+      background: #eef2f7;
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --amber: #f59e0b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+      --surface: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: #eef2f7; }
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+    .page { width: min(1040px, calc(100% - 36px)); margin: 0 auto; padding: 42px 0 80px; }
+
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 25px 28px; margin-bottom: 22px; color: white; background: #0f172a; border-radius: 20px; }
+    .intro small { color: #7dd3fc; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .intro h1 { margin: 7px 0 5px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.04em; }
+    .intro p { max-width: 650px; margin: 0; color: #cbd5e1; font-size: 13px; line-height: 1.6; }
+    .recommended { flex: 0 0 auto; padding: 8px 12px; color: #075985; background: #e0f2fe; border-radius: 999px; font-size: 11px; font-weight: 850; }
+
+    .option-nav { display: flex; gap: 9px; overflow-x: auto; padding: 1px 1px 22px; scrollbar-width: none; }
+    .option-nav::-webkit-scrollbar { display: none; }
+    .option-nav button { flex: 0 0 auto; padding: 10px 15px; color: #475569; background: white; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 750; }
+    .option-nav button.active { color: white; background: var(--sky); border-color: var(--sky); }
+    .demo { display: none; }
+    .demo.active { display: block; }
+    .option-label { margin: 0 0 6px; color: var(--sky-dark); font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .option-copy { max-width: 760px; margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .course-frame { overflow: hidden; background: white; border: 1px solid #dbe3ec; border-radius: 18px; box-shadow: 0 15px 38px rgba(15,23,42,.06); }
+    .course-tabs { display: flex; gap: 3px; padding: 0 22px; border-bottom: 1px solid var(--line); }
+    .course-tab { position: relative; padding: 16px 12px 14px; color: #94a3b8; font-size: 12px; font-weight: 650; }
+    .course-tab.active { color: #0f172a; }
+    .course-tab.active::after { position: absolute; right: 8px; bottom: -1px; left: 8px; height: 2px; background: var(--sky); content: ""; }
+    .content { padding: 26px; }
+
+    .stars { display: inline-flex; gap: 1px; color: var(--amber); letter-spacing: 0; }
+    .stars.muted { color: #cbd5e1; }
+    .rating-stars { display: flex; gap: 3px; }
+    .rating-stars button { padding: 0; color: #cbd5e1; background: transparent; border: 0; cursor: pointer; font-size: 27px; line-height: 1; transition: .15s; }
+    .rating-stars button.active { color: var(--amber); }
+    .rating-stars button:hover { transform: scale(1.12); }
+
+    .summary-row { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 25px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .score-box { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 125px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; }
+    .score-box strong { font-size: 39px; line-height: 1; letter-spacing: -.04em; }
+    .score-box .stars { margin-top: 7px; font-size: 15px; }
+    .score-box small { margin-top: 6px; color: var(--muted); font-size: 10px; }
+    .breakdown { display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .bar-row { display: grid; grid-template-columns: 34px minmax(0,1fr) 30px; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
+    .bar { height: 6px; overflow: hidden; background: #e2e8f0; border-radius: 99px; }
+    .bar span { display: block; height: 100%; background: var(--amber); border-radius: inherit; }
+
+    .composer { margin-top: 24px; padding: 20px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; }
+    .composer-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .composer h3 { margin: 0; font-size: 16px; }
+    .composer p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    textarea { display: block; width: 100%; resize: none; margin-top: 13px; padding: 12px 13px; color: #334155; background: white; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; font-size: 12px; line-height: 1.6; }
+    textarea:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(14,165,233,.12); }
+    .submit-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+    .submit-row small { color: #94a3b8; font-size: 10px; }
+    .primary { padding: 9px 15px; color: white; background: var(--sky); border: 0; border-radius: 9px; cursor: pointer; font-size: 11px; font-weight: 800; }
+
+    .reviews-head { display: flex; align-items: center; justify-content: space-between; margin: 25px 0 12px; }
+    .reviews-head h3 { margin: 0; font-size: 18px; }
+    .sort { padding: 7px 10px; color: var(--muted); background: white; border: 1px solid var(--line); border-radius: 8px; font-size: 10px; }
+    .review-list { display: grid; gap: 10px; }
+    .review { padding: 17px; border: 1px solid var(--line); border-radius: 13px; }
+    .review-top { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
+    .person { display: flex; min-width: 0; align-items: center; gap: 9px; }
+    .avatar { display: grid; flex: 0 0 auto; width: 34px; height: 34px; place-items: center; color: #0369a1; background: #e0f2fe; border-radius: 50%; font-size: 10px; font-weight: 900; }
+    .person strong { display: block; font-size: 12px; }
+    .person small { display: block; margin-top: 2px; color: #94a3b8; font-size: 9px; }
+    .review .stars { font-size: 12px; }
+    .review p { margin: 12px 0 0; color: #475569; font-size: 12px; line-height: 1.65; }
+
+    .split { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(260px,.75fr); gap: 18px; }
+    .summary-inline { display: flex; align-items: center; gap: 13px; padding: 15px 17px; margin-bottom: 12px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 13px; }
+    .summary-inline strong { font-size: 30px; }
+    .summary-inline p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .split .composer { position: sticky; top: 20px; margin: 0; }
+    .split .composer-head { display: block; }
+
+    .hero-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px; color: white; background: linear-gradient(135deg, #0f172a, #172554); border-radius: 15px; }
+    .hero-summary h3 { margin: 0; font-size: 20px; }
+    .hero-summary p { max-width: 480px; margin: 6px 0 0; color: #cbd5e1; font-size: 11px; line-height: 1.5; }
+    .hero-score { flex: 0 0 auto; text-align: right; }
+    .hero-score strong { display: block; font-size: 34px; }
+    .hero-score small { color: #94a3b8; font-size: 9px; }
+    .compact-composer { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 14px; background: #f8fafc; border: 1px solid var(--line); border-radius: 13px; }
+    .compact-composer textarea { margin: 0; padding: 9px 11px; }
+
+    .verdict { margin-top: 18px; padding: 14px 17px; color: #334155; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; font-size: 11px; line-height: 1.6; }
+    .verdict strong { color: #0369a1; }
+
+    @media (max-width: 720px) {
+      .intro { align-items: start; flex-direction: column; }
+      .split { grid-template-columns: 1fr; }
+      .split .composer { position: static; }
+      .compact-composer { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 24px, 430px); padding-top: 24px; }
+      .intro { padding: 21px; }
+      .course-tabs { overflow-x: auto; padding: 0 10px; }
+      .course-tab { flex: 0 0 auto; }
+      .content { padding: 18px 14px; }
+      .summary-row { grid-template-columns: 1fr; }
+      .breakdown { display: none; }
+      .composer-head { flex-direction: column; }
+      .hero-summary { align-items: start; flex-direction: column; }
+      .hero-score { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div><small>Course details comparison</small><h1>Reviews &amp; Ratings</h1><p>Three layouts designed for the actual course-content column, with the same API actions and states.</p></div>
+      <span class="recommended">Option 1 recommended</span>
+    </header>
+
+    <nav class="option-nav" aria-label="Choose a design option">
+      <button class="active" data-demo="balanced">1 · Balanced stack</button>
+      <button data-demo="split">2 · Split workspace</button>
+      <button data-demo="compact">3 · Compact community</button>
+    </nav>
+
+    <section class="demo active" id="balanced">
+      <p class="option-label">Option 1 · Recommended</p>
+      <p class="option-copy">A clear rating summary, focused review form, and readable feed. It works best inside the existing two-thirds course content column.</p>
+      <div class="course-frame"><div class="course-tabs"></div><div class="content"><div class="summary-row"><div class="score-box"><strong>4.7</strong><span class="stars">★★★★★</span><small>24 verified reviews</small></div><div class="breakdown"></div></div><div class="composer"></div><div class="reviews-head"><h3>Student Reviews</h3><span class="sort">Most recent ↓</span></div><div class="review-list"></div></div></div>
+      <div class="verdict"><strong>Best fit:</strong> polished, easy to understand, and consistent with the rest of the course details page without feeling crowded.</div>
+    </section>
+
+    <section class="demo" id="split">
+      <p class="option-label">Option 2 · Desktop focused</p>
+      <p class="option-copy">Reviews stay on the left while the user’s review form remains visible on the right. Powerful on desktop, but denser in the current content width.</p>
+      <div class="course-frame"><div class="course-tabs"></div><div class="content"><div class="split"><div><div class="summary-inline"><strong>4.7</strong><div><span class="stars">★★★★★</span><p>Based on 24 verified reviews</p></div></div><div class="review-list"></div></div><div class="composer"></div></div></div></div>
+      <div class="verdict"><strong>Best fit:</strong> frequent reviewing and editing on larger screens. It sacrifices some breathing room.</div>
+    </section>
+
+    <section class="demo" id="compact">
+      <p class="option-label">Option 3 · Most compact</p>
+      <p class="option-copy">A dark summary banner and single-line composer place more reviews above the fold. This feels more like a community feed.</p>
+      <div class="course-frame"><div class="course-tabs"></div><div class="content"><div class="hero-summary"><div><h3>Learners rate this course highly</h3><p>Verified feedback from students who enrolled in and experienced this course.</p></div><div class="hero-score"><strong>4.7</strong><span class="stars">★★★★★</span><small>24 reviews</small></div></div><div class="compact-composer"><div class="rating-stars"></div><textarea rows="1" placeholder="Share your experience..."></textarea><button class="primary">Publish</button></div><div class="reviews-head"><h3>Recent Reviews</h3><span class="sort">View all →</span></div><div class="review-list"></div></div></div>
+      <div class="verdict"><strong>Best fit:</strong> maximizing visible reviews. The form is less helpful for longer, thoughtful feedback.</div>
+    </section>
+  </main>
+
+  <template id="tabs-template"><div class="course-tabs"><span class="course-tab">Overview</span><span class="course-tab">Curriculum</span><span class="course-tab">Instructors</span><span class="course-tab active">Reviews &amp; Ratings</span></div></template>
+  <template id="composer-template"><div class="composer"><div class="composer-head"><div><h3>Your Review</h3><p>Help other students make an informed decision.</p></div><div class="rating-stars"></div></div><textarea rows="3" placeholder="What did you find most useful about this course?"></textarea><div class="submit-row"><small>Only enrolled students can publish reviews.</small><button class="primary">Submit Review</button></div></div></template>
+
+  <script>
+    const reviews = [
+      { initials:'NA', name:'Nadia Ahmed', date:'Nov 14, 2026', rating:5, message:'The explanations are clear and the practical examples made difficult concepts much easier to understand.' },
+      { initials:'RH', name:'Rafi Hasan', date:'Nov 9, 2026', rating:4, message:'A well-structured course with useful exercises. I would appreciate a few more advanced projects near the end.' },
+      { initials:'SJ', name:'Sadia Jahan', date:'Oct 28, 2026', rating:5, message:'Excellent pacing and a very responsive instructor. The course gave me confidence to build a project independently.' }
+    ];
+
+    function reviewCard(review) { return `<article class="review"><div class="review-top"><div class="person"><span class="avatar">${review.initials}</span><div><strong>${review.name}</strong><small>${review.date} · Verified learner</small></div></div><span class="stars">${'★'.repeat(review.rating)}<span class="stars muted">${'★'.repeat(5-review.rating)}</span></span></div><p>${review.message}</p></article>`; }
+    document.querySelectorAll('.course-tabs').forEach(node => node.replaceWith(document.querySelector('#tabs-template').content.firstElementChild.cloneNode(true)));
+    document.querySelectorAll('.composer').forEach(node => node.replaceWith(document.querySelector('#composer-template').content.firstElementChild.cloneNode(true)));
+    document.querySelectorAll('.review-list').forEach(node => node.innerHTML = reviews.slice(0, node.closest('#split') ? 3 : 2).map(reviewCard).join(''));
+    document.querySelector('.breakdown').innerHTML = [72,18,7,2,1].map((value,index) => `<div class="bar-row"><span>${5-index} star</span><div class="bar"><span style="width:${value}%"></span></div><span>${value}%</span></div>`).join('');
+
+    document.querySelectorAll('.rating-stars').forEach(group => {
+      group.innerHTML = [1,2,3,4,5].map(value => `<button type="button" aria-label="Rate ${value} out of 5">★</button>`).join('');
+      group.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const buttons = [...group.querySelectorAll('button')];
+        const selected = buttons.indexOf(button);
+        buttons.forEach((item,index) => item.classList.toggle('active', index <= selected));
+      });
+    });
+
+    document.querySelectorAll('.option-nav button').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.option-nav button').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.demo').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById(button.dataset.demo).classList.add('active');
+    }));
+  </script>
+</body>
+</html>

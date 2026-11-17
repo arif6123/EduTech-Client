@@ -4,9 +4,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { Box, Plane } from "lucide-react";
-import Rating from "./Rating";
 import Curriculum from "@/pages/Course/CurriculumList";
+import CourseReviews from "@/pages/Course/CourseReviews";
 
 type CurriculumItem = {
   title: string;
@@ -31,12 +30,13 @@ type Overview = {
 };
 
 type CourseTabProps = {
+  courseId: string;
   overview?: Overview | any;
   curriculum?: CurriculumItem[] | any;
   instructors?: Instructor[] | any;
 };
 
-export default function CourseTab({ overview, curriculum, instructors }: CourseTabProps) {
+export default function CourseTab({ courseId, overview, curriculum, instructors }: CourseTabProps) {
   
   return (
     <Tabs defaultValue="tab-1" className="">
@@ -63,11 +63,11 @@ export default function CourseTab({ overview, curriculum, instructors }: CourseT
           value="tab-4"
           className="data-[state=active]:after:bg-sky-500 relative rounded-none py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
         >
-          Review&Rating
+          Reviews &amp; Ratings
         </TabsTrigger>
       </TabsList>
 {/* main content here */}
-    <div className="p-10 border bg-white dark:bg-black dark:border-2 dark:border-white/20">
+    <div className="border bg-white p-5 dark:border-white/20 dark:bg-black sm:p-8 lg:p-10">
       <TabsContent value="tab-1">
         {/* overview  */}
         <div className="flex flex-col gap-6">
@@ -147,47 +147,9 @@ export default function CourseTab({ overview, curriculum, instructors }: CourseT
           </div>
         )}
       </TabsContent>
-      {/* rating raeview  */}
+      {/* reviews and ratings */}
       <TabsContent value="tab-4">
-          <div className="tab-content border-base-300 bg-base-100">
-          <div>
-              <div>
-                  <h1 className='text-[20px] font-bold'>Reviews</h1>
-                  <p className='text-sm text-slate-400'>Total reviews: 0 | Rating: 5.0</p>
-              </div>
-              <div className='border mt-6 mb-6'></div>
-              {/* comment form  */}
-              <div className=" mx-auto p-6 bg-gray-100 dark:bg-black rounded-md shadow-md">
-                  <h3 className="text-lg font-semibold mb-4">Add Your Review</h3>
-                  <Rating/>
-                  <form>
-                      <textarea
-                      className="w-full border rounded-md p-3 mb-4 resize-none"
-                      placeholder="Write your review..."
-                      rows={4}
-                      required
-                      />
-
-                      <button
-                      type="submit"
-                      className="w-full bg-blue-500 text-white py-2 rounded-md flex items-center justify-center gap-2 hover:bg-blue-600 transition"
-                      >
-                      <Plane />
-                      Submit Review
-                      </button>
-                  </form>
-              </div>
-              {/* end comment form  */}
-              <div className='mt-6'>
-              <h1 className='text-[20px] font-semibold'>All Reviews</h1>
-              <div className="flex flex-col items-center justify-center h-64 text-center p-4">
-              <Box className="w-12 h-12 text-gray-500 mb-4" />
-              <h2 className="text-lg font-semibold text-gray-800">No Reviews Yet</h2>
-              <p className="text-sm text-gray-500">Be the first to share your experience!</p>
-              </div>
-              </div>
-          </div>
-          </div>
+        <CourseReviews courseId={courseId} />
       </TabsContent>
     </div>
 

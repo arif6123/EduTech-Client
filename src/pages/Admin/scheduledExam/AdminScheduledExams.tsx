@@ -128,6 +128,7 @@ export default function AdminScheduledExams() {
           const mappedQuestions: IExamQuestion[] = (d.questions || []).map((q, idx) => ({
             id: q.id || `q-${idx}`,
             questionText: q.question,
+            chapter: q.chapter || d.chapter || "",
             options: [
               { id: "A", text: q.options?.A || "" },
               { id: "B", text: q.options?.B || "" },
@@ -185,6 +186,12 @@ export default function AdminScheduledExams() {
   };
 
   const handleSaveFromStudio = async (updated: IScheduledExam) => {
+    const chapter = updated.chapter?.trim();
+    if (!chapter) {
+      toast.error("Chapter or topic name is required");
+      return;
+    }
+
     let numericClass = 11;
     if (typeof updated.classLevel === "string") {
       const match = updated.classLevel.match(/\d+/);
@@ -197,7 +204,7 @@ export default function AdminScheduledExams() {
       title: updated.title,
       classLevel: numericClass,
       subject: updated.subject,
-      chapter: updated.chapter || undefined,
+      chapter,
       durationMinutes: Number(updated.durationMinutes) || 20,
       startTime: updated.startAt ? new Date(updated.startAt).toISOString() : null,
       endTime: updated.endAt ? new Date(updated.endAt).toISOString() : null,
@@ -210,7 +217,7 @@ export default function AdminScheduledExams() {
         optionD: q.options.find((o) => o.id === "D")?.text || "",
         correctOption: q.correctOption || "A",
         explanation: q.explanation || "",
-        chapter: updated.chapter || "",
+        chapter: q.chapter?.trim() || chapter,
       })),
     };
 
@@ -227,13 +234,7 @@ export default function AdminScheduledExams() {
       setActiveStudioExam(null);
     } catch (err: any) {
       console.error("Save exam error:", err);
-      toast.error(err?.data?.message || "Server error saving exam. Saved to local draft.");
-      setLocalExams((prev) => {
-        const exists = prev.some((e) => e.id === updated.id);
-        if (exists) return prev.map((e) => (e.id === updated.id ? updated : e));
-        return [updated, ...prev];
-      });
-      setActiveStudioExam(null);
+      toast.error(err?.data?.message || "Failed to save scheduled exam");
     }
   };
 
@@ -283,9 +284,6 @@ export default function AdminScheduledExams() {
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
             Scheduled Exams & Question Studio
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Create, schedule, and assemble live model tests with the interactive question studio.
-          </p>
         </div>
 
         <button

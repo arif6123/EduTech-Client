@@ -134,9 +134,6 @@ export default function AdminCourses() {
               {meta?.total ?? courses.length} Courses
             </span>
           </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Create courses, configure sections & video lectures, and monitor student enrollments.
-          </p>
         </div>
 
         <button
