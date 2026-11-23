@@ -1,7 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   ArrowRight,
-  GraduationCap,
   LoaderCircle,
   Mail,
 } from "lucide-react"
@@ -12,7 +11,6 @@ import * as z from "zod"
 
 import googleLogo from "@/assets/logos/google.png"
 import loginImage from "@/assets/login-image.png"
-import CredentialLogin from "@/components/CredentialLogin"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -75,7 +73,7 @@ export default function LoginCard() {
     },
   })
 
-  const onSubmit = async (data: LoginFormValues) => {
+  const signIn = async (data: LoginFormValues) => {
     try {
       await login(data).unwrap()
       toast.success("Signed in successfully")
@@ -85,31 +83,24 @@ export default function LoginCard() {
     }
   }
 
+  const onSubmit = (data: LoginFormValues) => signIn(data)
+
+  const handleQuickLogin = (account: "admin" | "student") => {
+    const credentials =
+      account === "admin"
+        ? { email: "tony@gmail.com", password: "11111111" }
+        : { email: "arif@gmail.com", password: "11111111" }
+
+    form.reset(credentials)
+    return signIn(credentials)
+  }
+
   return (
     <main className="min-h-svh bg-white text-slate-950">
       <div className="mx-auto grid min-h-svh w-full max-w-[1600px] lg:grid-cols-[minmax(430px,0.88fr)_minmax(0,1.12fr)]">
         {/* Login panel */}
         <section className="flex px-5 py-6 sm:px-10 sm:py-8 lg:px-12 xl:px-20">
           <div className="mx-auto flex w-full max-w-[560px] flex-col">
-            <header className="flex items-center justify-between gap-4">
-              <Link
-                to="/"
-                className="group inline-flex items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4"
-                aria-label="Go to EduTech home"
-              >
-                <span className="grid size-11 place-items-center rounded-xl bg-sky-500 text-white shadow-[0_8px_22px_rgba(14,165,233,0.28)] transition-transform duration-200 group-hover:-translate-y-0.5">
-                  <GraduationCap className="size-6" aria-hidden="true" />
-                </span>
-                <span className="text-2xl font-extrabold tracking-[-0.04em] text-slate-950">
-                  Edu<span className="text-sky-500">Tech</span>
-                </span>
-              </Link>
-
-              <div className="[&_button]:h-9 [&_button]:border-sky-200! [&_button]:bg-sky-50! [&_button]:px-3 [&_button]:text-xs [&_button]:font-semibold [&_button]:text-sky-800! [&_button]:shadow-none! hover:[&_button]:bg-sky-100! sm:[&_button]:px-4 sm:[&_button]:text-sm">
-                <CredentialLogin />
-              </div>
-            </header>
-
             <div className="flex flex-1 items-center py-8 lg:py-10">
               <Card className="w-full gap-0 overflow-hidden rounded-[28px] border border-white/80 bg-white py-0 shadow-[0_26px_70px_-24px_rgba(2,132,199,0.30)] ring-1 ring-sky-100/70">
                 <CardHeader className="gap-2 px-6 pb-5 pt-7 text-left sm:px-9 sm:pb-6 sm:pt-9">
@@ -213,6 +204,27 @@ export default function LoginCard() {
                           </>
                         )}
                       </Button>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={isLoading}
+                          onClick={() => handleQuickLogin("admin")}
+                          className="h-11 rounded-xl border-sky-200 bg-sky-50 font-semibold text-sky-700 shadow-none transition-colors hover:border-sky-300 hover:bg-sky-100 hover:text-sky-800"
+                        >
+                          Admin Login
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={isLoading}
+                          onClick={() => handleQuickLogin("student")}
+                          className="h-11 rounded-xl border-slate-200 bg-white font-semibold text-slate-700 shadow-none transition-colors hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700"
+                        >
+                          Student Login
+                        </Button>
+                      </div>
                     </form>
                   </Form>
                 </CardContent>
@@ -265,10 +277,6 @@ export default function LoginCard() {
                 />
               </span>
             </h2>
-            <p className="mx-auto mt-8 max-w-2xl text-base leading-7 text-slate-600 xl:text-lg">
-              Access quality courses, track your progress, and achieve your
-              goals with EduTech.
-            </p>
             <img
               src={loginImage}
               alt="A study lamp illuminating books, a graduation cap, and a green plant"

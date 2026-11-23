@@ -18,6 +18,7 @@ export const baseApi = createApi({
     "CREDIT",
     "EXAM",
     "REVIEW",
+    "CURRICULUM",
   ],
   endpoints: () => ({}),
 });

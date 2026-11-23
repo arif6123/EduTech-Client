@@ -3,6 +3,7 @@ export interface IGenerateAiMcqPayload {
   title: string;
   classLevel: number;
   subject: string;
+  chapterCode: string;
   topic: string;
   count: number;
 }

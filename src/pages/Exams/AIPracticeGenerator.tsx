@@ -16,6 +16,12 @@ import {
   useGetExamHistoryQuery,
 } from "@/redux/features/exam/exam.api";
 import type { IGeneratedMcqSet } from "@/redux/features/exam/exam.types";
+import {
+  useGetCurriculumChaptersQuery,
+  useGetCurriculumClassesQuery,
+  useGetCurriculumSubjectsQuery,
+  useValidateCurriculumTopicMutation,
+} from "@/redux/features/curriculum/curriculum.api";
 
 // Standard approved 3-layer decorative corner wave ornament
 function CardCornerWave({ accentClass }: { accentClass: string }) {
@@ -56,9 +62,31 @@ export default function AIPracticeGenerator({
   onStartExam,
   onOpenResultModal,
 }: AIPracticeGeneratorProps) {
-  const [selectedClass, setSelectedClass] = useState("10");
-  const [subject, setSubject] = useState("Physics");
-  const [chapter, setChapter] = useState("Vectors");
+  const [selectedClass, setSelectedClass] = useState("");
+  const [subject, setSubject] = useState("");
+  const [chapterCode, setChapterCode] = useState("");
+  const [topic, setTopic] = useState("");
+
+  const { data: classesResponse, isLoading: isLoadingClasses } =
+    useGetCurriculumClassesQuery();
+  const { data: subjectsResponse, isLoading: isLoadingSubjects } =
+    useGetCurriculumSubjectsQuery(Number(selectedClass), {
+      skip: !selectedClass,
+    });
+  const { data: chaptersResponse, isLoading: isLoadingChapters } =
+    useGetCurriculumChaptersQuery(
+      { classLevel: Number(selectedClass), subject },
+      { skip: !selectedClass || !subject }
+    );
+  const [validateTopic, { isLoading: isValidatingTopic }] =
+    useValidateCurriculumTopicMutation();
+
+  const classes = classesResponse?.data ?? [];
+  const subjects = subjectsResponse?.data ?? [];
+  const chapters = chaptersResponse?.data ?? [];
+  const selectedChapter = chapters.find(
+    (chapterItem) => chapterItem.chapterCode === chapterCode
+  );
 
   const [generateAiMcq, { isLoading: isGenerating }] = useGenerateAiMcqMutation();
   const { data: recentHistoryResponse } = useGetExamHistoryQuery({
@@ -70,10 +98,12 @@ export default function AIPracticeGenerator({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!chapter.trim()) {
-      toast.error("Please enter a chapter or topic name");
+    if (!selectedClass || !subject || !chapterCode || !selectedChapter) {
+      toast.error("Please select a curriculum class, subject and chapter");
       return;
     }
+
+    const requestedTopic = topic.trim() || selectedChapter.chapterTitleBn || selectedChapter.chapterTitle;
 
     // Fixed 10 credits check
     if (currentCredits < 10) {
@@ -83,11 +113,24 @@ export default function AIPracticeGenerator({
     }
 
     try {
+      const validationResponse = await validateTopic({
+        classLevel: Number(selectedClass),
+        subject,
+        chapterCode,
+        topic: requestedTopic,
+      }).unwrap();
+
+      if (!validationResponse.data.isValid) {
+        toast.error("This topic is outside the selected curriculum chapter.");
+        return;
+      }
+
       const response = await generateAiMcq({
-        title: `${subject}: ${chapter}`,
+        title: `${subject}: ${selectedChapter.chapterTitle}`,
         classLevel: parseInt(selectedClass, 10),
         subject,
-        topic: chapter,
+        chapterCode,
+        topic: requestedTopic,
         count: 20, // Permanently fixed to 20 questions
       }).unwrap();
 
@@ -141,15 +184,21 @@ export default function AIPracticeGenerator({
               </label>
               <select
                 value={selectedClass}
-                onChange={(e) => setSelectedClass(e.target.value)}
+                onChange={(e) => {
+                  setSelectedClass(e.target.value);
+                  setSubject("");
+                  setChapterCode("");
+                  setTopic("");
+                }}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-[#182649] text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 cursor-pointer transition-all"
                 required
               >
-                <option value="8">Class 8</option>
-                <option value="9">Class 9</option>
-                <option value="10">Class 10 (SSC)</option>
-                <option value="11">Class 11 (HSC 1st Year)</option>
-                <option value="12">Class 12 (HSC 2nd Year)</option>
+                <option value="">{isLoadingClasses ? "Loading classes..." : "Select class"}</option>
+                {classes.map((classLevel) => (
+                  <option key={classLevel} value={classLevel}>
+                    Class {classLevel}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -159,36 +208,70 @@ export default function AIPracticeGenerator({
               </label>
               <select
                 value={subject}
-                onChange={(e) => setSubject(e.target.value)}
+                onChange={(e) => {
+                  setSubject(e.target.value);
+                  setChapterCode("");
+                  setTopic("");
+                }}
+                disabled={!selectedClass || isLoadingSubjects}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-[#182649] text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 cursor-pointer transition-all"
                 required
               >
-                <option value="Physics">Physics</option>
-                <option value="Chemistry">Chemistry</option>
-                <option value="General Math">General Mathematics</option>
-                <option value="Higher Math">Higher Mathematics</option>
-                <option value="Biology">Biology</option>
-                <option value="English">English Grammar</option>
-                <option value="ICT">Information & Communication Tech (ICT)</option>
+                <option value="">
+                  {isLoadingSubjects ? "Loading subjects..." : "Select subject"}
+                </option>
+                {subjects.map((subjectName) => (
+                  <option key={subjectName} value={subjectName}>
+                    {subjectName}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
 
-          {/* Chapter / Topic Name */}
+          {/* Curriculum Chapter */}
           <div>
             <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-              Chapter or Conceptual Topic <span className="text-sky-500">*</span>
+              Curriculum Chapter <span className="text-sky-500">*</span>
+            </label>
+            <select
+              value={chapterCode}
+              onChange={(e) => {
+                setChapterCode(e.target.value);
+                setTopic("");
+              }}
+              disabled={!subject || isLoadingChapters}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-[#182649] text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-60"
+              required
+            >
+              <option value="">
+                {isLoadingChapters ? "Loading chapters..." : "Select chapter"}
+              </option>
+              {chapters.map((chapterItem) => (
+                <option key={chapterItem.chapterCode} value={chapterItem.chapterCode}>
+                  {chapterItem.chapterTitleBn
+                    ? `${chapterItem.chapterTitleBn} — ${chapterItem.chapterTitle}`
+                    : chapterItem.chapterTitle}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Optional Topic */}
+          <div>
+            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Topic inside this chapter <span className="text-slate-400">(Optional)</span>
             </label>
             <input
               type="text"
-              value={chapter}
-              onChange={(e) => setChapter(e.target.value)}
-              placeholder="e.g. Vectors, Thermodynamics, Organic Chemistry, Calculus"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              disabled={!chapterCode}
+              placeholder="e.g. বেগ ও ত্বরণ"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-[#182649] text-slate-900 dark:text-white text-xs outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all placeholder:text-slate-400"
-              required
             />
             <span className="text-[11px] text-slate-400 mt-1 block">
-              Enter any specific chapter or topic name in English or Bengali.
+              Leave empty to generate questions from the selected chapter.
             </span>
           </div>
 
@@ -211,13 +294,23 @@ export default function AIPracticeGenerator({
           {/* Action Button */}
           <button
             type="submit"
-            disabled={isGenerating}
+            disabled={
+              isGenerating ||
+              isValidatingTopic ||
+              !selectedClass ||
+              !subject ||
+              !chapterCode
+            }
             className="w-full py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-lg shadow-sky-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
-            {isGenerating ? (
+            {isGenerating || isValidatingTopic ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Synthesizing 20 Questions with AI...</span>
+                <span>
+                  {isValidatingTopic
+                    ? "Checking curriculum topic..."
+                    : "Synthesizing 20 Questions with AI..."}
+                </span>
               </>
             ) : (
               <>
