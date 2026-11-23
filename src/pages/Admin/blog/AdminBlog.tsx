@@ -103,9 +103,6 @@ export default function AdminBlog() {
               {blogs.length} Posts
             </span>
           </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Create and publish articles, monitor reader engagement, view likes, and moderate comments.
-          </p>
         </div>
 
         <button

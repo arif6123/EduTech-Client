@@ -35,7 +35,6 @@ export default function AIExamPage() {
         <CreditTopupModal
           isOpen={isCreditModalOpen}
           onClose={() => setIsCreditModalOpen(false)}
-          onBuyCredits={() => {}}
         />
       </div>
     </div>

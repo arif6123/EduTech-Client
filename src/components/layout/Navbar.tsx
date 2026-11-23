@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import {
   Coins,
   Search,
@@ -103,6 +103,7 @@ const MOBILE_NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
@@ -161,9 +162,14 @@ export default function Navbar() {
 
   // Clear authentication state after logout
   const handleLogout = async () => {
-    await logout(undefined);
-    dispatch(authApi.util.resetApiState());
-    setIsSidebarOpen(false);
+    try {
+      await logout(undefined).unwrap();
+      dispatch(authApi.util.resetApiState());
+      setIsSidebarOpen(false);
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
 
   // Restrained elevation after scrolling
@@ -176,15 +182,15 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 mx-auto h-20 w-full border-b bg-white/95 backdrop-blur-md transition-all duration-300 dark:bg-slate-950/95 ${
+        className={`sticky top-0 z-50 mx-auto h-16 w-full border-b bg-white/95 backdrop-blur-md transition-all duration-300 dark:bg-slate-950/95 md:h-20 ${
           isScrolled
             ? "border-slate-200 shadow-md dark:border-slate-800"
             : "border-slate-200/60 dark:border-slate-800/60"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1256px] items-center justify-between gap-4 px-3 sm:px-4 md:px-6">
+        <div className="mx-auto flex h-16 max-w-[1256px] items-center justify-between gap-2 px-3 sm:px-4 md:h-20 md:gap-4 md:px-6">
           {/* Brand & Search Bar Left Section */}
-          <div className="flex min-w-0 items-center gap-3 sm:gap-4 md:gap-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3 md:flex-1 md:gap-5">
             {/* Mobile menu trigger */}
             <Popover open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <PopoverTrigger asChild>
@@ -192,7 +198,7 @@ export default function Navbar() {
                   variant="ghost"
                   size="icon"
                   aria-label="Toggle navigation menu"
-                  className="group ml-0 h-10 w-10 shrink-0 cursor-pointer border xl:hidden"
+                  className="group ml-0 h-9 w-9 shrink-0 cursor-pointer border sm:h-10 sm:w-10 xl:hidden"
                 >
                   <svg
                     className="pointer-events-none"
@@ -223,7 +229,11 @@ export default function Navbar() {
                 </Button>
               </PopoverTrigger>
 
-              <PopoverContent align="start" className="w-56 border p-1.5 xl:hidden">
+              <PopoverContent
+                align="start"
+                sideOffset={10}
+                className="max-h-[calc(100svh-5rem)] w-[calc(100vw-1.5rem)] max-w-80 overflow-y-auto border p-2 xl:hidden"
+              >
                 <nav aria-label="Mobile navigation">
                   <ul className="flex flex-col gap-1">
                     {MOBILE_NAV_LINKS.map((link) => (
@@ -253,7 +263,7 @@ export default function Navbar() {
             <Link
               to="/"
               aria-label="EduTech home"
-              className="shrink-0 text-2xl sm:text-3xl font-extrabold text-sky-500 transition-colors hover:text-sky-600 tracking-tight"
+              className="shrink-0 text-xl font-extrabold tracking-tight text-sky-500 transition-colors hover:text-sky-600 sm:text-2xl md:text-3xl"
             >
               EduTech
             </Link>
@@ -262,14 +272,14 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center justify-between gap-2.5 h-10 pl-3.5 pr-1.5 py-1.5 w-44 sm:w-56 md:w-64 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 text-xs text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer shadow-2xs group shrink-0"
+              className="group hidden h-10 w-44 shrink-0 cursor-pointer items-center justify-between gap-2.5 rounded-full border border-slate-200 bg-slate-50/90 py-1.5 pl-3.5 pr-1.5 text-xs text-slate-400 shadow-2xs transition-all hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700 md:flex lg:w-56 xl:w-64"
               title="Search courses, books, exams (Ctrl+K)"
             >
               <span className="text-xs sm:text-sm text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300">
                 Search...
               </span>
               <div className="flex items-center gap-1.5">
-                <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-mono font-semibold text-slate-500">
+                <kbd className="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500 dark:border-slate-700 dark:bg-slate-800 lg:inline">
                   Ctrl+K
                 </kbd>
                 <span className="w-7 h-7 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-sky-600 transition-colors">
@@ -280,7 +290,7 @@ export default function Navbar() {
           </div>
 
           {/* Right Group: Navigation Links Aligned to the Right + User Profile / Wallet */}
-          <div className="flex items-center gap-4 md:gap-6">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-4 xl:gap-6">
             {/* Desktop Navigation Links */}
             <nav className="hidden xl:flex items-center gap-1">
               <NavLink
@@ -357,11 +367,21 @@ export default function Navbar() {
 
             {/* Right Section: Wallet, Profile & Actions */}
             <div className="flex shrink-0 items-center justify-end gap-2">
+              {/* Compact search action for phones */}
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(true)}
+                aria-label="Search courses, books, and exams"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-800 dark:hover:bg-sky-950 dark:hover:text-sky-400 md:hidden"
+              >
+                <Search className="h-4 w-4" />
+              </button>
+
               {/* Credit Wallet Button */}
               <Link
                 to="/wallet"
                 title="View Credit Balance & Wallet"
-                className="group flex h-10 items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 text-sky-700 shadow-2xs transition-colors hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60 sm:px-3"
+                className="group hidden h-10 items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 text-sky-700 shadow-2xs transition-colors hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-900/60 sm:flex sm:px-3"
               >
                 <Coins className="h-4 w-4 text-sky-500 transition-transform group-hover:scale-110" />
                 <span className="text-xs font-bold text-sky-600 dark:text-sky-400">
@@ -379,9 +399,9 @@ export default function Navbar() {
                     type="button"
                     onClick={() => setIsSidebarOpen(true)}
                     aria-label={`Open profile for ${userName || "user"}`}
-                    className="flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-1.5 text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    className="flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-1 text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:h-10 sm:px-1.5"
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-500 text-sm font-bold text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sky-500 text-xs font-bold text-white sm:h-8 sm:w-8 sm:text-sm">
                       {avatarLetter}
                     </span>
                     <span className="hidden max-w-28 truncate pr-1 text-sm font-semibold 2xl:block">
@@ -391,10 +411,10 @@ export default function Navbar() {
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <Button asChild className="h-10 px-4 text-sm font-semibold sm:px-5">
+                  <Button asChild className="h-9 px-3 text-xs font-semibold sm:h-10 sm:px-5 sm:text-sm">
                     <Link to="/login">Login</Link>
                   </Button>
-                  <ModeToggle className="h-10 w-10" />
+                  <ModeToggle className="h-9 w-9 sm:h-10 sm:w-10" />
                 </div>
               )}
             </div>

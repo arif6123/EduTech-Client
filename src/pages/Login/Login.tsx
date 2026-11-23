@@ -1,7 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   ArrowRight,
-  GraduationCap,
   LoaderCircle,
   Mail,
 } from "lucide-react"
@@ -12,7 +11,6 @@ import * as z from "zod"
 
 import googleLogo from "@/assets/logos/google.png"
 import loginImage from "@/assets/login-image.png"
-import CredentialLogin from "@/components/CredentialLogin"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -75,7 +73,7 @@ export default function LoginCard() {
     },
   })
 
-  const onSubmit = async (data: LoginFormValues) => {
+  const signIn = async (data: LoginFormValues) => {
     try {
       await login(data).unwrap()
       toast.success("Signed in successfully")
@@ -85,45 +83,24 @@ export default function LoginCard() {
     }
   }
 
-  return (
-    <main className="relative isolate min-h-svh overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(186,230,253,0.78),transparent_31%),linear-gradient(135deg,#ffffff_5%,#f0f9ff_54%,#dff4ff_100%)] text-slate-950">
-      {/* Sky background ornaments */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-72 -top-72 size-[48rem] rounded-full border-[5rem] border-sky-300/35"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-72 -left-72 size-[44rem] rounded-full border-[5rem] border-sky-300/30"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-80 -right-72 size-[46rem] rounded-full border-[5rem] border-sky-300/30"
-      />
+  const onSubmit = (data: LoginFormValues) => signIn(data)
 
-      <div className="relative z-10 mx-auto grid min-h-svh w-full max-w-[1600px] lg:grid-cols-[minmax(430px,0.88fr)_minmax(0,1.12fr)]">
+  const handleQuickLogin = (account: "admin" | "student") => {
+    const credentials =
+      account === "admin"
+        ? { email: "tony@gmail.com", password: "11111111" }
+        : { email: "arif@gmail.com", password: "11111111" }
+
+    form.reset(credentials)
+    return signIn(credentials)
+  }
+
+  return (
+    <main className="min-h-svh bg-white text-slate-950">
+      <div className="mx-auto grid min-h-svh w-full max-w-[1600px] lg:grid-cols-[minmax(430px,0.88fr)_minmax(0,1.12fr)]">
         {/* Login panel */}
         <section className="flex px-5 py-6 sm:px-10 sm:py-8 lg:px-12 xl:px-20">
           <div className="mx-auto flex w-full max-w-[560px] flex-col">
-            <header className="flex items-center justify-between gap-4">
-              <Link
-                to="/"
-                className="group inline-flex items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4"
-                aria-label="Go to EduTech home"
-              >
-                <span className="grid size-11 place-items-center rounded-xl bg-sky-500 text-white shadow-[0_8px_22px_rgba(14,165,233,0.28)] transition-transform duration-200 group-hover:-translate-y-0.5">
-                  <GraduationCap className="size-6" aria-hidden="true" />
-                </span>
-                <span className="text-2xl font-extrabold tracking-[-0.04em] text-slate-950">
-                  Edu<span className="text-sky-500">Tech</span>
-                </span>
-              </Link>
-
-              <div className="[&_button]:h-9 [&_button]:border-sky-200! [&_button]:bg-sky-50! [&_button]:px-3 [&_button]:text-xs [&_button]:font-semibold [&_button]:text-sky-800! [&_button]:shadow-none! hover:[&_button]:bg-sky-100! sm:[&_button]:px-4 sm:[&_button]:text-sm">
-                <CredentialLogin />
-              </div>
-            </header>
-
             <div className="flex flex-1 items-center py-8 lg:py-10">
               <Card className="w-full gap-0 overflow-hidden rounded-[28px] border border-white/80 bg-white py-0 shadow-[0_26px_70px_-24px_rgba(2,132,199,0.30)] ring-1 ring-sky-100/70">
                 <CardHeader className="gap-2 px-6 pb-5 pt-7 text-left sm:px-9 sm:pb-6 sm:pt-9">
@@ -227,6 +204,27 @@ export default function LoginCard() {
                           </>
                         )}
                       </Button>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={isLoading}
+                          onClick={() => handleQuickLogin("admin")}
+                          className="h-11 rounded-xl border-sky-200 bg-sky-50 font-semibold text-sky-700 shadow-none transition-colors hover:border-sky-300 hover:bg-sky-100 hover:text-sky-800"
+                        >
+                          Admin Login
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={isLoading}
+                          onClick={() => handleQuickLogin("student")}
+                          className="h-11 rounded-xl border-slate-200 bg-white font-semibold text-slate-700 shadow-none transition-colors hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700"
+                        >
+                          Student Login
+                        </Button>
+                      </div>
                     </form>
                   </Form>
                 </CardContent>
@@ -267,13 +265,8 @@ export default function LoginCard() {
         </section>
 
         {/* Learning story panel */}
-        <aside className="relative hidden min-h-svh flex-col items-center justify-center overflow-hidden px-8 py-10 lg:flex xl:px-14">
-          <div
-            aria-hidden="true"
-            className="absolute left-[3%] top-[32%] h-[61%] w-[94%] rounded-[50%] bg-sky-200/60"
-          />
-
-          <div className="relative z-10 w-full max-w-3xl text-center">
+        <aside className="hidden min-h-svh items-center justify-center px-8 py-10 lg:flex xl:px-14">
+          <div className="flex w-full max-w-[760px] flex-col items-center justify-center text-center">
             <h2 className="whitespace-nowrap text-[clamp(2.75rem,3.5vw,4rem)] font-black leading-[1.02] tracking-[-0.055em] text-slate-950">
               Learn. <span className="relative text-sky-500">Grow.</span>{" "}
               <span className="relative inline-block">
@@ -284,18 +277,10 @@ export default function LoginCard() {
                 />
               </span>
             </h2>
-            <p className="mx-auto mt-8 max-w-2xl text-base leading-7 text-slate-600 xl:text-lg">
-              Access quality courses, track your progress, and achieve your
-              goals with EduTech.
-            </p>
-          </div>
-
-          <div className="relative z-10 mt-4 flex w-full max-w-[700px] flex-1 items-start justify-center pb-[clamp(3rem,7vh,5.5rem)]">
-            <div className="absolute inset-x-[10%] bottom-[12%] h-16 rounded-[50%] bg-sky-400/20 blur-2xl" />
             <img
               src={loginImage}
               alt="A study lamp illuminating books, a graduation cap, and a green plant"
-              className="relative max-h-[47vh] w-full max-w-[690px] object-contain drop-shadow-[0_24px_30px_rgba(2,132,199,0.16)] [mask-image:radial-gradient(ellipse_93%_88%_at_50%_52%,black_58%,transparent_100%)]"
+              className="mt-6 max-h-[52vh] w-full max-w-[720px] object-contain"
             />
           </div>
         </aside>

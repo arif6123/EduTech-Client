@@ -243,7 +243,7 @@ export default function ExamSessionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#0a1020] text-slate-900 dark:text-slate-100 flex flex-col font-sans select-none pb-12 transition-colors">
+    <div className="min-h-screen bg-slate-100 dark:bg-[#0a1020] text-slate-900 dark:text-slate-100 flex flex-col font-sans select-none pb-24 lg:pb-12 transition-colors">
       {/* ============================================================ */}
       {/* 0. TOP PORTAL HEADER */}
       {/* ============================================================ */}
@@ -289,6 +289,17 @@ export default function ExamSessionPage() {
           </div>
         </div>
       </header>
+
+      {/* Compact mobile exam status */}
+      <div className="fixed bottom-4 right-4 z-30 flex items-center gap-3 rounded-2xl border border-sky-200 bg-white/95 px-4 py-2.5 shadow-lg shadow-sky-900/10 backdrop-blur-md dark:border-sky-800 dark:bg-[#121c38]/95 lg:hidden">
+        <div className="font-mono text-sm font-black tracking-wide text-sky-600 dark:text-cyan-400">
+          {minutes}:{seconds}
+        </div>
+        <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+        <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
+          {answeredCount}/{totalQuestions} answered
+        </div>
+      </div>
 
       <div className="max-w-[1256px] mx-auto px-4 md:px-6 w-full space-y-4 mt-4">
         {/* ============================================================ */}
@@ -467,13 +478,13 @@ export default function ExamSessionPage() {
                 }}
                 className="px-6 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-500/25 transition-all cursor-pointer"
               >
-                {currentPage < totalPages - 1 ? "Next" : totalPages === 1 ? "Submit Exam" : "Finish & Review"}
+                {currentPage < totalPages - 1 ? "Next" : "Finish & Review"}
               </button>
             </div>
           </div>
 
           {/* RIGHT: CIRCULAR TIMER & SUBMIT SIDEBAR (4 cols) */}
-          <div className="lg:col-span-4 sticky top-4 space-y-4">
+          <div className="hidden lg:col-span-4 lg:block lg:sticky lg:top-4 lg:space-y-4">
             <div className="bg-white dark:bg-[#121c38] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-6 shadow-xs dark:shadow-xl flex flex-col items-center justify-center text-center space-y-6 transition-colors">
               {/* Circular SVG Timer */}
               <div className="relative w-36 h-36 flex items-center justify-center">
@@ -521,25 +532,6 @@ export default function ExamSessionPage() {
                 </span>
               </div>
 
-              {/* Submit Button */}
-              <button
-                type="button"
-                onClick={() => setIsConfirmModalOpen(true)}
-                disabled={isSubmitting}
-                className="w-full py-3 px-6 rounded-xl font-bold text-sm bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 shadow-md dark:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Submitting...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    <span>Submit</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
         </div>

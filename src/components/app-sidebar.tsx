@@ -7,7 +7,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { Link, NavLink, useLocation } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { authApi, useLogoutMutation, useUserInfoQuery } from "@/redux/features/auth/auth.api";
 import { getSidebarItems } from "@/utils/getSidebarItems";
 import { adminSidebarItems } from "@/routes/adminSidebarItems";
@@ -16,6 +16,7 @@ import { LayoutDashboard, BookOpen, LogOut, type LucideIcon } from "lucide-react
 import type { TRole } from "@/type/type";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const navigate = useNavigate();
   const { data: userData } = useUserInfoQuery(undefined);
   const location = useLocation();
   const { setOpenMobile, isMobile } = useSidebar();
@@ -36,8 +37,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const handleLogout = async () => {
     try {
-      await logout(undefined);
+      await logout(undefined).unwrap();
       dispatch(authApi.util.resetApiState());
+      if (isMobile) {
+        setOpenMobile(false);
+      }
+      navigate("/login", { replace: true });
     } catch (error) {
       console.error("Logout failed:", error);
     }

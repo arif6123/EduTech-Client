@@ -122,9 +122,6 @@ export default function AdminResources() {
               {resources.length} Files
             </span>
           </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Manage Class 8–12 Handnotes, Formula Sheets, and Solved Board Question Banks.
-          </p>
         </div>
 
         <button

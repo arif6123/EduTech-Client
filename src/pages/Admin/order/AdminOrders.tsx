@@ -212,9 +212,6 @@ export default function AdminOrders() {
               Live Sync
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Dispatch physical courier parcels, track COD collections, and inspect customer orders.
-          </p>
         </div>
 
         {/* Header Action Buttons */}

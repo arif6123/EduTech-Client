@@ -4,110 +4,34 @@ import {
   Coins,
   ArrowRight,
   Check,
-  Zap,
   MessageSquare,
   Award,
   BookOpen,
   ShieldCheck,
   Loader2,
+  RefreshCw,
 } from "lucide-react";
 import type { ICreditPackage } from "./credits.types";
 import { useGetAllCreditPackagesQuery } from "@/redux/features/credit/credit.api";
 import CreditPurchaseModal from "./CreditPurchaseModal";
-
-// Current package metadata preserved for features, badges and future schema expansion
-const PRESERVED_PACKAGE_TEMPLATES = [
-  {
-    id: "pkg_starter_50",
-    name: "Starter Trial Pack",
-    credits: 50,
-    price: 50.0,
-    isActive: true,
-    badge: null,
-    popular: false,
-    features: [
-      "5 Practice AI Doubts",
-      "1 Model Exam Evaluation",
-      "Standard Support",
-      "Lifetime Validity",
-    ],
-  },
-  {
-    id: "pkg_learner_200",
-    name: "Standard Learner",
-    credits: 200,
-    price: 180.0,
-    isActive: true,
-    badge: "Save 10%",
-    popular: false,
-    features: [
-      "25 Practice AI Doubts",
-      "4 Full Model Exams",
-      "Detailed PDF Reports",
-      "Email Support",
-    ],
-  },
-  {
-    id: "pkg_pro_500",
-    name: "Pro Scholar Pack",
-    credits: 500,
-    price: 400.0,
-    isActive: true,
-    badge: "Most Popular",
-    popular: true,
-    features: [
-      "70 Practice AI Doubts",
-      "12 Full Model Exams",
-      "Topic-wise AI Flashcards",
-      "Priority Evaluation",
-    ],
-  },
-  {
-    id: "pkg_master_1200",
-    name: "Ultimate Exam Master",
-    credits: 1200,
-    price: 850.0,
-    isActive: true,
-    badge: "Best Value",
-    popular: false,
-    features: [
-      "Unlimited Practice AI Doubts",
-      "30 Complete HSC Model Tests",
-      "Full Leaderboard Access",
-      "1-on-1 Mentor Session",
-    ],
-  },
-];
+import PublicPageBanner from "@/components/layout/PublicPageBanner";
 
 export default function CreditStore() {
   const [selectedPkg, setSelectedPkg] = useState<ICreditPackage | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Fetch real active credit packages from API
-  const { data: response, isLoading } = useGetAllCreditPackagesQuery();
+  const { data: response, isLoading, isError, isFetching, refetch } =
+    useGetAllCreditPackagesQuery();
 
   const backendPackages = response?.data;
 
-  // Merge: Only overwrite fields that come from backend (name, credits, price, id)
-  // Non-backend fields (features, badge, popular) are preserved as they are
-  const packages: ICreditPackage[] = (
-    Array.isArray(backendPackages) && backendPackages.length > 0
-      ? backendPackages.map((pkg, idx) => {
-          const preserved = PRESERVED_PACKAGE_TEMPLATES[idx % PRESERVED_PACKAGE_TEMPLATES.length];
-          return {
-            id: pkg.id,
-            name: pkg.name, // Real from backend
-            credits: pkg.credits, // Real from backend
-            price: Number(pkg.price), // Real from backend
-            isActive: pkg.isActive, // Real from backend
-            createdAt: pkg.createdAt, // Real from backend
-            badge: preserved.badge, // Preserved as is
-            popular: preserved.popular, // Preserved as is
-            features: preserved.features, // Preserved as is
-          };
-        })
-      : PRESERVED_PACKAGE_TEMPLATES
-  );
+  const packages: ICreditPackage[] = Array.isArray(backendPackages)
+    ? backendPackages
+        .filter((pkg) => pkg.isActive)
+        .map((pkg) => ({ ...pkg, price: Number(pkg.price) || 0 }))
+        .sort((a, b) => a.credits - b.credits)
+    : [];
 
   const handleOpenPurchase = (pkg: ICreditPackage) => {
     setSelectedPkg(pkg);
@@ -115,40 +39,9 @@ export default function CreditStore() {
   };
 
   return (
-    <div className="bg-[#f1f5f9] dark:bg-slate-950 min-h-screen py-8 text-slate-800 dark:text-slate-100 transition-colors">
-      <div className="max-w-[1256px] mx-auto px-4 md:px-6 space-y-10">
-        {/* Hero Section */}
-        <div className="bg-gradient-to-br from-sky-50 via-white to-sky-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800/60 rounded-3xl p-6 sm:p-10 border border-sky-100 dark:border-slate-800 shadow-xs relative overflow-hidden">
-          <div className="max-w-2xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-800 px-3 py-1 rounded-xl shadow-2xs">
-              <Zap className="w-3.5 h-3.5" />
-              Instant Top-Up & Exam Access
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-              Power Your Learning with <span className="text-sky-500">EduTech Credits</span>
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Use credits to ask unlimited AI Doubts, participate in live model tests, generate personalized mock exams, and download premium study guides.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-                <span className="text-slate-400 font-medium">Your Current Balance:</span>
-                <span className="font-black text-sky-600 dark:text-sky-400 text-sm">
-                  450 Credits
-                </span>
-              </div>
-
-              <Link
-                to="/wallet"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700 transition-all cursor-pointer shadow-2xs"
-              >
-                <span>View My Transaction Ledger & History</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
+    <div className="bg-[#f1f5f9] dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100 transition-colors">
+      <PublicPageBanner title="Credit Packages" />
+      <div className="max-w-[1256px] mx-auto px-4 py-8 md:px-6 space-y-10">
 
         {/* Packages Grid */}
         <section className="space-y-4">
@@ -158,9 +51,6 @@ export default function CreditStore() {
                 <Coins className="w-5 h-5 text-sky-500" />
                 Choose a Credit Package
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Choose the credit package that suits your study routine. Credits never expire.
-              </p>
             </div>
 
             <div className="flex items-center gap-1 bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl text-xs font-medium self-start sm:self-auto">
@@ -175,6 +65,25 @@ export default function CreditStore() {
               <div className="col-span-full flex flex-col items-center justify-center p-16 text-slate-400 text-xs font-semibold gap-3">
                 <Loader2 className="w-7 h-7 animate-spin text-sky-500" />
                 <span>Loading active credit packages...</span>
+              </div>
+            ) : isError ? (
+              <div className="col-span-full flex flex-col items-center justify-center gap-3 rounded-2xl border border-rose-200 bg-white p-12 text-center dark:border-rose-900 dark:bg-slate-900">
+                <p className="text-sm font-bold text-slate-900 dark:text-white">Unable to load credit packages</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Please check your connection and try again.</p>
+                <button
+                  type="button"
+                  onClick={() => void refetch()}
+                  disabled={isFetching}
+                  className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-600 disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
+                  Try again
+                </button>
+              </div>
+            ) : packages.length === 0 ? (
+              <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
+                <p className="text-sm font-bold text-slate-900 dark:text-white">No active credit packages</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">New packages will appear here when they become available.</p>
               </div>
             ) : (
               packages.map((pkg) => (

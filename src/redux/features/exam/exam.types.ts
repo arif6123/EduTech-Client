@@ -3,6 +3,7 @@ export interface IGenerateAiMcqPayload {
   title: string;
   classLevel: number;
   subject: string;
+  chapterCode: string;
   topic: string;
   count: number;
 }
@@ -252,7 +253,7 @@ export interface ICreateScheduledExamQuestionPayload {
   optionD: string;
   correctOption: string;
   explanation?: string;
-  chapter?: string;
+  chapter: string;
 }
 
 export interface ICreateScheduledExamPayload {

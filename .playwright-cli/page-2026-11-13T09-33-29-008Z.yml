@@ -1,0 +1,164 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "EduTech home" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - text: EduTech
+          - button "Search... Ctrl+K" [ref=e8] [cursor=pointer]:
+            - generic [ref=e9]: Search...
+            - generic [ref=e10]: Ctrl+K
+        - generic [ref=e16]:
+          - navigation [ref=e17]:
+            - link "Courses" [ref=e18] [cursor=pointer]:
+              - /url: /courses
+            - button "More" [ref=e19] [cursor=pointer]
+            - link "About" [ref=e23] [cursor=pointer]:
+              - /url: /#about
+          - generic [ref=e24]:
+            - link "0 Credits" [ref=e25] [cursor=pointer]:
+              - /url: /wallet
+              - generic [ref=e31]: "0"
+              - generic [ref=e32]: Credits
+            - generic [ref=e33]:
+              - link "Login" [ref=e34] [cursor=pointer]:
+                - /url: /login
+              - button "Toggle theme" [ref=e35] [cursor=pointer]
+    - generic:
+      - generic:
+        - heading "Profile" [level=2]
+        - button "Close Profile Sidebar"
+      - generic:
+        - navigation:
+          - link "Dashboard":
+            - /url: /dashboard
+          - link "Cart":
+            - /url: /cart
+          - link "My Profile":
+            - /url: /profile
+          - link "Enrolled Courses":
+            - /url: /courses/enrolled
+          - link "Purchased E-Books":
+            - /url: /books/purchased
+          - link "Saved Resources":
+            - /url: /resources/saved
+          - link "Participated Exams":
+            - /url: /exams/perticipated
+          - link "Calendar":
+            - /url: /calendar
+          - link "Order History":
+            - /url: /orders
+          - link "Credit & Wallet":
+            - /url: /wallet
+        - button "Log Out"
+    - generic [ref=e38]:
+      - heading "Discover Exams" [level=1] [ref=e41]
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - generic [ref=e51]:
+              - heading "AI Custom Test Generator" [level=3] [ref=e52]
+              - paragraph [ref=e53]: Instant 20-question practice test tailored to your syllabus
+            - generic [ref=e54]: 10 Credits / Exam
+          - generic [ref=e61]:
+            - generic [ref=e62]:
+              - generic [ref=e63]:
+                - generic [ref=e64]: Class Level *
+                - combobox [ref=e65] [cursor=pointer]:
+                  - option "Class 8"
+                  - option "Class 9"
+                  - option "Class 10 (SSC)" [selected]
+                  - option "Class 11 (HSC 1st Year)"
+                  - option "Class 12 (HSC 2nd Year)"
+              - generic [ref=e66]:
+                - generic [ref=e67]: Subject *
+                - combobox [ref=e68] [cursor=pointer]:
+                  - option "Physics" [selected]
+                  - option "Chemistry"
+                  - option "General Mathematics"
+                  - option "Higher Mathematics"
+                  - option "Biology"
+                  - option "English Grammar"
+                  - option "Information & Communication Tech (ICT)"
+            - generic [ref=e69]:
+              - generic [ref=e70]: Chapter or Conceptual Topic *
+              - textbox "e.g. Vectors, Thermodynamics, Organic Chemistry, Calculus" [ref=e71]: Vectors
+              - generic [ref=e72]: Enter any specific chapter or topic name in English or Bengali.
+            - generic [ref=e73]:
+              - generic [ref=e77]:
+                - text: "Standard Exam:"
+                - strong [ref=e78]: 20 Questions (Fixed)
+              - generic [ref=e85]:
+                - text: "Cost:"
+                - strong [ref=e86]: 10 Credits
+            - button "Generate AI Practice Exam" [ref=e87] [cursor=pointer]
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - generic [ref=e94]: AI Exam Wallet
+            - generic [ref=e102]:
+              - generic [ref=e103]:
+                - generic [ref=e104]: "0"
+                - generic [ref=e105]: Credits Remaining
+              - paragraph [ref=e106]: Each AI test deducts 10 credits. Incomplete or interrupted sessions are automatically refunded.
+            - button "Top-up Credits" [ref=e107] [cursor=pointer]
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - heading "Recent AI Practice Sets" [level=4] [ref=e112]
+              - link "View All" [ref=e118] [cursor=pointer]:
+                - /url: /exams/perticipated
+            - generic [ref=e119]:
+              - paragraph [ref=e123]: No recent AI practice tests yet.
+              - paragraph [ref=e124]: Synthesize your first test on the left!
+    - contentinfo [ref=e126]:
+      - generic [ref=e127]:
+        - generic [ref=e128]:
+          - paragraph [ref=e129]: NO MORE WAITING
+          - heading "Start Investing Your Career With CustomLms" [level=2] [ref=e130]
+        - generic [ref=e131]:
+          - paragraph [ref=e138]: Community
+          - paragraph [ref=e143]: Referrals
+          - paragraph [ref=e147]: Assignments
+          - paragraph [ref=e152]: Certificates
+      - generic [ref=e154]:
+        - generic [ref=e155]:
+          - paragraph [ref=e157]: EduTech
+          - paragraph [ref=e158]: Integer venenatis consequat elit. Curabitur eget laoreet nibh. Cras euismod, tellus vitae luctus ultricies, lacus erat sagittis nulla, id ornare velit ligula congue etiam rhoncus urna.
+          - button "Send Message →" [ref=e159]
+        - generic [ref=e160]:
+          - heading "Contact Us" [level=3] [ref=e161]
+          - paragraph [ref=e162]: Dhaka, Dhaka, Dhaka
+          - paragraph [ref=e163]: 01XXXXXXXXX
+          - paragraph [ref=e164]: 01XXXXXXXXX
+          - paragraph [ref=e165]: contact@example.com
+        - generic [ref=e166]:
+          - heading "Explore Courses" [level=3] [ref=e167]
+          - list [ref=e168]:
+            - listitem [ref=e169]: Microsoft Develop
+            - listitem [ref=e170]: Modern Art
+            - listitem [ref=e171]: Management
+            - listitem [ref=e172]: Business
+            - listitem [ref=e173]: Art Science
+            - listitem [ref=e174]: Games
+        - generic [ref=e175]:
+          - heading "Use Full Links" [level=3] [ref=e176]
+          - list [ref=e177]:
+            - listitem [ref=e178]: About Us
+            - listitem [ref=e179]: Upcoming Events
+            - listitem [ref=e180]: FAQ Questions
+            - listitem [ref=e181]: Privacy Policy
+            - listitem [ref=e182]: Gallery
+            - listitem [ref=e183]: Contact Us
+      - separator [ref=e184]
+      - generic [ref=e185]:
+        - paragraph [ref=e186]: Copyright © 2024. All Rights Reserved | Factoryze
+        - generic [ref=e187]:
+          - link [ref=e188] [cursor=pointer]:
+            - /url: "#"
+          - link [ref=e191] [cursor=pointer]:
+            - /url: "#"
+          - link [ref=e194] [cursor=pointer]:
+            - /url: "#"
+          - link [ref=e198] [cursor=pointer]:
+            - /url: "#"
+  - region "Notifications alt+T"

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popular Courses · Design Options</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      font-synthesis: none;
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --slate: #64748b;
+      --line: #e2e8f0;
+      --surface: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: #f8fafc; }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: 52px 0 90px; }
+
+    .page-intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 30px;
+      margin-bottom: 28px;
+      background: #0f172a;
+      border-radius: 22px;
+      color: white;
+    }
+    .page-intro small { color: #7dd3fc; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .page-intro h1 { margin: 8px 0 7px; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; }
+    .page-intro p { max-width: 670px; margin: 0; color: #cbd5e1; line-height: 1.6; }
+    .recommendation { flex: 0 0 auto; padding: 9px 13px; color: #075985; background: #e0f2fe; border-radius: 999px; font-size: 12px; font-weight: 850; }
+
+    .option-nav { display: flex; gap: 10px; overflow-x: auto; padding: 2px 1px 26px; scrollbar-width: none; }
+    .option-nav::-webkit-scrollbar { display: none; }
+    .option-nav button { flex: 0 0 auto; padding: 10px 16px; color: #475569; background: white; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 750; }
+    .option-nav button.active { color: white; background: var(--sky); border-color: var(--sky); }
+
+    .demo { display: none; }
+    .demo.active { display: block; }
+    .demo-label { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--sky-dark); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .demo-label::before { width: 24px; height: 2px; background: var(--sky); border-radius: 99px; content: ""; }
+    .demo-description { max-width: 760px; margin: 0 0 28px; color: var(--slate); font-size: 14px; line-height: 1.65; }
+
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .section-head h2 { margin: 0; font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -.04em; }
+    .section-head h2 span { color: var(--sky); }
+    .section-head p { max-width: 520px; margin: 9px 0 0; color: var(--slate); font-size: 14px; line-height: 1.6; }
+    .view-all { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; color: white; background: var(--sky); border-radius: 11px; font-size: 13px; font-weight: 800; }
+
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; padding: 8px 13px; color: #475569; background: white; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; font-weight: 700; }
+    .chip.active { color: white; background: var(--sky); border-color: var(--sky); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; transition: .25s ease; }
+    .card:hover { transform: translateY(-4px); border-color: #7dd3fc; box-shadow: 0 18px 38px rgba(15, 23, 42, .09); }
+    .image { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e2e8f0; }
+    .image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .card:hover .image img { transform: scale(1.04); }
+    .badge { position: absolute; top: 12px; left: 12px; padding: 5px 9px; color: white; background: var(--sky); border-radius: 999px; font-size: 10px; font-weight: 850; }
+    .card-body { padding: 16px; }
+    .title { min-height: 44px; margin: 0; font-size: 17px; line-height: 1.35; letter-spacing: -.01em; }
+    .teacher { display: flex; align-items: center; gap: 7px; margin: 12px 0; color: var(--slate); font-size: 12px; }
+    .avatar { display: grid; width: 25px; height: 25px; place-items: center; color: #0369a1; background: #e0f2fe; border-radius: 50%; font-size: 9px; font-weight: 900; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--slate); font-size: 11px; }
+    .meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .meta svg { width: 14px; height: 14px; color: #94a3b8; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; margin-top: 12px; border-top: 1px solid #f1f5f9; }
+    .stars { color: #f59e0b; font-size: 12px; letter-spacing: 1px; }
+    .stars small { margin-left: 3px; color: var(--slate); letter-spacing: 0; }
+    .price { color: var(--sky-dark); font-size: 16px; font-weight: 850; }
+
+    .exact .card { max-width: 310px; justify-self: center; }
+    .exact .title { font-size: 14px; min-height: 38px; }
+    .exact .card-body { padding: 15px; }
+    .refined .category-rating { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; color: var(--slate); font-size: 11px; }
+    .refined .category { color: var(--sky-dark); font-weight: 750; }
+    .refined .title { font-size: 18px; }
+    .refined .details { color: #334155; font-size: 12px; font-weight: 800; }
+    .refined .details:hover { color: var(--sky-dark); }
+
+    .featured-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
+    .featured-main { display: grid; grid-template-columns: 1.08fr 1fr; min-height: 395px; }
+    .featured-main .image { height: 100%; aspect-ratio: auto; }
+    .featured-main .card-body { display: flex; flex-direction: column; justify-content: center; padding: 28px; }
+    .featured-main .title { min-height: auto; font-size: 28px; }
+    .summary { margin: 12px 0 18px; color: var(--slate); font-size: 13px; line-height: 1.65; }
+    .stack { display: grid; gap: 16px; }
+    .mini-card { display: grid; grid-template-columns: 145px 1fr; min-height: 188px; }
+    .mini-card .image { height: 100%; aspect-ratio: auto; }
+    .mini-card .card-body { padding: 15px; }
+    .mini-card .title { min-height: 39px; font-size: 14px; }
+    .mini-card .teacher { margin: 9px 0; }
+
+    .verdict { margin-top: 28px; padding: 18px 20px; color: #334155; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; font-size: 13px; line-height: 1.6; }
+    .verdict strong { color: #0369a1; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid .card:last-child { display: none; }
+      .featured-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 28px, 440px); padding: 28px 0 60px; }
+      .page-intro, .section-head { align-items: start; flex-direction: column; }
+      .page-intro { padding: 22px; }
+      .recommendation { align-self: start; }
+      .view-all { width: 100%; justify-content: center; }
+      .grid { grid-template-columns: 1fr; }
+      .grid .card:last-child { display: block; }
+      .exact .card { max-width: none; }
+      .featured-main, .mini-card { grid-template-columns: 1fr; }
+      .featured-main .image, .mini-card .image { aspect-ratio: 16 / 9; }
+      .featured-main .title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-intro">
+      <div><small>Course card comparison</small><h1>Three homepage directions</h1><p>All options use the same sky-blue EduTech language. Switch between them to compare consistency, information density, and homepage impact.</p></div>
+      <span class="recommendation">Option 2 recommended</span>
+    </header>
+
+    <nav class="option-nav" aria-label="Choose a design option">
+      <button class="active" data-demo="exact">1 · Exact existing card</button>
+      <button data-demo="refined">2 · Refined shared card</button>
+      <button data-demo="featured">3 · Featured layout</button>
+    </nav>
+
+    <section class="demo exact active" id="exact">
+      <p class="demo-label">Option 1 · Maximum consistency</p>
+      <p class="demo-description">This is the closest match to the current course listing card. It is the safest option and can reuse the same component almost unchanged.</p>
+      <div class="section-head"><div><h2>Popular <span>Courses</span></h2><p>Explore learner favourites selected from our course catalogue.</p></div><a class="view-all" href="#">View all courses →</a></div>
+      <div class="filters"><span class="chip active">All courses</span><span class="chip">Development</span><span class="chip">Design</span><span class="chip">Data science</span></div>
+      <div class="grid"></div>
+      <div class="verdict"><strong>Choose this when:</strong> consistency and fastest implementation matter more than making the homepage section distinctive.</div>
+    </section>
+
+    <section class="demo refined" id="refined">
+      <p class="demo-label">Option 2 · Recommended balance</p>
+      <p class="demo-description">It keeps the current card’s structure and interaction language, then adds category context, a clearer rating, and a small course-details action for homepage visitors.</p>
+      <div class="section-head"><div><h2>Popular <span>Courses</span></h2><p>Practical, expert-led courses chosen by learners across the platform.</p></div><a class="view-all" href="#">Explore all courses →</a></div>
+      <div class="filters"><span class="chip active">All courses</span><span class="chip">Development</span><span class="chip">Design</span><span class="chip">Data science</span></div>
+      <div class="grid"></div>
+      <div class="verdict"><strong>Choose this when:</strong> you want one shared card system across the app with a slightly richer homepage presentation.</div>
+    </section>
+
+    <section class="demo featured" id="featured">
+      <p class="demo-label">Option 3 · Strongest homepage impact</p>
+      <p class="demo-description">One course receives editorial emphasis while two supporting courses use compact cards. The visual language still comes from the course listing card.</p>
+      <div class="section-head"><div><h2>Popular <span>Courses</span></h2><p>Start with the course learners are loving this week.</p></div><a class="view-all" href="#">Explore all courses →</a></div>
+      <div class="featured-layout">
+        <article class="card featured-main">
+          <div class="image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Code on a laptop"><span class="badge">Most popular</span></div>
+          <div class="card-body"><span class="category" style="font-size:12px;font-weight:800">Development</span><h3 class="title">Full-Stack Web Development</h3><p class="summary">Build production-ready applications with React, Node.js, and MongoDB through guided projects.</p><div class="teacher"><span class="avatar">AR</span> Arif Rahman</div><div class="meta"><span>◷ 40 hours</span><span>▤ 85 lessons</span></div><div class="card-bottom"><span class="stars">★★★★★ <small>4.9</small></span><span class="price">৳15,000</span></div></div>
+        </article>
+        <div class="stack"></div>
+      </div>
+      <div class="verdict"><strong>Choose this when:</strong> the homepage needs a stronger campaign feel and featured-course selection will be managed intentionally.</div>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="image"><img src="" alt=""><span class="badge"></span></div>
+      <div class="card-body">
+        <div class="category-rating"><span class="category"></span><span class="stars">★ <small class="rating"></small></span></div>
+        <h3 class="title"></h3>
+        <div class="teacher"><span class="avatar"></span><span class="teacher-name"></span></div>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="duration"></span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 19h16"/></svg><span class="lessons"></span></span></div>
+        <div class="card-bottom"><span class="stars full-stars">★★★★★ <small></small></span><a class="details" href="#">View course →</a><span class="price"></span></div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const courses = [
+      { title: 'Full-Stack Web Development', category: 'Development', level: 'Intermediate', teacher: 'Arif Rahman', initials: 'AR', duration: '40 hrs', lessons: '85 lectures', rating: '4.9 (128)', price: '৳15,000', image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85' },
+      { title: 'UI/UX Design Fundamentals', category: 'Design', level: 'Beginner', teacher: 'Sarah Noor', initials: 'SN', duration: '25 hrs', lessons: '40 lectures', rating: '4.8 (96)', price: '৳12,000', image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=85' },
+      { title: 'Data Science & Machine Learning', category: 'Data science', level: 'Advanced', teacher: 'Mahmud Karim', initials: 'MK', duration: '50 hrs', lessons: '70 lectures', rating: '4.9 (154)', price: '৳18,000', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85' }
+    ];
+
+    function makeCard(course, mode, mini = false) {
+      const card = document.querySelector('#card-template').content.firstElementChild.cloneNode(true);
+      if (mini) card.classList.add('mini-card');
+      card.querySelector('img').src = course.image;
+      card.querySelector('img').alt = course.title;
+      card.querySelector('.badge').textContent = course.level;
+      card.querySelector('.category').textContent = course.category;
+      card.querySelector('.rating').textContent = course.rating;
+      card.querySelector('.title').textContent = course.title;
+      card.querySelector('.avatar').textContent = course.initials;
+      card.querySelector('.teacher-name').textContent = course.teacher;
+      card.querySelector('.duration').textContent = course.duration;
+      card.querySelector('.lessons').textContent = course.lessons;
+      card.querySelector('.price').textContent = course.price;
+      card.querySelector('.full-stars small').textContent = course.rating.split(' ')[0];
+      const categoryRating = card.querySelector('.category-rating');
+      const details = card.querySelector('.details');
+      const fullStars = card.querySelector('.full-stars');
+      if (mode === 'exact') { categoryRating.remove(); details.remove(); }
+      if (mode === 'refined') { fullStars.remove(); }
+      if (mode === 'mini') { categoryRating.remove(); details.remove(); }
+      return card;
+    }
+
+    courses.forEach(course => document.querySelector('.exact .grid').append(makeCard(course, 'exact')));
+    courses.forEach(course => document.querySelector('.refined .grid').append(makeCard(course, 'refined')));
+    courses.slice(1).forEach(course => document.querySelector('.stack').append(makeCard(course, 'mini', true)));
+
+    document.querySelectorAll('.option-nav button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.option-nav button').forEach(item => item.classList.remove('active'));
+        document.querySelectorAll('.demo').forEach(demo => demo.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById(button.dataset.demo).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
