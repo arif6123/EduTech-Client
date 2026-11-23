@@ -1,4 +1,39 @@
 // 1. AI MCQ Generate Types
+export type AiModelMode = "AUTO" | "FAST" | "BALANCED" | "ADVANCED";
+export type AiProvider =
+  | "AUTO"
+  | "GEMINI"
+  | "GROQ"
+  | "OPENROUTER";
+export type AiModelStatus =
+  | "RECOMMENDED"
+  | "FAST"
+  | "BALANCED"
+  | "ADVANCED"
+  | "FALLBACK"
+  | "AUTO";
+
+export interface IAiProviderModel {
+  id: string;
+  label: string;
+  description: string;
+  status: AiModelStatus;
+}
+
+export interface IAiProviderOption {
+  id: Exclude<AiProvider, "AUTO">;
+  label: string;
+  description: string;
+  models: IAiProviderModel[];
+}
+
+export interface IGetAiProvidersResponse {
+  statusCode: number;
+  success: boolean;
+  message: string;
+  data: IAiProviderOption[];
+}
+
 export interface IGenerateAiMcqPayload {
   title: string;
   classLevel: number;
@@ -6,6 +41,9 @@ export interface IGenerateAiMcqPayload {
   chapterCode: string;
   topic: string;
   count: number;
+  modelMode: AiModelMode;
+  provider: AiProvider;
+  model?: string;
 }
 
 export interface IGeneratedQuestion {
@@ -23,6 +61,13 @@ export interface IGeneratedMcqSet {
   durationMinutes?: number;
   type: "AI_GENERATED" | "SCHEDULED";
   creditsSpent: number;
+  requestedModelMode?: AiModelMode;
+  requestedProvider?: AiProvider;
+  requestedModel?: string;
+  actualProvider?: Exclude<AiProvider, "AUTO">;
+  actualModel?: string;
+  fallbackUsed?: boolean;
+  providerAttemptCount?: number;
   questions: IGeneratedQuestion[];
 }
 

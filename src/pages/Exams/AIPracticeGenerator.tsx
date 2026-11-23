@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { motion } from "motion/react";
 import {
   Sparkles,
   History,
@@ -13,15 +14,38 @@ import {
 import { toast } from "sonner";
 import {
   useGenerateAiMcqMutation,
+  useGetAiProvidersQuery,
   useGetExamHistoryQuery,
 } from "@/redux/features/exam/exam.api";
-import type { IGeneratedMcqSet } from "@/redux/features/exam/exam.types";
+import type {
+  AiModelStatus,
+  AiProvider,
+  IGeneratedMcqSet,
+} from "@/redux/features/exam/exam.types";
 import {
   useGetCurriculumChaptersQuery,
   useGetCurriculumClassesQuery,
   useGetCurriculumSubjectsQuery,
   useValidateCurriculumTopicMutation,
 } from "@/redux/features/curriculum/curriculum.api";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "@/components/ui/select";
+
+const MODEL_STATUS_STYLES: Record<AiModelStatus, string> = {
+  RECOMMENDED: "text-emerald-600 dark:text-emerald-400",
+  FAST: "text-sky-600 dark:text-sky-400",
+  BALANCED: "text-indigo-600 dark:text-indigo-400",
+  ADVANCED: "text-violet-600 dark:text-violet-400",
+  FALLBACK: "text-slate-500 dark:text-slate-400",
+  AUTO: "text-amber-600 dark:text-amber-400",
+};
+
+const formatModelStatus = (status: AiModelStatus) =>
+  status.charAt(0) + status.slice(1).toLowerCase();
 
 // Standard approved 3-layer decorative corner wave ornament
 function CardCornerWave({ accentClass }: { accentClass: string }) {
@@ -66,6 +90,8 @@ export default function AIPracticeGenerator({
   const [subject, setSubject] = useState("");
   const [chapterCode, setChapterCode] = useState("");
   const [topic, setTopic] = useState("");
+  const [provider, setProvider] = useState<AiProvider>("AUTO");
+  const [selectedModel, setSelectedModel] = useState("");
 
   const { data: classesResponse, isLoading: isLoadingClasses } =
     useGetCurriculumClassesQuery();
@@ -80,10 +106,18 @@ export default function AIPracticeGenerator({
     );
   const [validateTopic, { isLoading: isValidatingTopic }] =
     useValidateCurriculumTopicMutation();
+  const { data: providersResponse, isLoading: isLoadingProviders } =
+    useGetAiProvidersQuery();
 
   const classes = classesResponse?.data ?? [];
   const subjects = subjectsResponse?.data ?? [];
   const chapters = chaptersResponse?.data ?? [];
+  const providers = providersResponse?.data ?? [];
+  const selectedProvider = providers.find((item) => item.id === provider);
+  const providerModels = selectedProvider?.models ?? [];
+  const selectedModelData = providerModels.find(
+    (model) => model.id === selectedModel
+  );
   const selectedChapter = chapters.find(
     (chapterItem) => chapterItem.chapterCode === chapterCode
   );
@@ -132,9 +166,16 @@ export default function AIPracticeGenerator({
         chapterCode,
         topic: requestedTopic,
         count: 20, // Permanently fixed to 20 questions
+        modelMode: "AUTO",
+        provider,
+        ...(selectedModel ? { model: selectedModel } : {}),
       }).unwrap();
 
-      toast.success(response.message || "MCQ set generated successfully!");
+      toast.success(
+        response.data.fallbackUsed
+          ? `Generated with ${response.data.actualProvider} · ${response.data.actualModel} using automatic fallback.`
+          : `Generated with ${response.data.actualProvider || "AI"} · ${response.data.actualModel || "automatic model"}.`
+      );
       onStartExam(response.data);
     } catch (err: any) {
       if (err?.status === 402 || err?.data?.message?.includes("credit") || currentCredits < 10) {
@@ -275,6 +316,110 @@ export default function AIPracticeGenerator({
             </span>
           </div>
 
+          {/* Dependent AI provider and model selectors */}
+          <div>
+            <div className="mb-1.5 flex flex-wrap items-end justify-between gap-1.5">
+              <label className="block font-semibold text-slate-700 dark:text-slate-300">
+                AI Provider & Model
+              </label>
+              <span className="text-[10px] text-slate-400">
+                Only server-configured free or free-quota options appear.
+              </span>
+            </div>
+
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-slate-700/80 dark:bg-[#182649]">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Provider
+                  </label>
+                  <select
+                    value={provider}
+                    onChange={(event) => {
+                      const nextProvider = event.target.value as AiProvider;
+                      const nextProviderData = providers.find(
+                        (item) => item.id === nextProvider
+                      );
+
+                      setProvider(nextProvider);
+                      setSelectedModel(
+                        nextProvider === "AUTO"
+                          ? ""
+                          : nextProviderData?.models[0]?.id ?? ""
+                      );
+                    }}
+                    disabled={isLoadingProviders}
+                    className="w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-900 outline-none transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  >
+                    <option value="AUTO">
+                      {isLoadingProviders
+                        ? "Loading providers..."
+                        : "Auto · Recommended fallback"}
+                    </option>
+                    {providers.map((providerItem) => (
+                      <option key={providerItem.id} value={providerItem.id}>
+                        {providerItem.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <motion.div
+                  key={provider}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Model
+                  </label>
+                  {provider === "AUTO" || providerModels.length === 0 ? (
+                    <div className="flex min-h-10 w-full items-center rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-500 opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                      Automatic free model
+                    </div>
+                  ) : (
+                    <Select value={selectedModel} onValueChange={setSelectedModel}>
+                      <SelectTrigger className="h-10 cursor-pointer rounded-lg border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 focus-visible:border-sky-500 focus-visible:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                        {selectedModelData ? (
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span className="truncate">{selectedModelData.label}</span>
+                            <span className={`ml-2 shrink-0 text-[10px] font-bold ${MODEL_STATUS_STYLES[selectedModelData.status]}`}>
+                              {formatModelStatus(selectedModelData.status)}
+                            </span>
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">Select model</span>
+                        )}
+                      </SelectTrigger>
+                      <SelectContent>
+                        {providerModels.map((model) => (
+                          <SelectItem key={model.id} value={model.id}>
+                            <span className="flex items-center gap-2">
+                              <span>{model.label}</span>
+                              <span className={`ml-2 text-[10px] font-bold ${MODEL_STATUS_STYLES[model.status]}`}>
+                                {formatModelStatus(model.status)}
+                              </span>
+                            </span>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </motion.div>
+              </div>
+
+              <div className="mt-2 min-h-5">
+                <p className="text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
+                  {provider === "AUTO"
+                    ? "The backend selects an available provider and safely falls back during temporary outages."
+                    : selectedModelData?.description ||
+                      selectedProvider?.description ||
+                      "Select a configured provider to view its available models."}
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* Clean Inline Exam Spec Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#15203d]/80 border border-slate-200/80 dark:border-slate-800 text-xs">
             <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
@@ -301,7 +446,7 @@ export default function AIPracticeGenerator({
               !subject ||
               !chapterCode
             }
-            className="w-full py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-lg shadow-sky-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="w-full py-3.5 rounded-xl font-bold text-sm bg-sky-500 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             {isGenerating || isValidatingTopic ? (
               <>

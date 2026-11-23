@@ -20,10 +20,19 @@ import type {
   IDeleteScheduledExamResponse,
   IGetGlobalLeaderboardResponse,
   IGetGlobalLeaderboardArgs,
+  IGetAiProvidersResponse,
 } from "./exam.types";
 
 export const examApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    // Load providers and models configured by the backend allowlist.
+    getAiProviders: builder.query<IGetAiProvidersResponse, void>({
+      query: () => ({
+        url: "/ai-mcq/providers",
+        method: "GET",
+      }),
+    }),
+
     // 1. Generate AI MCQ Set (PART 2 - #7)
     // POST /api/ai-mcq/generate
     generateAiMcq: builder.mutation<IGenerateAiMcqResponse, IGenerateAiMcqPayload>({
@@ -213,6 +222,7 @@ export const examApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useGetAiProvidersQuery,
   useGenerateAiMcqMutation,
   useSubmitExamAttemptMutation,
   useGetExamHistoryQuery,
