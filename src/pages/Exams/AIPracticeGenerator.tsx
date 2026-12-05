@@ -302,7 +302,7 @@ export default function AIPracticeGenerator({
           <div>
             <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Topic inside this chapter <span className="text-slate-400">(Optional)</span>
-            </label>
+             </label>
             <input
               type="text"
               value={topic}

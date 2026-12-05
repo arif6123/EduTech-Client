@@ -88,8 +88,8 @@ export default function LoginCard() {
   const handleQuickLogin = (account: "admin" | "student") => {
     const credentials =
       account === "admin"
-        ? { email: "tony@gmail.com", password: "11111111" }
-        : { email: "arif@gmail.com", password: "11111111" }
+        ? { email: "admin@gmail.com", password: "11111111" }
+        : { email: "student@gmail.com", password: "11111111" }
 
     form.reset(credentials)
     return signIn(credentials)
